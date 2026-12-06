@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lyceum design system · Lyceum design system</title>
+<link rel="stylesheet" href="../css/lyceum.css">
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/sprite.js" defer></script>
+<script src="../js/lyceum.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body data-page="index">
+<main id="main">
+<h1>Lyceum design system</h1>
+<p class="doc-lead">Plain-CSS design system for Lyceum, a free and open-source school information system. Server-rendered HTML, HTMX-friendly, no build step, WCAG 2.1 AA. Built from the Figma “Design system” library.</p>
+<div class="doc-hero">
+  <a class="doc-tile" href="getting-started.html"><strong>Getting started</strong><span>Copy the files, link one stylesheet, write markup.</span></a>
+  <a class="doc-tile" href="colors.html"><strong>Foundations</strong><span>Tokens for colour, type, spacing, radius, shadow, icons.</span></a>
+  <a class="doc-tile" href="button.html"><strong>Components</strong><span>23 components with every state and the markup to copy.</span></a>
+  <a class="doc-tile" href="modules.html"><strong>Module style guide</strong><span>How third-party modules ship CSS safely.</span></a>
+</div>
+<h2>Principles</h2>
+<ul>
+<li><strong>Native first.</strong> <code>&lt;button&gt;</code>, <code>&lt;dialog&gt;</code>, <code>&lt;details&gt;</code>, <code>&lt;progress&gt;</code>, <code>&lt;table&gt;</code>. Classes add the look, not the behaviour.</li>
+<li><strong>Tokens only.</strong> Components never contain a raw colour or size. Override a few <code>--color-brand-*</code> tokens to rebrand: use the <em>Theme</em> switcher in the header to see it live.</li>
+<li><strong>Layered.</strong> <code>@layer reset, tokens, base, components, utilities, modules;</code> Module CSS lives in <code>modules</code> and cannot be beaten by accident.</li>
+<li><strong>Offline.</strong> Fonts, icons and scripts are self-hosted. Zero external requests.</li>
+</ul>
+<h2>Browser support policy</h2>
+<p>Current stable Chrome, Edge, Firefox and Safari plus the previous major version of each. Needs <code>@layer</code>, <code>:has()</code>, <code>color-mix()</code> and logical properties (all in evergreen browsers since late 2023). No fallbacks are shipped for older browsers.</p>
+<h2>Known deviations from Figma</h2>
+<p>The Figma values for placeholder text, subtle text and input borders fail WCAG 2.1 AA, so the CSS ships adjusted values. Everything is listed with measured ratios on the <a href="accessibility.html">Accessibility</a> page.</p>
+</main>
+</body>
+</html>

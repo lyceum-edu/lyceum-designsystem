@@ -1,0 +1,74 @@
+/* Overlays. Figma: Modal, Menu Item / Dropdown Menu, Confirmation slider. */
+@layer components {
+  /* ── Modal: native <dialog>, open with showModal() ─────── */
+  .lyceum-modal {
+    --modal-w: var(--size-dialog-md);
+    inline-size: min(var(--modal-w), calc(100vw - 2 * var(--spacing-lg))); max-block-size: calc(100dvh - 2 * var(--spacing-lg));
+    padding: 0; border: 0; border-radius: var(--radius-lg); background: var(--color-surface-default);
+    color: var(--color-fg-primary); box-shadow: var(--shadow-menu); overflow: auto;
+  }
+  .lyceum-modal::backdrop { background: color-mix(in srgb, var(--color-surface-inverse) 55%, transparent); }
+  .lyceum-modal[open] { animation: lyceum-modal-in var(--duration-base) var(--ease-standard); }
+  .lyceum-modal--sm { --modal-w: var(--size-dialog-sm); }
+  .lyceum-modal--lg { --modal-w: var(--size-dialog-lg); }
+  .lyceum-modal__header { display: flex; align-items: center; gap: var(--spacing-md); padding: var(--spacing-xl) var(--spacing-xl) var(--spacing-sm); }
+  .lyceum-modal__icon { color: var(--color-negative-fg); }
+  .lyceum-modal__title { flex: 1; font-size: var(--text-h6-size); line-height: var(--text-h6-line); font-weight: var(--font-weight-semibold); }
+  .lyceum-modal__body { padding: var(--spacing-xs) var(--spacing-xl) var(--spacing-xl); color: var(--color-fg-secondary); }
+  .lyceum-modal__footer { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: var(--spacing-sm);
+    padding: var(--spacing-md) var(--spacing-xl); border-block-start: var(--size-border-default) solid var(--color-border-subtle); }
+  @keyframes lyceum-modal-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+  /* Static preview of a modal (docs only): add .lyceum-modal--static to a <div>. */
+  .lyceum-modal--static { position: static; display: block; inline-size: min(var(--modal-w), 100%); }
+
+  /* ── Menu ─────────────────────────────────────────────── */
+  .lyceum-dropdown { position: relative; display: inline-block; }
+  .lyceum-dropdown > summary { list-style: none; }
+  .lyceum-dropdown > summary::-webkit-details-marker { display: none; }
+  .lyceum-menu { min-inline-size: 208px; padding: var(--spacing-2xs); margin: 0; list-style: none;
+    background: var(--color-surface-default); border: var(--size-border-default) solid var(--color-border-subtle);
+    border-radius: var(--radius-md); box-shadow: var(--shadow-menu); }
+  .lyceum-dropdown > .lyceum-menu { position: absolute; z-index: var(--z-dropdown); inset-block-start: calc(100% + var(--spacing-2xs)); inset-inline-start: 0; }
+  .lyceum-menu__item { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-sm);
+    inline-size: 100%; min-block-size: var(--size-control-md); padding: var(--spacing-2xs) var(--spacing-md);
+    border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--color-fg-primary);
+    font-size: var(--text-body-size); line-height: var(--text-body-line); text-align: start; text-decoration: none; cursor: pointer; }
+  .lyceum-menu__item:hover, .lyceum-menu__item:focus-visible { background: var(--color-surface-subtle); color: var(--color-fg-primary); text-decoration: none; }
+  .lyceum-menu__item:focus-visible { outline-offset: -2px; }
+  .lyceum-menu__item[aria-checked="true"], .lyceum-menu__item[aria-current="true"], .lyceum-menu__item.is-selected {
+    background: var(--color-brand-subtle); color: var(--color-brand-text); }
+  .lyceum-menu__item[aria-disabled="true"], .lyceum-menu__item:disabled { color: var(--color-fg-subtle); pointer-events: none; }
+  .lyceum-menu__item .lyceum-icon { color: var(--color-brand-fg); }
+  .lyceum-menu__separator { margin-block: var(--spacing-2xs); border: 0; border-block-start: var(--size-border-default) solid var(--color-border-subtle); }
+
+  /* ── Confirmation slider ───────────────────────────────────
+     Needs js/lyceum.js. Keyboard: focus the handle, press Enter, Space or → to confirm. */
+  .lyceum-slide-confirm {
+    --slide-bg: var(--color-brand-subtle); --slide-border: var(--color-brand-border); --slide-fill: var(--color-brand-border);
+    --slide-handle: var(--color-brand-solid); --slide-handle-active: var(--color-brand-fg-strong); --slide-text: var(--color-brand-text);
+    --slide-done: var(--color-brand-solid); --slide-progress: 0;
+    position: relative; display: grid; place-items: center; overflow: hidden; touch-action: pan-y;
+    inline-size: 100%; max-inline-size: 320px; block-size: var(--size-control-lg);
+    background: var(--slide-bg); border: var(--size-border-default) solid var(--slide-border); border-radius: var(--radius-sm);
+    color: var(--slide-text); font-size: var(--text-small-size); font-weight: var(--font-weight-medium); user-select: none;
+  }
+  .lyceum-slide-confirm--negative { --slide-bg: var(--color-negative-subtle); --slide-border: var(--color-negative-border); --slide-fill: var(--color-negative-border);
+    --slide-handle: var(--color-negative-solid); --slide-handle-active: var(--color-negative-text); --slide-text: var(--color-negative-text); --slide-done: var(--color-negative-solid); }
+  .lyceum-slide-confirm::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0;
+    inline-size: calc(var(--slide-progress) * 100%); background: var(--slide-fill); }
+  .lyceum-slide-confirm__label { position: relative; padding-inline: calc(var(--size-control-lg) + var(--spacing-xs)); text-align: center; }
+  .lyceum-slide-confirm__handle { all: unset; box-sizing: border-box; position: absolute; inset-block: 3px; inset-inline-start: 3px;
+    inline-size: calc(var(--size-control-lg) - 8px); display: grid; place-items: center; cursor: grab; touch-action: none;
+    background: var(--slide-handle); color: var(--color-fg-on-solid); border-radius: var(--radius-sm);
+    transform: translateX(calc(var(--slide-progress) * (var(--slide-track, 0) * 1px))); }
+  .lyceum-slide-confirm__handle:active { cursor: grabbing; background: var(--slide-handle-active); }
+  .lyceum-slide-confirm__handle:focus-visible { outline: var(--size-border-thick) solid var(--color-focus-ring); outline-offset: 2px; }
+  .lyceum-slide-confirm__done { display: none; }
+  .lyceum-slide-confirm.is-dragging .lyceum-slide-confirm__handle { transition: none; }
+  .lyceum-slide-confirm:not(.is-dragging) .lyceum-slide-confirm__handle { transition: transform var(--duration-base) var(--ease-standard); }
+  .lyceum-slide-confirm.is-confirmed { background: var(--slide-done); border-color: var(--slide-done); color: var(--color-fg-on-solid); }
+  .lyceum-slide-confirm.is-confirmed::before { display: none; }
+  .lyceum-slide-confirm.is-confirmed .lyceum-slide-confirm__handle { background: var(--color-surface-default); color: var(--slide-done); cursor: default; }
+  .lyceum-slide-confirm[aria-disabled="true"] { --slide-bg: var(--color-surface-subtle); --slide-border: var(--color-border-subtle); --slide-text: var(--color-fg-subtle); }
+  .lyceum-slide-confirm[aria-disabled="true"] .lyceum-slide-confirm__handle { background: var(--color-surface-strong); color: var(--color-fg-muted); pointer-events: none; }
+}

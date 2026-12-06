@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu & dropdown · Lyceum design system</title>
+<link rel="stylesheet" href="../css/lyceum.css">
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/sprite.js" defer></script>
+<script src="../js/lyceum.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body data-page="menu">
+<main id="main">
+<h1>Menu & dropdown</h1>
+<p class="doc-lead">Action menu opened by a button. Built on <code>&lt;details&gt;</code>, so it opens without JavaScript; the optional <code>lyceum.js</code> adds Esc and click-outside closing.</p>
+<div class="doc-meta"><span><strong>Figma:</strong> Menu Item, Dropdown Menu</span><span><strong>Native element:</strong> <code>&lt;details&gt;</code> + list of links / buttons</span></div>
+<div class="doc-example"><div class="doc-example__title">Menu item states</div>
+<div class="doc-example__preview is-canvas">
+<ul class="lyceum-menu" style="min-inline-size:240px;list-style:none">
+  <li><button type="button" class="lyceum-menu__item">Default</button></li>
+  <li><button type="button" class="lyceum-menu__item" style="background:var(--color-surface-subtle)">Hover</button></li>
+  <li><button type="button" class="lyceum-menu__item is-selected">Selected <svg class="lyceum-icon" aria-hidden="true"><use href="#icon-check"/></svg></button></li>
+  <li><button type="button" class="lyceum-menu__item" disabled>Disabled</button></li>
+</ul>
+</div></div>
+<div class="doc-example"><div class="doc-example__title">Dropdown (click to open)</div>
+<div class="doc-example__preview ">
+<details class="lyceum-dropdown">
+  <summary class="lyceum-btn lyceum-btn--secondary">Actions <span class="lyceum-btn__caret"><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-chevron-down"/></svg></span></summary>
+  <ul class="lyceum-menu">
+    <li><a class="lyceum-menu__item" href="#">Edit lesson</a></li>
+    <li><a class="lyceum-menu__item" href="#">Duplicate</a></li>
+    <li><hr class="lyceum-menu__separator"></li>
+    <li><button type="button" class="lyceum-menu__item">Delete</button></li>
+  </ul>
+</details>
+<div style="min-block-size:150px"></div>
+</div></div>
+<div class="doc-example"><div class="doc-example__title">Single-choice list (aria-checked)</div>
+<div class="doc-example__preview is-canvas">
+<ul class="lyceum-menu" role="menu" aria-label="Sort by" style="list-style:none">
+  <li role="none"><button type="button" role="menuitemradio" aria-checked="true" class="lyceum-menu__item">Name <svg class="lyceum-icon" aria-hidden="true"><use href="#icon-check"/></svg></button></li>
+  <li role="none"><button type="button" role="menuitemradio" aria-checked="false" class="lyceum-menu__item">Year</button></li>
+  <li role="none"><button type="button" role="menuitemradio" aria-checked="false" class="lyceum-menu__item">Grade</button></li>
+</ul>
+</div></div>
+<h2>Accessibility</h2>
+<ul><li>A plain disclosure (<code>details</code> with links) does <strong>not</strong> need <code>role="menu"</code>. Only add <code>role="menu"</code> / <code>menuitem</code> if you also implement arrow-key navigation.</li><li>The summary is focusable and opens with Enter / Space. Esc closes and returns focus (with <code>lyceum.js</code>).</li><li>For choosing a value in a form use a native <a href="select.html">select</a>.</li></ul>
+</main>
+</body>
+</html>

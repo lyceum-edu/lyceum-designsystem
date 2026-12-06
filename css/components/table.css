@@ -1,0 +1,45 @@
+/* Table. Figma: Table, Table header cell/row, Table cell/row, select cell,
+   length, search, info, empty, loading. */
+@layer components {
+  .lyceum-table-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-md); margin-block-end: var(--spacing-md); }
+  .lyceum-table-bar__group { display: inline-flex; align-items: center; gap: var(--spacing-sm); color: var(--color-fg-secondary); }
+  .lyceum-table-bar__search { inline-size: min(100%, 257px); }
+
+  /* Scroll container: keeps the page free of horizontal scroll at 320px. */
+  .lyceum-table-wrap { position: relative; overflow-x: auto; background: var(--color-surface-default);
+    border: var(--size-border-default) solid var(--color-border-default); border-radius: var(--radius-sm); }
+  .lyceum-table-wrap:focus-visible { outline-offset: 2px; }
+  .lyceum-table { inline-size: 100%; min-inline-size: 36rem; max-inline-size: none; font-size: var(--text-body-size); line-height: var(--text-body-line); }
+  .lyceum-table caption { text-align: start; padding: var(--spacing-md); color: var(--color-fg-muted); caption-side: bottom; }
+  .lyceum-table th, .lyceum-table td { padding: var(--spacing-sm) var(--spacing-md); text-align: start; vertical-align: middle; }
+  .lyceum-table thead th { font-weight: var(--font-weight-medium); color: var(--color-fg-primary); white-space: nowrap;
+    background: var(--color-surface-default); border-block-end: var(--size-border-thick) solid var(--color-border-default); }
+  .lyceum-table tbody tr { background: var(--color-surface-default); }
+  .lyceum-table tbody tr + tr > * { border-block-start: var(--size-border-default) solid var(--color-border-subtle); }
+  .lyceum-table--striped tbody tr:nth-child(even) { background: var(--color-surface-subtle); }
+  .lyceum-table--hover tbody tr:hover { background: var(--color-brand-subtle); }
+  .lyceum-table tbody tr[aria-selected="true"], .lyceum-table tbody tr.is-selected { background: var(--color-brand-subtle); }
+  .lyceum-table tbody tr[aria-selected="true"] > *, .lyceum-table tbody tr.is-selected > * { border-block-color: var(--color-brand-border); }
+  .lyceum-table .lyceum-table__num { text-align: end; font-variant-numeric: tabular-nums; }
+  .lyceum-table .lyceum-table__select { inline-size: 1%; padding-inline-end: 0; }
+  .lyceum-table--compact th, .lyceum-table--compact td { padding-block: var(--spacing-2xs); }
+
+  /* Sortable header: <th aria-sort="ascending"><button class="lyceum-table__sort">Name <svg…/></button></th> */
+  .lyceum-table__sort { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: var(--spacing-xs); cursor: pointer;
+    min-block-size: var(--size-control-sm); border-radius: var(--radius-sm); }
+  .lyceum-table__sort .lyceum-icon { color: var(--color-fg-subtle); }
+  .lyceum-table__sort:hover { color: var(--color-brand-fg); }
+  .lyceum-table__sort:focus-visible { outline: var(--size-border-thick) solid var(--color-focus-ring); outline-offset: 2px; }
+  th[aria-sort="ascending"] .lyceum-icon, th[aria-sort="descending"] .lyceum-icon { color: var(--color-brand-fg); }
+  .lyceum-table__num .lyceum-table__sort { flex-direction: row-reverse; }
+
+  .lyceum-table td.lyceum-table__empty { text-align: center; color: var(--color-fg-muted); padding-block: var(--spacing-2xl); }
+
+  /* Loading: <div class="lyceum-table-wrap" aria-busy="true"> + overlay */
+  .lyceum-table-wrap[aria-busy="true"] .lyceum-table { opacity: 0.35; pointer-events: none; }
+  .lyceum-table__loading { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-sm); }
+  .lyceum-table-wrap[aria-busy="true"] .lyceum-table__loading { display: flex; }
+
+  .lyceum-table-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-md); margin-block-start: var(--spacing-md);
+    font-size: var(--text-small-size); line-height: var(--text-small-line); color: var(--color-fg-muted); }
+}

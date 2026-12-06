@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button group · Lyceum design system</title>
+<link rel="stylesheet" href="../css/lyceum.css">
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/sprite.js" defer></script>
+<script src="../js/lyceum.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body data-page="button-group">
+<main id="main">
+<h1>Button group</h1>
+<p class="doc-lead">Segmented control for choosing one option (for example Day / Week / Month). Two implementations: radio inputs (form-friendly, no JS) or toggle buttons with <code>aria-pressed</code> (for HTMX / JS views).</p>
+<div class="doc-meta"><span><strong>Figma:</strong> Button group, Button group item</span><span><strong>Native element:</strong> radio inputs or <code>&lt;button aria-pressed&gt;</code></span></div>
+<div class="doc-example"><div class="doc-example__title">Radio based (no JavaScript)</div>
+<div class="doc-example__preview ">
+<fieldset>
+  <legend class="lyceum-visually-hidden">Calendar range</legend>
+  <div class="lyceum-btn-group">
+    <label class="lyceum-btn-group__item"><input type="radio" name="range1" value="day" checked><span>Day</span></label>
+    <label class="lyceum-btn-group__item"><input type="radio" name="range1" value="week"><span>Week</span></label>
+    <label class="lyceum-btn-group__item"><input type="radio" name="range1" value="month"><span>Month</span></label>
+  </div>
+</fieldset>
+</div></div>
+<div class="doc-example"><div class="doc-example__title">Toggle buttons (aria-pressed), three sizes</div>
+<div class="doc-example__preview ">
+<div class="lyceum-btn-group lyceum-btn-group--sm" role="group" aria-label="Range, small" data-segmented>
+  <button type="button" class="lyceum-btn-group__item" aria-pressed="true">Day</button>
+  <button type="button" class="lyceum-btn-group__item" aria-pressed="false">Week</button>
+  <button type="button" class="lyceum-btn-group__item" aria-pressed="false">Month</button>
+</div>
+<div class="lyceum-btn-group" role="group" aria-label="Range, medium" data-segmented>
+  <button type="button" class="lyceum-btn-group__item" aria-pressed="true">Day</button>
+  <button type="button" class="lyceum-btn-group__item" aria-pressed="false">Week</button>
+  <button type="button" class="lyceum-btn-group__item" aria-pressed="false">Month</button>
+</div>
+<div class="lyceum-btn-group lyceum-btn-group--lg" role="group" aria-label="Range, large" data-segmented>
+  <button type="button" class="lyceum-btn-group__item" aria-pressed="true">Day</button>
+  <button type="button" class="lyceum-btn-group__item" aria-pressed="false">Week</button>
+  <button type="button" class="lyceum-btn-group__item" aria-pressed="false">Month</button>
+</div>
+</div></div>
+<div class="doc-example"><div class="doc-example__title">Disabled</div>
+<div class="doc-example__preview ">
+<div class="lyceum-btn-group" role="group" aria-label="Range, disabled">
+  <button type="button" class="lyceum-btn-group__item" aria-pressed="true" disabled>Day</button>
+  <button type="button" class="lyceum-btn-group__item" aria-pressed="false" disabled>Week</button>
+</div>
+</div></div>
+<h2>Accessibility</h2>
+<ul><li>Radio variant: wrap in <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code>; arrows move between options natively.</li><li>Toggle variant: <code>role="group"</code> with <code>aria-label</code>; update <code>aria-pressed</code> on the clicked item.</li><li>Selected state is conveyed by fill and by ARIA, not by colour alone (the fill inverts).</li></ul>
+</main>
+</body>
+</html>

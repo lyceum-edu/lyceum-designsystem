@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breadcrumb · Lyceum design system</title>
+<link rel="stylesheet" href="../css/lyceum.css">
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/sprite.js" defer></script>
+<script src="../js/lyceum.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body data-page="breadcrumb">
+<main id="main">
+<h1>Breadcrumb</h1>
+<p class="doc-lead">Shows where the page sits in the hierarchy.</p>
+<div class="doc-meta"><span><strong>Figma:</strong> Breadcrumb, Breadcrumb item</span><span><strong>Native element:</strong> <code>&lt;nav aria-label&gt;</code> + <code>&lt;ol&gt;</code></span></div>
+<div class="doc-example"><div class="doc-example__title">Default</div>
+<div class="doc-example__preview ">
+<nav aria-label="Breadcrumb">
+  <ol class="lyceum-breadcrumb">
+    <li class="lyceum-breadcrumb__item"><a href="#">Home</a></li>
+    <li class="lyceum-breadcrumb__item"><a href="#">Classes</a></li>
+    <li class="lyceum-breadcrumb__item"><a href="#">7.B</a></li>
+    <li class="lyceum-breadcrumb__item"><span aria-current="page">Timetable</span></li>
+  </ol>
+</nav>
+</div></div>
+<div class="doc-example"><div class="doc-example__title">Collapsed with ellipsis</div>
+<div class="doc-example__preview ">
+<nav aria-label="Breadcrumb">
+  <ol class="lyceum-breadcrumb">
+    <li class="lyceum-breadcrumb__item"><a href="#">Home</a></li>
+    <li class="lyceum-breadcrumb__item"><button type="button" class="lyceum-breadcrumb__more" aria-label="Show hidden levels"><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-ellipsis"/></svg></button></li>
+    <li class="lyceum-breadcrumb__item"><a href="#">7.B</a></li>
+    <li class="lyceum-breadcrumb__item"><span aria-current="page">Timetable</span></li>
+  </ol>
+</nav>
+</div></div>
+<p>The separator is drawn in CSS and is not announced. On phones the list wraps; on very narrow screens consider showing only the parent link.</p>
+</main>
+</body>
+</html>

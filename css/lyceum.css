@@ -1,0 +1,13 @@
+/*!
+ * Lyceum design system — entry point.
+ * Layer order is declared once, here. Everything else only fills layers.
+ * Module stylesheets must wrap their rules in @layer modules { ... }.
+ */
+@layer reset, tokens, base, components, utilities, modules;
+
+@import url("./fonts.css") layer(base);
+@import url("./reset.css");
+@import url("./tokens.css");
+@import url("./base.css");
+@import url("./components.css");
+@import url("./utilities.css");

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colours · Lyceum design system</title>
+<link rel="stylesheet" href="../css/lyceum.css">
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/sprite.js" defer></script>
+<script src="../js/lyceum.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body data-page="colors">
+<main id="main">
+<h1>Colours</h1>
+<p class="doc-lead">Semantic tokens from Figma, exposed as <code>--color-*</code> custom properties on <code>:root</code>. Swatches below are read live from the computed styles, so they follow the Theme switcher.</p>
+<div id="swatches"></div>
+<h2>Rebranding</h2>
+<p>A school overrides the brand tokens in its own stylesheet. Nothing else changes.</p>
+<pre><code>:root {
+  --color-brand-solid: #1f7a4d;
+  --color-brand-solid-strong: #17673f;
+  --color-brand-fg: #17673f;
+  --color-brand-fg-strong: #0f4d2f;
+  --color-brand-text: #0f3d26;
+  --color-brand-text-strong: #0a2a1a;
+  --color-brand-subtle: #f1faf5;
+  --color-brand-subtle-strong: #cdeedb;
+  --color-brand-border: #8fd0ab;
+  --color-focus-ring: #1f7a4d;
+}</code></pre>
+<p>Keep ≥4.5:1 between <code>--color-fg-on-solid</code> and <code>--color-brand-solid</code>. The <a href="accessibility.html">contrast table</a> recalculates for the active theme.</p>
+<h2>Dark theme later</h2>
+<p>All components read tokens only, so a future <code>[data-theme="dark"]</code> block can redefine them without touching component CSS.</p>
+</main>
+</body>
+</html>

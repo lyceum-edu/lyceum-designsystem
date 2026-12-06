@@ -1,0 +1,100 @@
+/* Form controls. Figma: Form Field, Input, Number Input, Date Input, Dropdown,
+   Text area, Checkbox, Radio. Prefer native elements; classes only add looks. */
+@layer components {
+  /* Field wrapper: label + control + help/error text */
+  .lyceum-field { display: flex; flex-direction: column; gap: var(--spacing-xs); min-inline-size: 0;
+    max-inline-size: var(--lyceum-field-width, none); }
+  .lyceum-field--default { --lyceum-field-width: var(--size-field-default); }
+  .lyceum-label { font-size: var(--text-label-size); line-height: var(--text-label-line);
+    font-weight: var(--font-weight-medium); color: var(--color-fg-primary); }
+  .lyceum-label__optional, .lyceum-label__required { color: var(--color-fg-muted); font-weight: var(--font-weight-regular); }
+  .lyceum-label__required { color: var(--color-negative-fg); }
+  .lyceum-help { font-size: var(--text-small-size); line-height: var(--text-small-line); color: var(--color-fg-muted); }
+  .lyceum-error { font-size: var(--text-small-size); line-height: var(--text-small-line); color: var(--color-negative-fg);
+    display: flex; gap: var(--spacing-2xs); align-items: flex-start; }
+  .lyceum-field--disabled .lyceum-label, .lyceum-field--disabled .lyceum-help { color: var(--color-fg-subtle); }
+
+  /* Text-like controls: <input>, <select>, <textarea> */
+  .lyceum-input {
+    --input-h: var(--size-control-md);
+    inline-size: 100%; block-size: var(--input-h); padding-inline: var(--spacing-md);
+    background: var(--color-surface-default); color: var(--color-fg-primary);
+    border: var(--size-border-default) solid var(--color-border-control); border-radius: var(--radius-sm);
+    font-family: inherit; font-size: var(--text-input-size); line-height: var(--text-input-line);
+    appearance: none; transition: border-color var(--duration-fast) var(--ease-standard);
+  }
+  .lyceum-input:hover, .lyceum-input.is-hover { border-color: var(--color-border-control-hover); }
+  .lyceum-input:focus, .lyceum-input.is-focus { border-color: var(--color-brand-solid); outline: var(--size-border-thick) solid var(--color-focus-halo); outline-offset: 0; }
+  .lyceum-input:focus-visible { outline: var(--size-border-thick) solid var(--color-focus-halo); outline-offset: 0; }
+  .lyceum-input[aria-invalid="true"], .lyceum-input.is-invalid { border-color: var(--color-negative-solid); }
+  .lyceum-input[aria-invalid="true"]:focus { outline-color: var(--color-negative-border); }
+  .lyceum-input:disabled { background: var(--color-surface-subtle); border-color: var(--color-border-default);
+    color: var(--color-fg-subtle); cursor: not-allowed; }
+  .lyceum-input:read-only:not(:disabled):not(select) { background: var(--color-surface-subtle); }
+  .lyceum-input--sm { --input-h: var(--size-control-sm); padding-inline: var(--spacing-sm); }
+  .lyceum-input--lg { --input-h: var(--size-control-lg); }
+  .lyceum-input--narrow { inline-size: var(--size-input-narrow); }
+  .lyceum-input--default { inline-size: var(--size-input-default); }
+  textarea.lyceum-input { block-size: auto; min-block-size: 96px; padding-block: var(--spacing-sm); resize: vertical; }
+  input[type="date"].lyceum-input, input[type="time"].lyceum-input { min-inline-size: 140px; }
+  input[type="number"].lyceum-input { font-variant-numeric: tabular-nums; }
+
+  /* Select: wrap the native <select> to draw the chevron. */
+  .lyceum-select { position: relative; display: block; inline-size: 100%; }
+  .lyceum-select > .lyceum-input { padding-inline-end: calc(var(--spacing-md) + var(--size-icon-sm) + var(--spacing-sm)); text-overflow: ellipsis; }
+  .lyceum-select::after {
+    content: ""; position: absolute; inset-inline-end: var(--spacing-md); inset-block-start: 50%;
+    inline-size: var(--size-icon-sm); block-size: var(--size-icon-sm); margin-block-start: calc(var(--size-icon-sm) / -2);
+    background: var(--color-fg-muted); pointer-events: none;
+    -webkit-mask: var(--icon-mask-chevron-down) center / contain no-repeat; mask: var(--icon-mask-chevron-down) center / contain no-repeat;
+  }
+  .lyceum-select:has(:disabled)::after { opacity: 0.5; }
+  .lyceum-select--auto { inline-size: auto; display: inline-block; }
+
+  /* Input with a leading icon (e.g. search). */
+  .lyceum-input-wrap { position: relative; display: block; }
+  .lyceum-input-wrap > .lyceum-icon { position: absolute; inset-inline-start: var(--spacing-md); inset-block-start: 50%;
+    margin-block-start: calc(var(--size-icon-sm) / -2); color: var(--color-fg-muted); pointer-events: none; }
+  .lyceum-input-wrap > .lyceum-input { padding-inline-start: calc(var(--spacing-md) + var(--size-icon-sm) + var(--spacing-sm)); }
+
+  /* Checkbox & radio. Markup:
+     <label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input"><span>Label</span></label> */
+  .lyceum-choice { display: inline-flex; align-items: flex-start; gap: var(--spacing-sm); cursor: pointer;
+    font-size: var(--text-body-size); line-height: var(--text-body-line); color: var(--color-fg-primary); }
+  .lyceum-choice:has(:disabled) { color: var(--color-fg-subtle); cursor: not-allowed; }
+  .lyceum-choice__input {
+    appearance: none; flex: none; margin: 3px 0 0; position: relative;
+    inline-size: var(--size-choice-box); block-size: var(--size-choice-box);
+    background: var(--color-surface-default); border: var(--size-border-default) solid var(--color-border-control);
+    border-radius: var(--radius-sm); cursor: inherit; display: grid; place-content: center;
+  }
+  .lyceum-choice__input:hover:not(:disabled), .lyceum-choice__input.is-hover { border-color: var(--color-brand-solid); }
+  .lyceum-choice__input::after { content: ""; inline-size: var(--size-choice-mark); block-size: var(--size-choice-mark);
+    background: var(--color-fg-on-solid); opacity: 0;
+    -webkit-mask: var(--icon-mask-check) center / contain no-repeat; mask: var(--icon-mask-check) center / contain no-repeat; }
+  .lyceum-choice__input:checked, .lyceum-choice__input:indeterminate { background: var(--color-brand-solid); border-color: var(--color-brand-solid); }
+  .lyceum-choice__input:checked::after, .lyceum-choice__input:indeterminate::after { opacity: 1; }
+  .lyceum-choice__input:indeterminate::after { -webkit-mask-image: var(--icon-mask-minus); mask-image: var(--icon-mask-minus); }
+  .lyceum-choice__input:checked:hover:not(:disabled), .lyceum-choice__input:indeterminate:hover:not(:disabled) {
+    background: var(--color-brand-solid-strong); border-color: var(--color-brand-solid-strong); }
+  .lyceum-choice__input[aria-invalid="true"] { border-color: var(--color-negative-solid); }
+  .lyceum-choice__input[aria-invalid="true"]:checked, .lyceum-choice__input[aria-invalid="true"]:indeterminate { background: var(--color-negative-solid); }
+  .lyceum-choice__input:disabled { border-color: var(--color-border-default); background: var(--color-surface-subtle); }
+  .lyceum-choice__input:disabled:checked, .lyceum-choice__input:disabled:indeterminate { background: var(--color-brand-solid); border-color: var(--color-brand-solid); opacity: 0.5; }
+
+  .lyceum-choice__input[type="radio"] { border-radius: var(--radius-full); }
+  .lyceum-choice__input[type="radio"]::after { inline-size: 8px; block-size: 8px; border-radius: var(--radius-full);
+    background: var(--color-brand-solid); -webkit-mask: none; mask: none; }
+  .lyceum-choice__input[type="radio"]:checked { background: var(--color-surface-default); }
+  .lyceum-choice__input[type="radio"]:checked:hover:not(:disabled) { background: var(--color-surface-default); }
+  .lyceum-choice__input[type="radio"][aria-invalid="true"]:checked { background: var(--color-surface-default); border-color: var(--color-negative-solid); }
+  .lyceum-choice__input[type="radio"][aria-invalid="true"]::after { background: var(--color-negative-solid); }
+  .lyceum-choice__input[type="radio"]:disabled:checked { background: var(--color-surface-default); }
+  .lyceum-choice__input:focus-visible, .lyceum-choice__input.is-focus { outline: var(--size-border-thick) solid var(--color-focus-ring); outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--color-focus-halo); }
+
+  .lyceum-choice-group { display: flex; flex-direction: column; gap: var(--spacing-sm); }
+  .lyceum-choice-group--inline { flex-direction: row; flex-wrap: wrap; gap: var(--spacing-lg); }
+  @media (pointer: coarse) { .lyceum-choice { min-block-size: var(--size-touch-target); align-items: center; }
+    .lyceum-choice__input { margin-block: 0; } }
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table · Lyceum design system</title>
+<link rel="stylesheet" href="../css/lyceum.css">
+<link rel="stylesheet" href="assets/docs.css">
+
+<script src="assets/sprite.js" defer></script>
+<script src="../js/lyceum.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body data-page="table">
+<main id="main">
+<h1>Table</h1>
+<p class="doc-lead">Data table with toolbar (page size, search), sortable headers, row selection, status badges, loading and empty states, footer info and pagination. Semantic <code>&lt;table&gt;</code>; the wrapper scrolls on small screens instead of the page.</p>
+<div class="doc-meta"><span><strong>Figma:</strong> Table, Table header cell / row, Table cell / row, Table select cell, Table length / search / info / empty</span><span><strong>Native element:</strong> <code>&lt;table&gt;</code></span></div>
+<h2>Full table (sort and select work)</h2>
+<div class="doc-example"><div class="doc-example__title">Table</div><div class="doc-example__preview is-block">
+<div>
+<div class="lyceum-table-bar"><label class="lyceum-table-bar__group"><span class="lyceum-select lyceum-select--auto"><select class="lyceum-input" style="inline-size:72px" aria-label="Entries per page"><option>10</option><option>25</option><option>50</option></select></span> entries per page</label><label class="lyceum-table-bar__group lyceum-table-bar__search"><span>Search:</span><input type="search" class="lyceum-input" placeholder="Search…"></label></div>
+<div class="lyceum-table-wrap" data-demo-table role="region" aria-label="Students" tabindex="0">
+<table class="lyceum-table lyceum-table--striped">
+<caption class="lyceum-visually-hidden">Students, sortable</caption>
+<thead><tr><th scope="col" class="lyceum-table__select"><label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input" data-select-all aria-label="Select all rows"></label></th><th scope="col" aria-sort="ascending"><button type="button" class="lyceum-table__sort">Student <svg class="lyceum-icon" aria-hidden="true"><use href="#icon-arrow-up"/></svg></button></th><th scope="col" aria-sort="none"><button type="button" class="lyceum-table__sort">Programme <svg class="lyceum-icon" aria-hidden="true"><use href="#icon-chevrons-up-down"/></svg></button></th><th scope="col" aria-sort="none" class=lyceum-table__num><button type="button" class="lyceum-table__sort">Year <svg class="lyceum-icon" aria-hidden="true"><use href="#icon-chevrons-up-down"/></svg></button></th><th scope="col">Status</th><th scope="col" aria-sort="none" class=lyceum-table__num><button type="button" class="lyceum-table__sort">Grade <svg class="lyceum-icon" aria-hidden="true"><use href="#icon-chevrons-up-down"/></svg></button></th></tr></thead>
+<tbody>
+<tr data-row><td class="lyceum-table__select"><label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input" aria-label="Select Aaliyah Brown"></label></td><td>Aaliyah Brown</td><td>BSc Mathematics</td><td class="lyceum-table__num">2</td><td><span class="lyceum-badge lyceum-badge--success">Enrolled</span></td><td class="lyceum-table__num">78</td></tr>
+<tr data-row><td class="lyceum-table__select"><label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input" aria-label="Select Ben Carter"></label></td><td>Ben Carter</td><td>BA History</td><td class="lyceum-table__num">1</td><td><span class="lyceum-badge lyceum-badge--success">Enrolled</span></td><td class="lyceum-table__num">64</td></tr>
+<tr data-row><td class="lyceum-table__select"><label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input" checked aria-label="Select Chloe Dubois"></label></td><td>Chloe Dubois</td><td>BSc Biology</td><td class="lyceum-table__num">3</td><td><span class="lyceum-badge lyceum-badge--warning">On leave</span></td><td class="lyceum-table__num">71</td></tr>
+<tr data-row><td class="lyceum-table__select"><label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input" aria-label="Select Daniel Evans"></label></td><td>Daniel Evans</td><td>LLB Law</td><td class="lyceum-table__num">2</td><td><span class="lyceum-badge lyceum-badge--success">Enrolled</span></td><td class="lyceum-table__num">82</td></tr>
+<tr data-row><td class="lyceum-table__select"><label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input" aria-label="Select Elena Fischer"></label></td><td>Elena Fischer</td><td>BEng Civil Engineering</td><td class="lyceum-table__num">4</td><td><span class="lyceum-badge lyceum-badge--brand">Graduating</span></td><td class="lyceum-table__num">90</td></tr>
+<tr data-row><td class="lyceum-table__select"><label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input" aria-label="Select Farid Haddad"></label></td><td>Farid Haddad</td><td>BA Economics</td><td class="lyceum-table__num">1</td><td><span class="lyceum-badge lyceum-badge--negative">Withdrawn</span></td><td class="lyceum-table__num">45</td></tr>
+</tbody></table></div>
+<div class="lyceum-table-footer"><span aria-live="polite">Showing 1 to 6 of 57 entries · <span data-selected-count>0 selected</span></span><nav aria-label="Pagination"><ul class="lyceum-pagination"><li><a class="lyceum-pagination__item" href="#">Previous</a></li><li><a class="lyceum-pagination__item" href="#" aria-label="Page 1">1</a></li><li><span class="lyceum-pagination__gap" aria-hidden="true">…</span></li><li><a class="lyceum-pagination__item" href="#" aria-label="Page 4">4</a></li><li><a class="lyceum-pagination__item" href="#" aria-current="page" aria-label="Page 5">5</a></li><li><a class="lyceum-pagination__item" href="#" aria-label="Page 6">6</a></li><li><span class="lyceum-pagination__gap" aria-hidden="true">…</span></li><li><a class="lyceum-pagination__item" href="#" aria-label="Page 20">20</a></li><li><a class="lyceum-pagination__item" href="#">Next</a></li></ul></nav></div>
+</div></div></div>
+<h2>Loading</h2>
+<div class="doc-example"><div class="doc-example__title">aria-busy="true"</div><div class="doc-example__preview is-block">
+<p><button type="button" class="lyceum-btn lyceum-btn--secondary lyceum-btn--sm" data-toggle-busy="#tbl-busy" aria-pressed="true">Toggle loading</button></p>
+<div class="lyceum-table-wrap" id="tbl-busy" aria-busy="true" role="region" aria-label="Students loading" tabindex="0" style="margin-block-start:12px">
+<table class="lyceum-table lyceum-table--striped">
+<thead><tr><th scope="col">Student</th><th scope="col">Programme</th><th scope="col" class="lyceum-table__num">Year</th><th scope="col">Status</th><th scope="col" class="lyceum-table__num">Grade</th></tr></thead>
+<tbody>
+<tr><td>Aaliyah Brown</td><td>BSc Mathematics</td><td class="lyceum-table__num">2</td><td><span class="lyceum-badge lyceum-badge--success">Enrolled</span></td><td class="lyceum-table__num">78</td></tr>
+<tr><td>Ben Carter</td><td>BA History</td><td class="lyceum-table__num">1</td><td><span class="lyceum-badge lyceum-badge--success">Enrolled</span></td><td class="lyceum-table__num">64</td></tr>
+<tr><td>Chloe Dubois</td><td>BSc Biology</td><td class="lyceum-table__num">3</td><td><span class="lyceum-badge lyceum-badge--warning">On leave</span></td><td class="lyceum-table__num">71</td></tr>
+</tbody></table>
+<div class="lyceum-table__loading" role="status"><span class="lyceum-spinner" aria-hidden="true"></span><span>Loading data…</span></div>
+</div></div></div>
+<h2>Empty</h2>
+<div class="doc-example"><div class="doc-example__title">No results</div>
+<div class="doc-example__preview ">
+<div class="lyceum-table-wrap" role="region" aria-label="Students" tabindex="0" style="inline-size:100%">
+<table class="lyceum-table">
+<thead><tr><th scope="col">Student</th><th scope="col">Programme</th><th scope="col" class="lyceum-table__num">Year</th><th scope="col">Status</th><th scope="col" class="lyceum-table__num">Grade</th></tr></thead>
+<tbody><tr><td class="lyceum-table__empty" colspan="5">No matching records found</td></tr></tbody>
+</table></div>
+</div></div>
+<h2>Modifiers</h2>
+<div class="doc-scroll"><table class="doc-table"><thead><tr><th scope="col">Class / attribute</th><th scope="col">Effect</th></tr></thead><tbody><tr><td><code>.lyceum-table--striped</code></td><td>Alternating row tint (Figma default)</td></tr><tr><td><code>.lyceum-table--hover</code></td><td>Row hover tint</td></tr><tr><td><code>.lyceum-table--compact</code></td><td>Tighter rows</td></tr><tr><td><code>tr[aria-selected="true"]</code> / <code>.is-selected</code></td><td>Selected row (brand tint, brand borders)</td></tr><tr><td><code>.lyceum-table__num</code></td><td>Right-aligned tabular numbers</td></tr><tr><td><code>th[aria-sort]</code></td><td>Sort state; the arrow icon turns brand-coloured</td></tr></tbody></table></div>
+<h2>Accessibility</h2>
+<ul><li>Header cells are <code>&lt;th scope="col"&gt;</code>; give the table a <code>&lt;caption&gt;</code> (hidden visually if the page heading already says it).</li><li>The scroll wrapper is <code>role="region"</code> with a label and <code>tabindex="0"</code> so keyboard users can scroll a table that overflows (2.1.1).</li><li>Sorting: a <code>&lt;button&gt;</code> in the header plus <code>aria-sort</code> on the <code>&lt;th&gt;</code>. Update both after the server re-renders. Announce results with an <code>aria-live</code> status like “Showing 1 to 6 of 57”.</li><li>Row selection: a labelled checkbox per row; “select all” is tri-state. Selected row is also marked by the checkbox (not only the tint).</li><li>Loading: <code>aria-busy="true"</code> on the wrapper, visible text “Loading data…”.</li><li>Phones: the table keeps its natural width and scrolls inside the wrapper. For simple 2–3 column data you may instead render a definition list on narrow screens.</li></ul>
+</main>
+</body>
+</html>

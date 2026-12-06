@@ -1,0 +1,41 @@
+/*
+ * Lyceum module stylesheet: STARTER TEMPLATE.
+ * Copy to your module as static/<module-id>/<module-id>.css and rename the placeholders:
+ *   lyceum-example  →  your module id (e.g. lyceum-documents)
+ *
+ * Rules (full text: docs/modules.html)
+ *  1. Everything lives inside @layer modules.
+ *  2. Every selector starts with the owner attribute the Core puts on contributed elements.
+ *  3. Every class you invent starts with your module id.
+ *  4. Colours, sizes, radii, shadows, fonts: tokens only (var(--…)). No raw hex, no px colours.
+ *  5. Compose Core components by adding their classes to your markup. Never restyle their internals.
+ *  6. No bare element selectors, no Core class selectors (.lyceum-btn …) as the subject.
+ */
+@layer modules {
+  [data-lyceum-owner="lyceum-example"] {
+    /* Module-private custom properties: prefix with the module id. */
+    --lyceum-example-gap: var(--spacing-lg);
+  }
+
+  [data-lyceum-owner="lyceum-example"] .lyceum-example-panel {
+    display: grid;
+    gap: var(--lyceum-example-gap);
+    padding: var(--spacing-lg);
+    background: var(--color-surface-default);
+    border: var(--size-border-default) solid var(--color-border-default);
+    border-radius: var(--radius-lg);
+  }
+
+  [data-lyceum-owner="lyceum-example"] .lyceum-example-panel__title {
+    font-size: var(--text-h6-size);
+    line-height: var(--text-h6-line);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-fg-primary);
+  }
+
+  /* Respond to the space the module is given, not the viewport: use a container query. */
+  [data-lyceum-owner="lyceum-example"] { container-type: inline-size; }
+  @container (min-width: 40rem) {
+    [data-lyceum-owner="lyceum-example"] .lyceum-example-panel { grid-template-columns: 1fr 1fr; }
+  }
+}

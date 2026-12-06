@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkbox · Lyceum design system</title>
+<link rel="stylesheet" href="../css/lyceum.css">
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/sprite.js" defer></script>
+<script src="../js/lyceum.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body data-page="checkbox">
+<main id="main">
+<h1>Checkbox</h1>
+<p class="doc-lead">Native checkbox restyled with <code>appearance: none</code>, so keyboard, form submission and screen readers behave as usual. Supports indeterminate.</p>
+<div class="doc-meta"><span><strong>Figma:</strong> Checkbox</span><span><strong>Native element:</strong> <code>&lt;input type="checkbox"&gt;</code></span></div>
+<div class="doc-example"><div class="doc-example__title">Unchecked</div>
+<div class="doc-example__preview ">
+<label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input"><span>Default</span></label>
+<label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input is-hover"><span>Hover</span></label>
+<label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input is-focus"><span>Focus</span></label>
+<label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input" aria-invalid="true"><span>Error</span></label>
+<label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input" disabled><span>Disabled</span></label>
+</div></div>
+<div class="doc-example"><div class="doc-example__title">Checked</div>
+<div class="doc-example__preview ">
+<label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input" checked><span>Default</span></label>
+<label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input is-hover" checked><span>Hover</span></label>
+<label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input is-focus" checked><span>Focus</span></label>
+<label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input" checked aria-invalid="true"><span>Error</span></label>
+<label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input" checked disabled><span>Disabled</span></label>
+</div></div>
+<div class="doc-example"><div class="doc-example__title">Indeterminate (set from JavaScript: <code>input.indeterminate = true</code>)</div>
+<div class="doc-example__preview ">
+<label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input" data-indet><span>Default</span></label>
+<label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input is-hover" data-indet><span>Hover</span></label>
+<label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input" data-indet aria-invalid="true"><span>Error</span></label>
+<label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input" data-indet disabled><span>Disabled</span></label>
+</div></div>
+<div class="doc-example"><div class="doc-example__title">Group with fieldset</div>
+<div class="doc-example__preview ">
+<fieldset class="lyceum-field">
+  <legend class="lyceum-label">Notify me about</legend>
+  <div class="lyceum-choice-group">
+    <label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input" checked><span>Grades</span></label>
+    <label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input"><span>Absences</span></label>
+    <label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input"><span>Messages from teachers</span></label>
+  </div>
+</fieldset>
+</div></div>
+<script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('[data-indet]').forEach(function(c){c.indeterminate=true})})</script>
+<h2>Accessibility</h2>
+<ul><li>The whole label is clickable, giving a large hit area. On touch devices rows grow to 44px.</li><li>Group related boxes in <code>&lt;fieldset&gt;&lt;legend&gt;</code>.</li><li>Border 3.6:1 against the surface; the checked state is shown by fill <em>and</em> a tick glyph.</li></ul>
+</main>
+</body>
+</html>

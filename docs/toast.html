@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toast · Lyceum design system</title>
+<link rel="stylesheet" href="../css/lyceum.css">
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/sprite.js" defer></script>
+<script src="../js/lyceum.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body data-page="toast">
+<main id="main">
+<h1>Toast</h1>
+<p class="doc-lead">Short-lived notification on a dark surface. Created from JavaScript with <code>Lyceum.toast()</code>; lives in a polite live region.</p>
+<div class="doc-meta"><span><strong>Figma:</strong> Toast</span><span><strong>Native element:</strong> <code>&lt;div role="status"&gt;</code> live region</span></div>
+<div class="doc-example"><div class="doc-example__title">Static toasts</div>
+<div class="doc-example__preview is-col is-canvas">
+<div class="lyceum-toast" style="inline-size:100%;max-inline-size:380px"><svg class="lyceum-icon lyceum-toast__icon" aria-hidden="true"><use href="#icon-info"/></svg><span class="lyceum-toast__message">Changes saved successfully</span><button type="button" class="lyceum-toast__action">Undo</button><button type="button" class="lyceum-toast__close" aria-label="Dismiss"><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-x"/></svg></button></div>
+<div class="lyceum-toast lyceum-toast--success" style="inline-size:100%;max-inline-size:380px"><svg class="lyceum-icon lyceum-toast__icon" aria-hidden="true"><use href="#icon-circle-check"/></svg><span class="lyceum-toast__message">Changes saved successfully</span><button type="button" class="lyceum-toast__action">Undo</button><button type="button" class="lyceum-toast__close" aria-label="Dismiss"><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-x"/></svg></button></div>
+<div class="lyceum-toast lyceum-toast--warning" style="inline-size:100%;max-inline-size:380px"><svg class="lyceum-icon lyceum-toast__icon" aria-hidden="true"><use href="#icon-triangle-alert"/></svg><span class="lyceum-toast__message">Changes saved successfully</span><button type="button" class="lyceum-toast__action">Undo</button><button type="button" class="lyceum-toast__close" aria-label="Dismiss"><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-x"/></svg></button></div>
+<div class="lyceum-toast lyceum-toast--negative" style="inline-size:100%;max-inline-size:380px"><svg class="lyceum-icon lyceum-toast__icon" aria-hidden="true"><use href="#icon-circle-x"/></svg><span class="lyceum-toast__message">Changes saved successfully</span><button type="button" class="lyceum-toast__action">Undo</button><button type="button" class="lyceum-toast__close" aria-label="Dismiss"><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-x"/></svg></button></div>
+</div></div>
+<div class="doc-example" data-nocode><div class="doc-example__title">Trigger live toasts</div>
+<div class="doc-example__preview ">
+<button type="button" class="lyceum-btn lyceum-btn--secondary" data-toast="info" data-message="Message sent">Info</button>
+<button type="button" class="lyceum-btn lyceum-btn--secondary" data-toast="success" data-action data-message="Changes saved successfully">Success + Undo</button>
+<button type="button" class="lyceum-btn lyceum-btn--secondary" data-toast="warning" data-message="Connection is slow">Warning</button>
+<button type="button" class="lyceum-btn lyceum-btn--secondary" data-toast="negative" data-message="Could not save the grade">Negative</button>
+</div></div>
+<pre><code>Lyceum.toast({ message: "Grade saved", type: "success", actionLabel: "Undo",
+               onAction: () =&gt; undo(), timeout: 6000 });</code></pre>
+<h2>Accessibility</h2>
+<ul><li>The region is <code>aria-live="polite"</code>; the message is announced without stealing focus.</li><li>Auto-dismiss gives ≥6s by default (2.2.1). Never put the only way to complete a task in a toast. Pass <code>timeout: 0</code> to keep it until dismissed.</li><li>Text 15.5:1 and action link 7.6:1 on the dark surface.</li><li>Server-rendered messages (Django messages framework) should use Alert, which survives a page reload.</li></ul>
+</main>
+</body>
+</html>

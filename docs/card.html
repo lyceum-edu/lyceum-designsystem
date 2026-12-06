@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card · Lyceum design system</title>
+<link rel="stylesheet" href="../css/lyceum.css">
+<link rel="stylesheet" href="assets/docs.css">
+
+<script src="assets/sprite.js" defer></script>
+<script src="../js/lyceum.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body data-page="card">
+<main id="main">
+<h1>Card</h1>
+<p class="doc-lead">Container for a short, self-contained piece of content, optionally one link to the full record.</p>
+<div class="doc-meta"><span><strong>Figma:</strong> Card</span><span><strong>Native element:</strong> <code>&lt;article&gt;</code> (or <code>&lt;div&gt;</code>)</span></div>
+<div class="doc-example"><div class="doc-example__title">Default · Interactive (hover to see) · Selected</div>
+<div class="doc-example__preview is-canvas">
+<article class="lyceum-card">
+  <div class="lyceum-card__body"><h3 class="lyceum-card__title">Course title</h3><p class="lyceum-card__text">Short description of the course, programme or record shown in this card.</p></div>
+  <div class="lyceum-card__footer"><a class="lyceum-card__link" href="#">View details <svg class="lyceum-icon" aria-hidden="true"><use href="#icon-chevron-right"/></svg></a></div>
+</article>
+<article class="lyceum-card lyceum-card--interactive">
+  <div class="lyceum-card__body"><h3 class="lyceum-card__title">Course title</h3><p class="lyceum-card__text">Short description of the course, programme or record shown in this card.</p></div>
+  <div class="lyceum-card__footer"><a class="lyceum-card__link" href="#">View details <svg class="lyceum-icon" aria-hidden="true"><use href="#icon-chevron-right"/></svg></a></div>
+</article>
+<article class="lyceum-card lyceum-card--selected" aria-current="true">
+  <div class="lyceum-card__body"><h3 class="lyceum-card__title">Course title</h3><p class="lyceum-card__text">Short description of the course, programme or record shown in this card.</p></div>
+  <div class="lyceum-card__footer"><a class="lyceum-card__link" href="#">View details <svg class="lyceum-icon" aria-hidden="true"><use href="#icon-chevron-right"/></svg></a></div>
+</article>
+</div></div>
+<div class="doc-example"><div class="doc-example__title">Card grid (responsive, no media queries)</div>
+<div class="doc-example__preview is-canvas">
+<div class="lyceum-grid" style="inline-size:100%;--lyceum-grid-min:220px">
+  <article class="lyceum-card lyceum-card--fluid"><div class="lyceum-card__body"><h3 class="lyceum-card__title">Mathematics</h3><p class="lyceum-card__text">Year 7 · 4 lessons a week</p></div></article>
+  <article class="lyceum-card lyceum-card--fluid"><div class="lyceum-card__body"><h3 class="lyceum-card__title">Čeština</h3><p class="lyceum-card__text">Year 7 · 4 lessons a week</p></div></article>
+  <article class="lyceum-card lyceum-card--fluid"><div class="lyceum-card__body"><h3 class="lyceum-card__title">Fyzika</h3><p class="lyceum-card__text">Year 7 · 2 lessons a week</p></div></article>
+</div>
+</div></div>
+<h2>Accessibility</h2>
+<ul><li>A clickable card has <strong>one</strong> link; the CSS stretches its hit area over the card (<code>::after</code>), so there is a single tab stop and the link text names the destination. Make the link text specific (“View details of Mathematics”), or add <code>aria-label</code>.</li><li>Selected state sets <code>aria-current</code> or the appropriate control state in addition to the colour change.</li><li>Use a heading level that fits the page outline.</li></ul>
+</main>
+</body>
+</html>

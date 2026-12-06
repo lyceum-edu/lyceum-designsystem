@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module style guide · Lyceum design system</title>
+<link rel="stylesheet" href="../css/lyceum.css">
+<link rel="stylesheet" href="assets/docs.css">
+
+<script src="assets/sprite.js" defer></script>
+<script src="../js/lyceum.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body data-page="modules">
+<main id="main">
+<h1>Module style guide</h1>
+<p class="doc-lead">Modules are written by different authors. They need only HTML and this page to look consistent with the Core, and they can ship their own CSS without breaking (or being broken by) the Core.</p>
+<h2>The six rules</h2>
+<ol>
+<li><strong>Ship your own stylesheet and declare it in the manifest.</strong> The Core links it only when the module is enabled and the page needs it.</li>
+<li><strong>Put every rule in <code>@layer modules</code>.</strong> That layer is declared last in <code>lyceum.css</code>, so you can restyle freely without specificity hacks, and Core updates cannot override you by accident.</li>
+<li><strong>Prefix classes with your module id and scope under the owner attribute.</strong> The Core puts <code>data-lyceum-owner="&lt;module-id&gt;"</code> on every element a module contributes. Start each selector with it.</li>
+<li><strong>Use only published tokens</strong> (<code>var(--color-…)</code>, <code>--spacing-…</code>, <code>--radius-…</code>, <code>--size-…</code>, <code>--shadow-menu</code>, <code>--text-…</code>). Then themes apply to your module too.</li>
+<li><strong>Compose Core components by adding their classes</strong> to your markup (<code>lyceum-btn</code>, <code>lyceum-card</code>, …). Never override their internals (<code>.lyceum-btn__caret</code>, custom properties like <code>--btn-bg</code>…).</li>
+<li><strong>Do not style bare elements or Core classes globally</strong> (no <code>a {}</code>, <code>table {}</code>, <code>.lyceum-btn {}</code> as the subject).</li>
+</ol>
+<h2>Do and don’t</h2>
+<div class="doc-dodont">
+<div class="doc-do"><h4>Do</h4><pre><code>@layer modules {
+  [data-lyceum-owner="lyceum-documents"]
+    .lyceum-documents-viewer__toolbar {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--color-surface-default);
+    border-block-end: var(--size-border-default) solid
+      var(--color-border-default);
+  }
+}</code></pre></div>
+<div class="doc-dont"><h4>Don’t</h4><pre><code>/* not in a layer, raw colours, global scope */
+.toolbar { padding: 10px; background: #fff; }
+table td { border: 1px solid #ccc; }
+.lyceum-btn { border-radius: 0 !important; }</code></pre></div>
+<div class="doc-do"><h4>Do: compose</h4><pre><code>&lt;button class="lyceum-btn lyceum-btn--tertiary lyceum-btn--sm"&gt;
+  Download
+&lt;/button&gt;</code></pre></div>
+<div class="doc-dont"><h4>Don’t: re-skin</h4><pre><code>&lt;button class="lyceum-btn"
+        style="background:#0a0; --btn-bg:#0a0"&gt;
+  Download
+&lt;/button&gt;</code></pre></div>
+<div class="doc-do"><h4>Do: respond to the container</h4><pre><code>[data-lyceum-owner="x"] { container-type: inline-size; }
+@container (max-width: 40rem) { … }</code></pre></div>
+<div class="doc-dont"><h4>Don’t: assume the viewport</h4><pre><code>/* The module may sit in a narrow slot */
+@media (max-width: 600px) { … }</code></pre></div>
+</div>
+<h2>Manifest</h2>
+<pre><code># module manifest (example, owned by the Django side)
+id: lyceum-documents
+stylesheets:
+  - static/lyceum-documents/lyceum-documents.css</code></pre>
+<h2>Starter template</h2>
+<p>Copy <a href="../modules/template/module.css"><code>modules/template/module.css</code></a>, rename <code>lyceum-example</code> to your module id, and delete what you do not need.</p>
+<h2>Checklist for reviewers</h2>
+<ul><li>All rules inside <code>@layer modules</code></li><li>All selectors start with <code>[data-lyceum-owner="…"]</code></li><li>All new class names start with the module id</li><li>No hex / rgb / hsl values and no hard-coded font families</li><li>No <code>!important</code></li><li>Works at 320px wide and at 200% zoom; focus visible on every interactive element</li></ul>
+<p>Worked example: <a href="module-viewer.html">document viewer</a>.</p>
+</main>
+</body>
+</html>

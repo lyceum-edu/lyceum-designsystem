@@ -1,0 +1,178 @@
+/*!
+ * Lyceum design tokens
+ * Source of truth: Figma "Design system" library (file DejLRoDKQgosqVEUtVBvDg).
+ * Names match the Figma variables. Where a Figma value fails WCAG 2.1 AA the
+ * token carries the compliant value and the original is noted in a comment.
+ * Rebranding: override the --color-brand-* tokens (see README, "Theming").
+ */
+@layer tokens {
+  :root {
+    /* ── Colour: surfaces ─────────────────────────────── */
+    --color-surface-default: #f9f9fb;
+    --color-surface-canvas: #f1f3f6;
+    --color-surface-subtle: #f1f3f6;
+    --color-surface-muted: #e3e5eb;
+    --color-surface-strong: #cdd1da;
+    --color-surface-stronger: #9da5b4;
+    --color-surface-inverse: #1b1f28;
+
+    /* ── Colour: borders ──────────────────────────────── */
+    --color-border-subtle: #e3e5eb;
+    --color-border-default: #cdd1da;
+    --color-border-strong: #9da5b4;
+    /* Added: interactive-control outlines need 3:1 (WCAG 1.4.11).
+       Figma uses border-default (1.45:1) for inputs, which fails. */
+    --color-border-control: #7a8394;
+    --color-border-control-hover: #545d6d;
+
+    /* ── Colour: foreground ───────────────────────────── */
+    --color-fg-primary: #1b1f28;
+    --color-fg-secondary: #3f4655;
+    --color-fg-muted: #545d6d;
+    /* Figma #6d7688 = 4.11:1 on canvas (fails). #656e7f = 4.62:1. */
+    --color-fg-subtle: #656e7f;
+    /* Figma #9da5b4 = 2.36:1 (fails). Placeholder now equals fg-subtle. */
+    --color-fg-placeholder: #656e7f;
+    --color-fg-on-solid: #f9f9fb;
+    --color-fg-inverse: #f9f9fb;
+    --color-fg-inverse-muted: #9da5b4;
+    --color-gray-700: #3f4655;
+
+    /* ── Colour: brand ────────────────────────────────── */
+    --color-brand-solid: #1d79a7;
+    --color-brand-solid-strong: #18658b;
+    --color-brand-action: #1d79a7; /* alias in Figma; prefer brand-solid */
+    --color-brand-fg: #18658b;
+    --color-brand-fg-strong: #13506f;
+    --color-brand-text: #0e3c52;
+    --color-brand-text-strong: #0a2939;
+    --color-brand-subtle: #f2f9fd;
+    --color-brand-subtle-strong: #c7e6f5;
+    --color-brand-border: #96d0ed;
+    --color-brand-on-inverse: #66bae4;
+
+    /* ── Colour: success ──────────────────────────────── */
+    --color-success-solid: #1f9a58;
+    --color-success-fg: #187b46;
+    --color-success-text: #0f4a2c;
+    --color-success-text-strong: #0a321e;
+    --color-success-subtle: #f1faf4;
+    --color-success-subtle-strong: #cfeedb;
+    --color-success-border: #a3e0bb;
+    --color-success-on-inverse: #3bb872;
+
+    /* ── Colour: warning ──────────────────────────────── */
+    --color-warning-solid: #c77a0a;
+    --color-warning-fg: #a35f08;
+    --color-warning-text: #5f3a0b;
+    --color-warning-text-strong: #3e260a;
+    --color-warning-subtle: #fff8eb;
+    --color-warning-subtle-strong: #fde8bd;
+    --color-warning-border: #fbd388;
+    --color-warning-border-strong: #f8bb4f;
+    --color-warning-on-inverse: #f8bb4f;
+
+    /* ── Colour: negative ─────────────────────────────── */
+    --color-negative-solid: #d42e2e;
+    --color-negative-solid-strong: #b02424; /* derived: hover on solid */
+    --color-negative-fg: #b02424;
+    --color-negative-text: #651515;
+    --color-negative-text-strong: #430e0e;
+    --color-negative-subtle: #fcf2f2;
+    --color-negative-subtle-strong: #f6d1d1;
+    --color-negative-border: #eeacac;
+    --color-negative-on-inverse: #e68686;
+
+    /* ── Colour: focus ────────────────────────────────── */
+    --color-focus-ring: #1d79a7;       /* 4.60:1 on surface-default */
+    --color-focus-halo: #96d0ed;       /* soft halo, Figma checkbox focus */
+
+    /* ── Spacing ──────────────────────────────────────── */
+    --spacing-none: 0;
+    --spacing-3xs: 2px;
+    --spacing-2xs: 4px;
+    --spacing-xs: 6px;
+    --spacing-sm: 8px;
+    --spacing-md: 12px;
+    --spacing-lg: 16px;
+    --spacing-xl: 20px;
+    --spacing-2xl: 24px;
+    --spacing-3xl: 32px;
+    --spacing-4xl: 40px;
+
+    /* ── Radius ───────────────────────────────────────── */
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-full: 999px;
+
+    /* ── Sizes ────────────────────────────────────────── */
+    --size-control-sm: 28px;
+    --size-control-md: 32px;
+    --size-control-lg: 40px;
+    --size-control-xl: 48px;
+    --size-icon-sm: 16px;
+    --size-icon-md: 20px;
+    --size-icon-lg: 24px;
+    --size-border-default: 1px;
+    --size-border-thick: 2px;
+    --size-choice-box: 18px;
+    --size-choice-mark: 14px;
+    --size-input-narrow: 80px;
+    --size-input-default: 200px;
+    --size-field-default: 320px;
+    --size-alert-default: 420px;
+    --size-toast-default: 380px;
+    --size-card-default: 360px;
+    --size-dialog-sm: 400px;
+    --size-dialog-md: 560px;
+    --size-dialog-lg: 720px;
+    --size-track-default: 8px;
+    --size-spinner-sm: 16px;
+    --size-spinner-md: 24px;
+    --size-spinner-lg: 32px;
+    --size-divider-height: 16px;
+    --size-editor-default: 560px;
+    --size-editor-content-min-height: 160px;
+    --size-table-default: 960px;
+    /* Added: minimum touch target (WCAG 2.5.5 / 2.5.8) on coarse pointers. */
+    --size-touch-target: 44px;
+    --lucide-stroke-width: 2;
+
+    /* ── Shadow ───────────────────────────────────────── */
+    --shadow-menu: 0 4px 12px #1013191f, 0 1px 2px #10131914;
+
+    /* ── Typography ───────────────────────────────────── */
+    --font-family: "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+
+    --text-h4-size: 28px;  --text-h4-line: 36px;
+    --text-h6-size: 20px;  --text-h6-line: 28px;
+    --text-body-size: 14px; --text-body-line: 24px;
+    --text-small-size: 12px; --text-small-line: 20px;
+    --text-input-size: 13px; --text-input-line: 24px;
+    --text-label-size: 14px; --text-label-line: 20px;
+    --text-button-lg-size: 16px; --text-button-lg-line: 24px;
+    --text-button-size: 14px; --text-button-line: 24px;
+    --text-button-sm-size: 12px; --text-button-sm-line: 20px;
+    --text-caption-size: 12px; --text-caption-line: 16px; --text-caption-tracking: 0.5px;
+    --text-fineprint-size: 11px; --text-fineprint-line: 16px; --text-fineprint-tracking: 1px;
+
+    /* ── Motion ───────────────────────────────────────── */
+    --duration-fast: 120ms;
+    --duration-base: 200ms;
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+    /* ── Layering ─────────────────────────────────────── */
+    --z-dropdown: 100;
+    --z-drawer: 300;
+    --z-modal: 400;
+    --z-toast: 500;
+    --z-tooltip: 600;
+
+    color-scheme: light;
+  }
+}

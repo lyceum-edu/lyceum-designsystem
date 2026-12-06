@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text area · Lyceum design system</title>
+<link rel="stylesheet" href="../css/lyceum.css">
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/sprite.js" defer></script>
+<script src="../js/lyceum.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body data-page="textarea">
+<main id="main">
+<h1>Text area</h1>
+<p class="doc-lead">Multi-line text input. Same states as <a href="input.html">Input</a>.</p>
+<div class="doc-meta"><span><strong>Figma:</strong> Text area</span><span><strong>Native element:</strong> <code>&lt;textarea&gt;</code></span></div>
+<div class="doc-example"><div class="doc-example__title">States</div>
+<div class="doc-example__preview ">
+<div class="lyceum-field lyceum-field--default"><label class="lyceum-label" for="ta1">Message</label><textarea id="ta1" class="lyceum-input" rows="3" placeholder="Write your message…"></textarea><div class="lyceum-help">Visible to guardians.</div></div>
+<div class="lyceum-field lyceum-field--default"><label class="lyceum-label" for="ta2">Message</label><textarea id="ta2" class="lyceum-input is-focus" rows="3">Focused text</textarea></div>
+<div class="lyceum-field lyceum-field--default"><label class="lyceum-label" for="ta3">Message</label><textarea id="ta3" class="lyceum-input" rows="3" aria-invalid="true" aria-describedby="ta3-e"></textarea><div class="lyceum-error" id="ta3-e">A message is required.</div></div>
+<div class="lyceum-field lyceum-field--default lyceum-field--disabled"><label class="lyceum-label" for="ta4">Message</label><textarea id="ta4" class="lyceum-input" rows="3" disabled>Disabled text</textarea></div>
+</div></div>
+<p>Set <code>rows</code> for the initial height; users can resize vertically. Show a character counter with <code>aria-live="polite"</code> only if you enforce a limit (and warn before it is hit).</p>
+</main>
+</body>
+</html>

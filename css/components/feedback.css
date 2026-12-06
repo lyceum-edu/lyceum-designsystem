@@ -1,0 +1,114 @@
+/* Feedback. Figma: Alert, Toast, Badge, Spinner, Progress, Tooltip. */
+@layer components {
+  /* ── Alert ──────────────────────────────────────────────
+     <div class="lyceum-alert lyceum-alert--success" role="status"> … */
+  .lyceum-alert {
+    --alert-bg: var(--color-brand-subtle); --alert-border: var(--color-brand-border);
+    --alert-icon: var(--color-brand-fg); --alert-text: var(--color-brand-text); --alert-title: var(--color-brand-text-strong);
+    display: grid; grid-template-columns: auto 1fr auto; gap: var(--spacing-md); align-items: start;
+    padding: var(--spacing-md) var(--spacing-lg); max-inline-size: var(--size-alert-default);
+    background: var(--alert-bg); border: var(--size-border-default) solid var(--alert-border);
+    border-radius: var(--radius-sm); color: var(--alert-text);
+  }
+  .lyceum-alert--fluid { max-inline-size: none; }
+  .lyceum-alert--success { --alert-bg: var(--color-success-subtle); --alert-border: var(--color-success-border);
+    --alert-icon: var(--color-success-fg); --alert-text: var(--color-success-text); --alert-title: var(--color-success-text-strong); }
+  .lyceum-alert--warning { --alert-bg: var(--color-warning-subtle); --alert-border: var(--color-warning-border-strong);
+    --alert-icon: var(--color-warning-fg); --alert-text: var(--color-warning-text); --alert-title: var(--color-warning-text-strong); }
+  .lyceum-alert--negative { --alert-bg: var(--color-negative-subtle); --alert-border: var(--color-negative-border);
+    --alert-icon: var(--color-negative-fg); --alert-text: var(--color-negative-text); --alert-title: var(--color-negative-text-strong); }
+  .lyceum-alert__icon { color: var(--alert-icon); margin-block-start: var(--spacing-3xs); }
+  .lyceum-alert__title { font-size: var(--text-label-size); line-height: var(--text-label-line); font-weight: var(--font-weight-medium); color: var(--alert-title); }
+  .lyceum-alert__body { margin-block-start: var(--spacing-3xs); }
+  .lyceum-alert__close { all: unset; box-sizing: border-box; display: inline-grid; place-items: center; cursor: pointer;
+    inline-size: var(--size-control-sm); block-size: var(--size-control-sm); margin: -4px -8px 0 0; border-radius: var(--radius-sm); color: var(--alert-title); }
+  .lyceum-alert__close:hover { background: color-mix(in srgb, var(--alert-title) 10%, transparent); }
+  .lyceum-alert__close:focus-visible { outline: var(--size-border-thick) solid var(--color-focus-ring); outline-offset: 1px; }
+
+  /* ── Toast ──────────────────────────────────────────── */
+  .lyceum-toast-region { position: fixed; inset-block-end: var(--spacing-lg); inset-inline-end: var(--spacing-lg);
+    z-index: var(--z-toast); display: flex; flex-direction: column; gap: var(--spacing-sm); max-inline-size: calc(100vw - 2 * var(--spacing-lg)); }
+  .lyceum-toast {
+    --toast-accent: var(--color-brand-on-inverse);
+    display: flex; align-items: center; gap: var(--spacing-md); inline-size: var(--size-toast-default); max-inline-size: 100%;
+    padding: var(--spacing-md) var(--spacing-lg); background: var(--color-surface-inverse); color: var(--color-fg-inverse);
+    border-radius: var(--radius-sm); box-shadow: var(--shadow-menu);
+    animation: lyceum-toast-in var(--duration-base) var(--ease-standard);
+  }
+  .lyceum-toast--success { --toast-accent: var(--color-success-on-inverse); }
+  .lyceum-toast--warning { --toast-accent: var(--color-warning-on-inverse); }
+  .lyceum-toast--negative { --toast-accent: var(--color-negative-on-inverse); }
+  .lyceum-toast__icon { color: var(--toast-accent); }
+  .lyceum-toast__message { flex: 1; min-inline-size: 0; }
+  .lyceum-toast__action { all: unset; cursor: pointer; font-size: var(--text-button-sm-size); line-height: var(--text-button-sm-line);
+    font-weight: var(--font-weight-semibold); color: var(--color-brand-on-inverse); padding: var(--spacing-3xs) var(--spacing-xs); border-radius: var(--radius-sm); }
+  .lyceum-toast__action:hover { text-decoration: underline; }
+  .lyceum-toast__close { all: unset; cursor: pointer; display: inline-grid; place-items: center; color: var(--color-fg-inverse-muted);
+    inline-size: var(--size-control-sm); block-size: var(--size-control-sm); border-radius: var(--radius-sm); margin-inline-end: -8px; }
+  .lyceum-toast__close:hover { color: var(--color-fg-inverse); }
+  .lyceum-toast__action:focus-visible, .lyceum-toast__close:focus-visible { outline: var(--size-border-thick) solid var(--color-brand-on-inverse); outline-offset: 1px; }
+  @keyframes lyceum-toast-in { from { opacity: 0; transform: translateY(8px); } }
+
+  /* ── Badge ──────────────────────────────────────────── */
+  .lyceum-badge {
+    --badge-bg: var(--color-surface-muted); --badge-fg: var(--color-fg-secondary);
+    display: inline-flex; align-items: center; gap: var(--spacing-2xs); vertical-align: middle;
+    padding: 0 var(--spacing-sm); min-block-size: 20px; border-radius: var(--radius-full);
+    background: var(--badge-bg); color: var(--badge-fg);
+    font-size: var(--text-small-size); line-height: var(--text-small-line); font-weight: var(--font-weight-regular); white-space: nowrap;
+  }
+  .lyceum-badge--brand { --badge-bg: var(--color-brand-subtle-strong); --badge-fg: var(--color-brand-text-strong); }
+  .lyceum-badge--success { --badge-bg: var(--color-success-subtle-strong); --badge-fg: var(--color-success-text-strong); }
+  .lyceum-badge--warning { --badge-bg: var(--color-warning-subtle-strong); --badge-fg: var(--color-warning-text-strong); }
+  .lyceum-badge--negative { --badge-bg: var(--color-negative-subtle-strong); --badge-fg: var(--color-negative-text-strong); }
+  .lyceum-badge--solid { --badge-bg: var(--color-fg-muted); --badge-fg: var(--color-fg-on-solid); }
+  .lyceum-badge--solid.lyceum-badge--brand { --badge-bg: var(--color-brand-fg); }
+  .lyceum-badge--solid.lyceum-badge--success { --badge-bg: var(--color-success-fg); }
+  .lyceum-badge--solid.lyceum-badge--warning { --badge-bg: var(--color-warning-fg); }
+  .lyceum-badge--solid.lyceum-badge--negative { --badge-bg: var(--color-negative-fg); }
+  .lyceum-badge--lg { padding-inline: var(--spacing-md); min-block-size: 24px; font-size: var(--text-body-size); line-height: var(--text-body-line); font-weight: var(--font-weight-semibold); }
+
+  /* ── Spinner ────────────────────────────────────────── */
+  .lyceum-spinner { --spinner-size: var(--size-spinner-md); --spinner-color: var(--color-brand-solid);
+    display: inline-block; inline-size: var(--spinner-size); block-size: var(--spinner-size); border-radius: var(--radius-full);
+    border: max(2px, calc(var(--spinner-size) / 10)) solid color-mix(in srgb, var(--spinner-color) 20%, transparent);
+    border-block-start-color: var(--spinner-color); animation: lyceum-spin 0.8s linear infinite; }
+  .lyceum-spinner--sm { --spinner-size: var(--size-spinner-sm); }
+  .lyceum-spinner--lg { --spinner-size: var(--size-spinner-lg); }
+  .lyceum-spinner--neutral { --spinner-color: var(--color-fg-muted); }
+  @keyframes lyceum-spin { to { transform: rotate(360deg); } }
+
+  /* ── Progress ───────────────────────────────────────── */
+  .lyceum-progress { --progress-color: var(--color-brand-solid); display: flex; flex-direction: column; gap: var(--spacing-xs); max-inline-size: var(--size-field-default); }
+  .lyceum-progress--success { --progress-color: var(--color-success-solid); }
+  .lyceum-progress--warning { --progress-color: var(--color-warning-solid); }
+  .lyceum-progress--negative { --progress-color: var(--color-negative-solid); }
+  .lyceum-progress__header { display: flex; justify-content: space-between; gap: var(--spacing-sm); }
+  .lyceum-progress__label { font-size: var(--text-label-size); line-height: var(--text-label-line); font-weight: var(--font-weight-medium); }
+  .lyceum-progress__value { font-size: var(--text-small-size); line-height: var(--text-small-line); color: var(--color-fg-muted); }
+  .lyceum-progress__bar { appearance: none; border: 0; inline-size: 100%; block-size: var(--size-track-default); border-radius: var(--radius-full);
+    background: var(--color-surface-muted); overflow: hidden; accent-color: var(--progress-color); }
+  .lyceum-progress__bar::-webkit-progress-bar { background: var(--color-surface-muted); }
+  .lyceum-progress__bar::-webkit-progress-value { background: var(--progress-color); border-radius: var(--radius-full); transition: inline-size var(--duration-base); }
+  .lyceum-progress__bar::-moz-progress-bar { background: var(--progress-color); border-radius: var(--radius-full); }
+
+  /* ── Tooltip ────────────────────────────────────────────
+     <span class="lyceum-tooltip-host"><button aria-describedby="t1">…</button>
+       <span role="tooltip" id="t1" class="lyceum-tooltip">Text</span></span> */
+  .lyceum-tooltip-host { position: relative; display: inline-flex; }
+  .lyceum-tooltip {
+    position: absolute; z-index: var(--z-tooltip); inset-block-end: calc(100% + var(--spacing-sm)); inset-inline-start: 50%;
+    transform: translateX(-50%); inline-size: max-content; max-inline-size: 240px; padding: var(--spacing-2xs) var(--spacing-sm);
+    background: var(--color-surface-inverse); color: var(--color-fg-inverse); border-radius: var(--radius-sm);
+    font-size: var(--text-small-size); line-height: var(--text-small-line); pointer-events: none;
+    visibility: hidden; opacity: 0; transition: opacity var(--duration-fast); }
+  .lyceum-tooltip::after { content: ""; position: absolute; inset-inline-start: 50%; inset-block-start: 100%; margin-inline-start: -4px;
+    border: 4px solid transparent; border-block-start-color: var(--color-surface-inverse); }
+  .lyceum-tooltip-host:hover > .lyceum-tooltip, .lyceum-tooltip-host:focus-within > .lyceum-tooltip, .lyceum-tooltip.is-visible { visibility: visible; opacity: 1; }
+  .lyceum-tooltip--bottom { inset-block-end: auto; inset-block-start: calc(100% + var(--spacing-sm)); }
+  .lyceum-tooltip--bottom::after { inset-block-start: auto; inset-block-end: 100%; border-block-start-color: transparent; border-block-end-color: var(--color-surface-inverse); }
+  .lyceum-tooltip--end { inset-block-end: auto; inset-block-start: 50%; inset-inline-start: calc(100% + var(--spacing-sm)); transform: translateY(-50%); }
+  .lyceum-tooltip--end::after { inset-block-start: 50%; inset-inline-start: auto; inset-inline-end: 100%; margin: -4px 0 0; border-block-start-color: transparent; border-inline-end-color: var(--color-surface-inverse); }
+  .lyceum-tooltip--start { inset-block-end: auto; inset-block-start: 50%; inset-inline-start: auto; inset-inline-end: calc(100% + var(--spacing-sm)); transform: translateY(-50%); }
+  .lyceum-tooltip--start::after { inset-block-start: 50%; inset-inline-start: 100%; margin: -4px 0 0; border-block-start-color: transparent; border-inline-start-color: var(--color-surface-inverse); }
+}

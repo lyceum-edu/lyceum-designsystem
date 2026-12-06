@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pattern: settings form · Lyceum design system</title>
+<link rel="stylesheet" href="../css/lyceum.css">
+<link rel="stylesheet" href="assets/docs.css">
+
+<script src="assets/sprite.js" defer></script>
+<script src="../js/lyceum.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body data-page="pattern-form">
+<main id="main">
+<h1>Pattern: settings form</h1>
+<p class="doc-lead">A realistic form using fields, select, checkbox group, radios, text area, alert and buttons. Submit it empty to see error handling (demo script only).</p>
+<div class="doc-example" data-nocode><div class="doc-example__preview is-block">
+<form data-demo class="lyceum-stack" style="max-inline-size:480px" novalidate id="demo-form">
+<div id="form-summary"></div>
+<div class="lyceum-field"><label class="lyceum-label" for="f-name">Full name <span class="lyceum-label__required" aria-hidden="true">*</span></label><input id="f-name" class="lyceum-input" autocomplete="name" required aria-describedby="f-name-e"><div class="lyceum-error" id="f-name-e" hidden>Enter the student’s name.</div></div>
+<div class="lyceum-field"><label class="lyceum-label" for="f-class">Class</label><span class="lyceum-select"><select id="f-class" class="lyceum-input"><option>7.A</option><option selected>7.B</option><option>8.A</option></select></span></div>
+<div class="lyceum-field"><label class="lyceum-label" for="f-email">Guardian email <span class="lyceum-label__optional">(optional)</span></label><input id="f-email" type="email" class="lyceum-input" autocomplete="email"><div class="lyceum-help">We only use this for school messages.</div></div>
+<fieldset class="lyceum-field"><legend class="lyceum-label">Language</legend><div class="lyceum-choice-group lyceum-choice-group--inline"><label class="lyceum-choice"><input type="radio" name="lang" class="lyceum-choice__input" checked><span>Čeština</span></label><label class="lyceum-choice"><input type="radio" name="lang" class="lyceum-choice__input"><span>English</span></label></div></fieldset>
+<fieldset class="lyceum-field"><legend class="lyceum-label">Notifications</legend><div class="lyceum-choice-group"><label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input" checked><span>Grades</span></label><label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input"><span>Absences</span></label></div></fieldset>
+<div class="lyceum-field"><label class="lyceum-label" for="f-note">Note</label><textarea id="f-note" class="lyceum-input" rows="3"></textarea></div>
+<div class="lyceum-cluster"><button type="submit" class="lyceum-btn">Save changes</button><button type="reset" class="lyceum-btn lyceum-btn--tertiary">Reset</button></div>
+</form>
+<script>
+document.getElementById('demo-form').addEventListener('submit',function(){
+  var n=document.getElementById('f-name'),e=document.getElementById('f-name-e'),s=document.getElementById('form-summary');
+  var bad=!n.value.trim(); n.setAttribute('aria-invalid',bad); e.hidden=!bad;
+  s.innerHTML=bad?'<div class="lyceum-alert lyceum-alert--negative" role="alert" tabindex="-1" id="sum-a"><svg class="lyceum-icon lyceum-alert__icon" aria-hidden="true"><use href="#icon-circle-x"/></svg><div><div class="lyceum-alert__title">Please fix 1 error</div><div class="lyceum-alert__body"><a href="#f-name">Full name is required</a></div></div><span></span></div>':'<div class="lyceum-alert lyceum-alert--success" role="status"><svg class="lyceum-icon lyceum-alert__icon" aria-hidden="true"><use href="#icon-circle-check"/></svg><div><div class="lyceum-alert__title">Saved</div></div><span></span></div>';
+  if(bad){n.focus()}
+});
+</script>
+</div></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility · Lyceum design system</title>
+<link rel="stylesheet" href="../css/lyceum.css">
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/sprite.js" defer></script>
+<script src="../js/lyceum.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body data-page="accessibility">
+<main id="main">
+<h1>Accessibility</h1>
+<p class="doc-lead">Target: WCAG 2.1 AA. The table is computed in your browser from the active tokens, so it also checks a re-branded theme.</p>
+<h2>Contrast (live)</h2>
+<div id="contrast"></div>
+<p>Disabled controls are exempt from contrast requirements (WCAG 1.4.3 “inactive user interface component”). They are shown at reduced opacity.</p>
+<h2>Where Figma fails AA, and what the CSS does</h2>
+<div class="doc-scroll"><table class="doc-table"><thead><tr><th scope="col">Figma token / use</th><th scope="col">Figma value</th><th scope="col">Problem</th><th scope="col">Shipped value</th></tr></thead><tbody><tr><td><code>--color-fg-placeholder</code> placeholder text</td><td>#9da5b4</td><td>2.36:1 on surface-default. Fails 1.4.3 (needs 4.5).</td><td>#656e7f (5.0:1 on default, 4.6:1 on canvas). Same as subtle text. Never use placeholder as a label.</td></tr><tr><td><code>--color-fg-subtle</code> help text, icons</td><td>#6d7688</td><td>4.34:1 on default, 4.11:1 on canvas. Fails for 12px help text.</td><td>#656e7f</td></tr><tr><td>Input / checkbox / radio border</td><td><code>border-default</code> #cdd1da (hover #9da5b4)</td><td>1.45:1 (hover 2.36:1). Fails 1.4.11 non-text contrast (needs 3:1) for the boundary of a control.</td><td>New <code>--color-border-control</code> #7a8394 (3.6:1), hover <code>--color-border-control-hover</code> #545d6d</td></tr><tr><td>Pagination item border</td><td><code>border-default</code></td><td>Same as above</td><td><code>--color-border-control</code></td></tr><tr><td>Focus indication</td><td>Border colour change on inputs; 3px light-blue halo on checkbox</td><td>Halo #96d0ed is 1.6:1; border change alone is weak for 2.4.7 / 1.4.11</td><td>2px outline in <code>--color-focus-ring</code> (4.6:1), offset 2px, on every interactive element</td></tr><tr><td>Input text size</td><td>13px</td><td>Under 16px triggers zoom on iOS Safari on focus</td><td>Kept at 13px for desktop to match Figma; recommend 16px on touch (open design question)</td></tr><tr><td>Touch target</td><td>28 / 32px controls</td><td>Below 44px (WCAG 2.5.5 is AAA; 24px is the 2.2 AA minimum, which passes)</td><td>On <code>pointer: coarse</code> devices controls grow to 44px</td></tr></tbody></table></div>
+<h2>Things that cannot be built accessibly exactly as drawn</h2>
+<ul>
+<li><strong>Confirmation slider.</strong> Dragging is a path-based gesture with no keyboard or single-click equivalent (2.1.1, 2.5.1). It ships with a keyboard alternative (Enter / Space / →) which is a deliberate deviation from “slide to confirm”. Prefer a Modal for destructive actions; use the slider only where the physical gesture adds value.</li>
+<li><strong>Tooltips</strong> hold only supplementary text (1.4.13): they appear on hover <em>and</em> focus, stay while hovered and close with Esc (the optional JS adds Esc). Never put essential content in one.</li>
+<li><strong>Colour-only status.</strong> Badges and progress bars use colour. Always include text such as “Withdrawn” or “75%”.</li>
+<li><strong>Rich text editor toolbar</strong> is only a visual shell. A real editor needs its own keyboard model (roving tabindex in the toolbar).</li>
+<li><strong>Spinner.</strong> A moving loader is essential motion and stays animated under <code>prefers-reduced-motion</code>; all other transitions are removed.</li>
+</ul>
+<h2>Global behaviour</h2>
+<ul><li><code>:focus-visible</code> outline on everything focusable. No <code>outline: none</code> without a replacement.</li><li><code>prefers-reduced-motion: reduce</code> disables transitions and animations.</li><li>Layout uses relative units and wraps, tested at 320px and 200% zoom (no horizontal page scroll; wide tables scroll inside their own focusable region).</li><li>Skip link (<code>.lyceum-skip-link</code>) is the first focusable element.</li></ul>
+<h2>Keyboard summary</h2>
+<div class="doc-scroll"><table class="doc-table"><thead><tr><th scope="col">Component</th><th scope="col">Keys</th></tr></thead><tbody><tr><td>Button, link</td><td>Tab to focus. Enter (and Space for buttons) activates</td></tr><tr><td>Checkbox, radio</td><td>Space toggles checkbox; arrows move within a radio group</td></tr><tr><td>Select</td><td>Native: arrows / typing</td></tr><tr><td>Tabs</td><td>Tab into the tablist, ← → move, Home / End, Tab to the panel</td></tr><tr><td>Modal</td><td>Esc closes; focus is trapped and restored by <code>&lt;dialog&gt;</code></td></tr><tr><td>Menu (details)</td><td>Enter/Space opens; Tab through items; Esc closes and returns focus</td></tr><tr><td>Pagination, breadcrumb</td><td>Tab; Enter</td></tr><tr><td>Table sort</td><td>Tab to header button; Enter / Space</td></tr><tr><td>Confirmation slider</td><td>Tab to handle; Enter / Space / → confirms</td></tr></tbody></table></div>
+</main>
+</body>
+</html>

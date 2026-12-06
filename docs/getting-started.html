@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started · Lyceum design system</title>
+<link rel="stylesheet" href="../css/lyceum.css">
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/sprite.js" defer></script>
+<script src="../js/lyceum.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body data-page="getting-started">
+<main id="main">
+<h1>Getting started</h1>
+<p class="doc-lead">There is nothing to build. Copy the folders, link the stylesheet, done.</p>
+<h2>1. Copy the files</h2>
+<pre><code>static/lyceum/
+  css/      lyceum.css, fonts.css, tokens.css, reset.css, base.css, components.css, components/, utilities.css
+  fonts/    Noto Sans woff2 (Latin + Latin Extended)
+  icons/    sprite.svg (+ individual SVGs)
+  js/       lyceum.js (optional behaviours)</code></pre>
+<p>Keep <code>css/</code> and <code>fonts/</code> as siblings: <code>fonts.css</code> refers to <code>../fonts/</code>.</p>
+<h2>2. Link it in your base template</h2>
+<pre><code>{% load static %}
+&lt;link rel="stylesheet" href="{% static 'lyceum/css/lyceum.css' %}"&gt;
+&lt;script src="{% static 'lyceum/js/lyceum.js' %}" defer&gt;&lt;/script&gt;</code></pre>
+<h2>3. Use an icon</h2>
+<pre><code>&lt;svg class="lyceum-icon" aria-hidden="true"&gt;
+  &lt;use href="{% static 'lyceum/icons/sprite.svg' %}#icon-calendar"/&gt;
+&lt;/svg&gt;</code></pre>
+<p>External <code>&lt;use&gt;</code> works on a web server. For the sprite inline on every page (needed for <code>file://</code> or if you prefer a single request), include the contents of <code>sprite.svg</code> once in your base template and use <code>href="#icon-calendar"</code>.</p>
+<h2>Naming rules (BEM)</h2>
+<div class="doc-scroll"><table class="doc-table"><thead><tr><th scope="col">Part</th><th scope="col">Pattern</th><th scope="col">Example</th></tr></thead><tbody><tr><td>Block</td><td><code>.lyceum-{name}</code></td><td><code>.lyceum-card</code></td></tr><tr><td>Element</td><td><code>.lyceum-{block}__{element}</code></td><td><code>.lyceum-card__footer</code></td></tr><tr><td>Modifier</td><td><code>.lyceum-{block}--{modifier}</code></td><td><code>.lyceum-btn--secondary</code></td></tr><tr><td>State</td><td>ARIA attribute first, otherwise <code>.is-*</code></td><td><code>[aria-selected="true"]</code>, <code>.is-selected</code></td></tr></tbody></table></div>
+<p>State classes <code>.is-hover</code>, <code>.is-active</code>, <code>.is-focus</code> exist on buttons, inputs and checkboxes only to render static state matrices in documentation. Do not use them in application markup.</p>
+<h2>Layers</h2>
+<pre><code>@layer reset, tokens, base, components, utilities, modules;</code></pre>
+<h2>Versioning</h2>
+<p>Semantic versioning, tagged releases (<code>v0.1.0</code>). Pin a tag, copy the files. See <code>CHANGELOG.md</code>. Renaming or removing a class or token is a major change.</p>
+<h2>Serving the showcase</h2>
+<p>Open <code>docs/index.html</code> through any static server (for example <code>python3 -m http.server</code> in the repository root, then <code>/docs/</code>). Firefox blocks fonts loaded from a parent folder over <code>file://</code>.</p>
+</main>
+</body>
+</html>

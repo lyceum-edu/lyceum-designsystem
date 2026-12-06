@@ -1,0 +1,21 @@
+# Figma review notes
+
+Source: Figma “Design system” library (`DejLRoDKQgosqVEUtVBvDg`, page “Page 1”, 38 component frames).
+The two app frames from the original brief (schedule, lesson detail) and their shell, timetable, calendar,
+drawer and event list are **not in this library**, so they are not built yet. This library is the source of truth.
+
+## Inconsistencies and gaps
+- `--color-brand-action` and `--color-brand-solid` are both #1d79a7 (Modal uses the former). Kept both; prefer `brand-solid`.
+- Input text is 13px (`Input/Text`) while body is 14px; Button/Large has no published text style (16/24 assumed).
+- Button/Medium is weight 500 in Figma; the brief said 600. Figma used. Small is 600.
+- Tokens used in components but missing from the brief: `border-strong`, `brand-fg-strong`, `*-fg`, `*-text-strong`,
+  `*-border`, `*-on-inverse`, `negative-solid/subtle/border`, `surface-inverse`, `fg-inverse(-muted)`, sizes (`control-lg/xl`,
+  `icon-md/lg`, `choice-box/mark`, `dialog-*`, `toast`, `alert`, `card`, `track`, `editor`, …), `spacing-4xl`.
+- Derived (not in Figma): `--color-negative-solid-strong` (danger hover), `--color-border-control*`, `--color-focus-*`, `--size-touch-target`.
+- Neutral subtle badge has no fill in Figma; shipped with `surface-muted` so it reads on any surface.
+- Button disabled in Figma is a tint; shipped as 55% opacity.
+- Tab selected/hover colours, menu item sizes and tooltip padding were measured from screenshots (no variable data).
+
+## Cannot be built accessibly exactly as drawn
+See `docs/accessibility.html`: placeholder and subtle text contrast, input border contrast (1.4.11),
+confirmation slider (drag only), colour-only status in badges/progress, native select popup not themable.

@@ -1,0 +1,74 @@
+/* Button + button group. Figma: Button (variants Primary/Secondary/Tertiary,
+   sizes Small 28 / Medium 32 / Large 40, icon, icon-only, dropdown caret). */
+@layer components {
+  .lyceum-btn {
+    --btn-bg: var(--color-brand-solid); --btn-fg: var(--color-fg-on-solid); --btn-border: var(--color-brand-solid);
+    --btn-bg-hover: var(--color-brand-solid-strong); --btn-bg-active: var(--color-brand-fg-strong);
+    --btn-h: var(--size-control-md); --btn-px: var(--spacing-lg);
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--spacing-sm);
+    block-size: var(--btn-h); min-inline-size: var(--btn-h); padding-inline: var(--btn-px);
+    border: var(--size-border-default) solid var(--btn-border); border-radius: var(--radius-sm);
+    background: var(--btn-bg); color: var(--btn-fg);
+    font-family: inherit; font-size: var(--text-button-size); line-height: var(--text-button-line);
+    font-weight: var(--font-weight-medium); text-decoration: none; white-space: nowrap;
+    transition: background-color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard);
+    user-select: none;
+  }
+  .lyceum-btn:hover, .lyceum-btn.is-hover { background: var(--btn-bg-hover); color: var(--btn-fg); text-decoration: none; }
+  .lyceum-btn:active, .lyceum-btn.is-active { background: var(--btn-bg-active); }
+  .lyceum-btn.is-focus { outline: var(--size-border-thick) solid var(--color-focus-ring); outline-offset: 2px; }
+  .lyceum-btn:disabled, .lyceum-btn[aria-disabled="true"] {
+    opacity: 0.55; pointer-events: none; background: var(--btn-bg); }
+
+  .lyceum-btn--secondary {
+    --btn-bg: var(--color-surface-default); --btn-fg: var(--color-brand-fg); --btn-border: var(--color-brand-solid);
+    --btn-bg-hover: var(--color-brand-subtle); --btn-bg-active: var(--color-brand-subtle-strong);
+  }
+  .lyceum-btn--tertiary {
+    --btn-bg: var(--color-surface-muted); --btn-fg: var(--color-fg-primary); --btn-border: transparent;
+    --btn-bg-hover: var(--color-surface-strong); --btn-bg-active: var(--color-surface-stronger);
+  }
+  .lyceum-btn--danger {
+    --btn-bg: var(--color-negative-solid); --btn-border: var(--color-negative-solid);
+    --btn-bg-hover: var(--color-negative-solid-strong); --btn-bg-active: var(--color-negative-text);
+  }
+  .lyceum-btn--sm { --btn-h: var(--size-control-sm); --btn-px: var(--spacing-md); gap: var(--spacing-xs);
+    font-size: var(--text-button-sm-size); line-height: var(--text-button-sm-line); font-weight: var(--font-weight-semibold); }
+  .lyceum-btn--lg { --btn-h: var(--size-control-lg); --btn-px: var(--spacing-xl);
+    font-size: var(--text-button-lg-size); line-height: var(--text-button-lg-line); }
+  /* Icon-only: always give it an accessible name (aria-label). */
+  .lyceum-btn--icon { padding-inline: 0; inline-size: var(--btn-h); }
+  /* Dropdown caret segment: <span class="lyceum-btn__caret"> inside the button. */
+  .lyceum-btn__caret { align-self: stretch; display: inline-flex; align-items: center;
+    padding-inline-start: var(--spacing-sm); margin-inline-start: var(--spacing-2xs);
+    border-inline-start: var(--size-border-default) solid color-mix(in srgb, currentColor 35%, transparent); }
+  .lyceum-btn--tertiary .lyceum-btn__caret { border-inline-start-color: var(--color-border-strong); }
+
+  @media (pointer: coarse) {
+    .lyceum-btn { min-block-size: var(--size-touch-target); }
+    .lyceum-btn--icon { min-inline-size: var(--size-touch-target); }
+  }
+
+  /* Button group / segmented control. Figma: Button group, Button group item. */
+  .lyceum-btn-group { display: inline-flex; border-radius: var(--radius-sm); isolation: isolate; }
+  .lyceum-btn-group__item {
+    --btn-h: var(--size-control-md);
+    display: inline-flex; align-items: center; justify-content: center; position: relative;
+    block-size: var(--btn-h); padding-inline: var(--spacing-lg); cursor: pointer;
+    border: var(--size-border-default) solid var(--color-brand-solid);
+    background: var(--color-surface-default); color: var(--color-brand-fg);
+    font-size: var(--text-button-size); line-height: var(--text-button-line); font-weight: var(--font-weight-semibold);
+    font-family: inherit; white-space: nowrap;
+  }
+  .lyceum-btn-group__item + .lyceum-btn-group__item { margin-inline-start: calc(-1 * var(--size-border-default)); }
+  .lyceum-btn-group__item:first-child { border-start-start-radius: var(--radius-sm); border-end-start-radius: var(--radius-sm); }
+  .lyceum-btn-group__item:last-child { border-start-end-radius: var(--radius-sm); border-end-end-radius: var(--radius-sm); }
+  .lyceum-btn-group__item:hover, .lyceum-btn-group__item.is-hover { background: var(--color-brand-subtle); }
+  .lyceum-btn-group__item[aria-pressed="true"], .lyceum-btn-group__item:has(input:checked) {
+    background: var(--color-brand-solid); color: var(--color-fg-on-solid); z-index: 1; }
+  .lyceum-btn-group__item:has(input:focus-visible) { outline: var(--size-border-thick) solid var(--color-focus-ring); outline-offset: 2px; z-index: 2; }
+  .lyceum-btn-group__item:disabled, .lyceum-btn-group__item:has(input:disabled) { opacity: 0.55; cursor: not-allowed; }
+  .lyceum-btn-group--sm .lyceum-btn-group__item { --btn-h: var(--size-control-sm); font-size: var(--text-button-sm-size); padding-inline: var(--spacing-md); }
+  .lyceum-btn-group--lg .lyceum-btn-group__item { --btn-h: var(--size-control-lg); font-size: var(--text-button-lg-size); padding-inline: var(--spacing-xl); }
+  .lyceum-btn-group__item input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+}

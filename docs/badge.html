@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badge · Lyceum design system</title>
+<link rel="stylesheet" href="../css/lyceum.css">
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/sprite.js" defer></script>
+<script src="../js/lyceum.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body data-page="badge">
+<main id="main">
+<h1>Badge</h1>
+<p class="doc-lead">Small status label. Subtle (tinted) and solid variants, two sizes. Always include meaningful text: colour alone must not carry the meaning.</p>
+<div class="doc-meta"><span><strong>Figma:</strong> Badge</span><span><strong>Native element:</strong> <code>&lt;span&gt;</code></span></div>
+<div class="doc-example"><div class="doc-example__title">Subtle</div>
+<div class="doc-example__preview ">
+<span class="lyceum-badge">Neutral</span>
+<span class="lyceum-badge lyceum-badge--brand">Brand</span>
+<span class="lyceum-badge lyceum-badge--success">Enrolled</span>
+<span class="lyceum-badge lyceum-badge--warning">On leave</span>
+<span class="lyceum-badge lyceum-badge--negative">Withdrawn</span>
+</div></div>
+<div class="doc-example"><div class="doc-example__title">Solid</div>
+<div class="doc-example__preview ">
+<span class="lyceum-badge lyceum-badge--solid">Neutral</span>
+<span class="lyceum-badge lyceum-badge--solid lyceum-badge--brand">Brand</span>
+<span class="lyceum-badge lyceum-badge--solid lyceum-badge--success">Enrolled</span>
+<span class="lyceum-badge lyceum-badge--solid lyceum-badge--warning">On leave</span>
+<span class="lyceum-badge lyceum-badge--solid lyceum-badge--negative">Withdrawn</span>
+</div></div>
+<div class="doc-example"><div class="doc-example__title">Large</div>
+<div class="doc-example__preview ">
+<span class="lyceum-badge lyceum-badge--lg">Neutral</span>
+<span class="lyceum-badge lyceum-badge--lg lyceum-badge--brand lyceum-badge--lg">Brand</span>
+<span class="lyceum-badge lyceum-badge--lg lyceum-badge--solid lyceum-badge--success">Success</span>
+<span class="lyceum-badge lyceum-badge--lg lyceum-badge--solid lyceum-badge--negative">Negative</span>
+</div></div>
+<h2>Accessibility</h2>
+<ul><li>All pairs ≥4.5:1 (see <a href="accessibility.html">contrast table</a>), including solid variants with white text.</li><li>If a badge shows a count, give assistive tech the full phrase: <code>&lt;span class="lyceum-visually-hidden"&gt;unread messages&lt;/span&gt;</code>.</li></ul>
+</main>
+</body>
+</html>

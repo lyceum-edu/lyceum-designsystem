@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modal · Lyceum design system</title>
+<link rel="stylesheet" href="../css/lyceum.css">
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/sprite.js" defer></script>
+<script src="../js/lyceum.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body data-page="modal">
+<main id="main">
+<h1>Modal</h1>
+<p class="doc-lead">Native <code>&lt;dialog&gt;</code> opened with <code>showModal()</code>. The browser provides the backdrop, focus trap, <kbd>Esc</kbd> to close and focus restoration. Standard and danger variants; three widths.</p>
+<div class="doc-meta"><span><strong>Figma:</strong> Modal</span><span><strong>Native element:</strong> <code>&lt;dialog&gt;</code></span></div>
+<div class="doc-example"><div class="doc-example__title">Live (opens a real dialog)</div>
+<div class="doc-example__preview ">
+<button type="button" class="lyceum-btn" data-lyceum-open="#dlg-confirm">Open dialog</button>
+<button type="button" class="lyceum-btn lyceum-btn--danger" data-lyceum-open="#dlg-delete">Delete…</button>
+
+<dialog class="lyceum-modal" id="dlg-confirm" aria-labelledby="dlg-confirm-t" aria-describedby="dlg-confirm-d">
+  <form method="dialog">
+    <div class="lyceum-modal__header">
+      <h2 class="lyceum-modal__title" id="dlg-confirm-t">Dialog title</h2>
+      <button type="button" class="lyceum-btn lyceum-btn--icon lyceum-btn--tertiary lyceum-btn--sm" aria-label="Close" data-lyceum-close><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-x"/></svg></button>
+    </div>
+    <div class="lyceum-modal__body" id="dlg-confirm-d">Supporting text that explains the action and whether it can be undone.</div>
+    <div class="lyceum-modal__footer">
+      <button type="button" class="lyceum-btn lyceum-btn--secondary" data-lyceum-close>Cancel</button>
+      <button type="submit" class="lyceum-btn" value="confirm">Confirm</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="lyceum-modal lyceum-modal--sm" id="dlg-delete" aria-labelledby="dlg-delete-t" aria-describedby="dlg-delete-d">
+  <form method="dialog">
+    <div class="lyceum-modal__header">
+      <svg class="lyceum-icon lyceum-icon--md lyceum-modal__icon" aria-hidden="true"><use href="#icon-triangle-alert"/></svg>
+      <h2 class="lyceum-modal__title" id="dlg-delete-t">Delete student?</h2>
+      <button type="button" class="lyceum-btn lyceum-btn--icon lyceum-btn--tertiary lyceum-btn--sm" aria-label="Close" data-lyceum-close><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-x"/></svg></button>
+    </div>
+    <div class="lyceum-modal__body" id="dlg-delete-d">This permanently removes the record and cannot be undone.</div>
+    <div class="lyceum-modal__footer">
+      <button type="button" class="lyceum-btn lyceum-btn--secondary" data-lyceum-close autofocus>Cancel</button>
+      <button type="submit" class="lyceum-btn lyceum-btn--danger" value="delete">Delete</button>
+    </div>
+  </form>
+</dialog>
+</div></div>
+<div class="doc-example" data-nocode><div class="doc-example__title">Static preview of the Figma variants</div>
+<div class="doc-example__preview is-canvas">
+<div class="lyceum-modal lyceum-modal--static lyceum-modal--sm" style="box-shadow:var(--shadow-menu)">
+  <div class="lyceum-modal__header"><h3 class="lyceum-modal__title">Dialog title</h3><span class="lyceum-btn lyceum-btn--icon lyceum-btn--tertiary lyceum-btn--sm"><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-x"/></svg></span></div>
+  <div class="lyceum-modal__body">Supporting text that explains the action and whether it can be undone.</div>
+  <div class="lyceum-modal__footer"><span class="lyceum-btn lyceum-btn--secondary">Cancel</span><span class="lyceum-btn">Confirm</span></div>
+</div>
+<div class="lyceum-modal lyceum-modal--static" style="box-shadow:var(--shadow-menu)">
+  <div class="lyceum-modal__header"><svg class="lyceum-icon lyceum-icon--md lyceum-modal__icon" aria-hidden="true"><use href="#icon-triangle-alert"/></svg><h3 class="lyceum-modal__title">Dialog title</h3><span class="lyceum-btn lyceum-btn--icon lyceum-btn--tertiary lyceum-btn--sm"><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-x"/></svg></span></div>
+  <div class="lyceum-modal__body">Supporting text that explains the action and whether it can be undone.</div>
+  <div class="lyceum-modal__footer"><span class="lyceum-btn lyceum-btn--secondary">Cancel</span><span class="lyceum-btn lyceum-btn--danger">Delete</span></div>
+</div>
+</div></div>
+<h2>Accessibility</h2>
+<ul><li><code>aria-labelledby</code> → title, <code>aria-describedby</code> → body. Title is a heading.</li><li>Put <code>autofocus</code> on the safest button (Cancel) in destructive dialogs.</li><li>Always provide a visible Close or Cancel; backdrop click and Esc are extras.</li><li>Do not use a modal for content people may need to compare with the page behind it.</li><li>Widths: <code>--sm</code> 400, default 560, <code>--lg</code> 720. They shrink to the viewport minus 32px, so there is no horizontal scroll at 320px.</li></ul>
+</main>
+</body>
+</html>

@@ -1,0 +1,63 @@
+/* Base: sensible defaults for bare elements. Components never depend on these. */
+@layer base {
+  html { font-family: var(--font-family); font-size: 100%; }
+  body {
+    background: var(--color-surface-canvas);
+    color: var(--color-fg-primary);
+    font-size: var(--text-body-size);
+    line-height: var(--text-body-line);
+    font-weight: var(--font-weight-regular);
+  }
+
+  h1, h2, h3, h4, h5, h6 { color: var(--color-fg-primary); font-weight: var(--font-weight-semibold); }
+  h1, h2, h3, h4 { font-size: var(--text-h4-size); line-height: var(--text-h4-line); }
+  h5, h6 { font-size: var(--text-h6-size); line-height: var(--text-h6-line); }
+  h3 { font-size: 24px; line-height: 32px; }
+  h4 { font-size: var(--text-h6-size); line-height: var(--text-h6-line); }
+  h5 { font-size: 16px; line-height: 24px; }
+  h6 { font-size: var(--text-body-size); line-height: var(--text-body-line); }
+
+  p + p, p + ul, p + ol, ul + p, ol + p { margin-block-start: var(--spacing-md); }
+  small { font-size: var(--text-small-size); line-height: var(--text-small-line); }
+  strong, b { font-weight: var(--font-weight-semibold); }
+  hr { border: 0; border-block-start: var(--size-border-default) solid var(--color-border-subtle); margin-block: var(--spacing-lg); }
+  ul, ol { padding-inline-start: var(--spacing-2xl); }
+  li + li { margin-block-start: var(--spacing-3xs); }
+
+  a { color: var(--color-brand-fg); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  a:hover { color: var(--color-brand-text); text-decoration-thickness: 2px; }
+
+  code, kbd, samp, pre { font-family: var(--font-family-mono); font-size: 0.9em; }
+  code { background: var(--color-surface-muted); padding: 0 var(--spacing-2xs); border-radius: var(--radius-sm); }
+  kbd {
+    background: var(--color-surface-default); border: var(--size-border-default) solid var(--color-border-default);
+    border-block-end-width: 2px; border-radius: var(--radius-sm); padding: 0 var(--spacing-xs);
+  }
+  pre { overflow: auto; background: var(--color-surface-inverse); color: var(--color-fg-inverse);
+    padding: var(--spacing-lg); border-radius: var(--radius-lg); line-height: 1.6; }
+  pre code { background: none; padding: 0; color: inherit; }
+
+  ::placeholder { color: var(--color-fg-placeholder); opacity: 1; }
+  ::selection { background: var(--color-brand-subtle-strong); color: var(--color-brand-text-strong); }
+
+  :focus-visible {
+    outline: var(--size-border-thick) solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+  :focus:not(:focus-visible) { outline: none; }
+
+  /* Skip link: first focusable element of every page. */
+  .lyceum-skip-link {
+    position: absolute; inset-inline-start: var(--spacing-md); inset-block-start: -100px; z-index: var(--z-tooltip);
+    background: var(--color-surface-inverse); color: var(--color-fg-inverse);
+    padding: var(--spacing-sm) var(--spacing-lg); border-radius: var(--radius-md); text-decoration: none;
+  }
+  .lyceum-skip-link:focus { inset-block-start: var(--spacing-md); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *:not(.lyceum-spinner), *::before, *::after {
+      animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+    }
+  }
+}

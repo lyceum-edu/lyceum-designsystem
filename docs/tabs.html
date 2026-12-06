@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabs · Lyceum design system</title>
+<link rel="stylesheet" href="../css/lyceum.css">
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/sprite.js" defer></script>
+<script src="../js/lyceum.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body data-page="tabs">
+<main id="main">
+<h1>Tabs</h1>
+<p class="doc-lead">Switch between related panels without leaving the page. Requires <code>lyceum.js</code> for arrow-key support and panel switching (or drive it with HTMX and server state).</p>
+<div class="doc-meta"><span><strong>Figma:</strong> Tab, Tabs</span><span><strong>Native element:</strong> <code>role="tablist"</code> / <code>tab</code> / <code>tabpanel</code></span></div>
+<div class="doc-example"><div class="doc-example__title">Interactive</div>
+<div class="doc-example__preview is-block">
+<div style="inline-size:100%">
+<div class="lyceum-tabs" role="tablist" aria-label="Student record">
+  <button type="button" class="lyceum-tab" role="tab" id="t-over" aria-controls="p-over" aria-selected="true">Overview</button>
+  <button type="button" class="lyceum-tab" role="tab" id="t-grades" aria-controls="p-grades" aria-selected="false" tabindex="-1">Grades</button>
+  <button type="button" class="lyceum-tab" role="tab" id="t-abs" aria-controls="p-abs" aria-selected="false" tabindex="-1">Absences</button>
+  <button type="button" class="lyceum-tab" role="tab" id="t-arch" aria-controls="p-arch" aria-selected="false" tabindex="-1" disabled>Archive</button>
+</div>
+<div class="lyceum-tabpanel" role="tabpanel" id="p-over" aria-labelledby="t-over" tabindex="0">Overview content.</div>
+<div class="lyceum-tabpanel" role="tabpanel" id="p-grades" aria-labelledby="t-grades" tabindex="0" hidden>Grades content.</div>
+<div class="lyceum-tabpanel" role="tabpanel" id="p-abs" aria-labelledby="t-abs" tabindex="0" hidden>Absences content.</div>
+<div class="lyceum-tabpanel" role="tabpanel" id="p-arch" aria-labelledby="t-arch" tabindex="0" hidden>Archive content.</div>
+</div>
+</div></div>
+<div class="doc-example" data-nocode><div class="doc-example__title">States (Figma: default · hover · selected · disabled)</div>
+<div class="doc-example__preview ">
+<div class="lyceum-tabs" role="presentation">
+  <span class="lyceum-tab">Default</span><span class="lyceum-tab" style="color:var(--color-fg-primary);border-block-end-color:var(--color-border-default)">Hover</span>
+  <span class="lyceum-tab" aria-selected="true">Selected</span><span class="lyceum-tab" aria-disabled="true">Disabled</span>
+</div>
+</div></div>
+<h2>Accessibility</h2>
+<ul><li>Roving tabindex: only the selected tab is in the Tab order; ← → Home End move between tabs. Panels are focusable (<code>tabindex="0"</code>) when they contain no focusable content.</li><li>If tabs navigate to different URLs, use a normal <code>&lt;nav&gt;</code> with links and <code>aria-current="page"</code> instead of the tab roles.</li><li>Selected tab: brand text 6.1:1 plus a 2px underline (3:1+).</li></ul>
+</main>
+</body>
+</html>

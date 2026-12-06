@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select · Lyceum design system</title>
+<link rel="stylesheet" href="../css/lyceum.css">
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/sprite.js" defer></script>
+<script src="../js/lyceum.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body data-page="select">
+<main id="main">
+<h1>Select</h1>
+<p class="doc-lead">Native <code>&lt;select&gt;</code> wrapped for the chevron. Uses the OS picker, which is the most accessible and the best on phones. This is the Figma “Dropdown”.</p>
+<div class="doc-meta"><span><strong>Figma:</strong> Dropdown</span><span><strong>Native element:</strong> <code>&lt;select&gt;</code></span></div>
+<div class="doc-example"><div class="doc-example__title">States</div>
+<div class="doc-example__preview ">
+<span class="lyceum-select" style="max-inline-size:200px"><select class="lyceum-input" aria-label="Default"><option>Default</option><option>Second</option></select></span>
+<span class="lyceum-select" style="max-inline-size:200px"><select class="lyceum-input is-hover" aria-label="Hover"><option>Hover</option></select></span>
+<span class="lyceum-select" style="max-inline-size:200px"><select class="lyceum-input is-focus" aria-label="Focus"><option>Focus</option></select></span>
+<span class="lyceum-select" style="max-inline-size:200px"><select class="lyceum-input" aria-invalid="true" aria-label="Error"><option>Error</option></select></span>
+<span class="lyceum-select" style="max-inline-size:200px"><select class="lyceum-input" disabled aria-label="Disabled"><option>Disabled</option></select></span>
+</div></div>
+<div class="doc-example"><div class="doc-example__title">Sizes, with label</div>
+<div class="doc-example__preview ">
+<div class="lyceum-field" style="inline-size:200px"><label class="lyceum-label" for="sel1">Class</label>
+<span class="lyceum-select"><select id="sel1" class="lyceum-input lyceum-input--sm"><option>7.A</option><option>7.B</option></select></span></div>
+<div class="lyceum-field" style="inline-size:200px"><label class="lyceum-label" for="sel2">Class</label>
+<span class="lyceum-select"><select id="sel2" class="lyceum-input"><option>7.A</option><option>7.B</option></select></span></div>
+<div class="lyceum-field" style="inline-size:200px"><label class="lyceum-label" for="sel3">Class</label>
+<span class="lyceum-select"><select id="sel3" class="lyceum-input lyceum-input--lg"><option>7.A</option><option>7.B</option></select></span></div>
+</div></div>
+<h2>Notes</h2>
+<p>The popup list is drawn by the browser, so option hover and selected colours (Figma “Menu Item”) cannot be themed on a native select. Where a fully styled listbox is genuinely required, build it as a separate, reviewed component with the combobox pattern; it is intentionally not part of this version.</p>
+</main>
+</body>
+</html>

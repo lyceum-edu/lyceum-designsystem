@@ -1,0 +1,89 @@
+/*
+ * Worked example: "lyceum-documents" module, document viewer.
+ * Declared in the module manifest as its stylesheet; the Core links it only on pages that need it.
+ * Uses only published tokens and Core components (.lyceum-btn, .lyceum-btn-group, .lyceum-input, .lyceum-select).
+ */
+@layer modules {
+  [data-lyceum-owner="lyceum-documents"] { container-type: inline-size; }
+
+  [data-lyceum-owner="lyceum-documents"] .lyceum-documents-viewer {
+    --lyceum-documents-thumbs: 168px;
+    display: grid;
+    grid-template-columns: var(--lyceum-documents-thumbs) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: "toolbar toolbar" "thumbs canvas";
+    block-size: min(72vh, 720px);
+    min-block-size: 360px;
+    background: var(--color-surface-muted);
+    border: var(--size-border-default) solid var(--color-border-default);
+    border-radius: var(--radius-lg);
+    overflow: clip;
+  }
+
+  /* Toolbar: Core buttons inside a module-owned flex row */
+  [data-lyceum-owner="lyceum-documents"] .lyceum-documents-viewer__toolbar {
+    grid-area: toolbar;
+    display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--color-surface-default);
+    border-block-end: var(--size-border-default) solid var(--color-border-default);
+  }
+  [data-lyceum-owner="lyceum-documents"] .lyceum-documents-viewer__title {
+    margin-inline-end: auto; min-inline-size: 0;
+    font-weight: var(--font-weight-semibold); color: var(--color-fg-primary);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  [data-lyceum-owner="lyceum-documents"] .lyceum-documents-viewer__page-input { inline-size: var(--size-input-narrow); text-align: center; }
+
+  /* Thumbnails */
+  [data-lyceum-owner="lyceum-documents"] .lyceum-documents-viewer__thumbs {
+    grid-area: thumbs; margin: 0; padding: var(--spacing-md); list-style: none;
+    display: flex; flex-direction: column; gap: var(--spacing-md); overflow-y: auto;
+    background: var(--color-surface-subtle);
+    border-inline-end: var(--size-border-default) solid var(--color-border-default);
+  }
+  [data-lyceum-owner="lyceum-documents"] .lyceum-documents-viewer__thumb {
+    display: grid; gap: var(--spacing-2xs); justify-items: center; inline-size: 100%; padding: var(--spacing-xs);
+    background: transparent; border: var(--size-border-thick) solid transparent; border-radius: var(--radius-md);
+    color: var(--color-fg-secondary); font-size: var(--text-small-size); cursor: pointer;
+  }
+  [data-lyceum-owner="lyceum-documents"] .lyceum-documents-viewer__thumb:hover { background: var(--color-surface-muted); }
+  [data-lyceum-owner="lyceum-documents"] .lyceum-documents-viewer__thumb[aria-current="true"] {
+    border-color: var(--color-brand-solid); background: var(--color-brand-subtle); color: var(--color-brand-text);
+  }
+  [data-lyceum-owner="lyceum-documents"] .lyceum-documents-viewer__thumb-page {
+    inline-size: 100%; aspect-ratio: 1 / 1.414; background: var(--color-surface-default);
+    border: var(--size-border-default) solid var(--color-border-default); border-radius: var(--radius-sm);
+    display: grid; align-content: start; gap: var(--spacing-2xs); padding: var(--spacing-xs);
+  }
+  [data-lyceum-owner="lyceum-documents"] .lyceum-documents-viewer__thumb-line { block-size: 3px; background: var(--color-surface-strong); border-radius: var(--radius-full); }
+  [data-lyceum-owner="lyceum-documents"] .lyceum-documents-viewer__thumb-line:nth-child(3n) { inline-size: 60%; }
+
+  /* Page canvas */
+  [data-lyceum-owner="lyceum-documents"] .lyceum-documents-viewer__canvas {
+    grid-area: canvas; overflow: auto; padding: var(--spacing-2xl); display: grid; justify-items: center; align-content: start;
+  }
+  [data-lyceum-owner="lyceum-documents"] .lyceum-documents-viewer__page {
+    inline-size: min(100%, calc(560px * var(--lyceum-documents-zoom, 1))); aspect-ratio: 1 / 1.414;
+    padding: calc(var(--spacing-3xl) * var(--lyceum-documents-zoom, 1));
+    background: var(--color-surface-default); color: var(--color-fg-primary);
+    box-shadow: var(--shadow-menu); border-radius: var(--radius-sm);
+    font-size: calc(var(--text-body-size) * var(--lyceum-documents-zoom, 1));
+    line-height: 1.6; overflow: hidden;
+  }
+  [data-lyceum-owner="lyceum-documents"] .lyceum-documents-viewer__page-title { font-size: 1.6em; line-height: 1.25; font-weight: var(--font-weight-semibold); margin-block-end: 0.6em; }
+
+  /* Narrow containers (phones, or a narrow slot): thumbnails become a horizontal strip. */
+  @container (max-width: 40rem) {
+    [data-lyceum-owner="lyceum-documents"] .lyceum-documents-viewer {
+      grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr);
+      grid-template-areas: "toolbar" "thumbs" "canvas"; block-size: auto; min-block-size: 0;
+    }
+    [data-lyceum-owner="lyceum-documents"] .lyceum-documents-viewer__thumbs {
+      flex-direction: row; overflow-x: auto; overflow-y: hidden; border-inline-end: 0;
+      border-block-end: var(--size-border-default) solid var(--color-border-default);
+    }
+    [data-lyceum-owner="lyceum-documents"] .lyceum-documents-viewer__thumb { inline-size: 88px; flex: none; }
+    [data-lyceum-owner="lyceum-documents"] .lyceum-documents-viewer__canvas { padding: var(--spacing-lg); max-block-size: 70vh; }
+  }
+}

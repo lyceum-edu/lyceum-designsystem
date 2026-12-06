@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typography · Lyceum design system</title>
+<link rel="stylesheet" href="../css/lyceum.css">
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/sprite.js" defer></script>
+<script src="../js/lyceum.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body data-page="typography">
+<main id="main">
+<h1>Typography</h1>
+<p class="doc-lead">Noto Sans, self-hosted, <code>font-display: swap</code>. Latin and Latin Extended subsets cover Czech (Č Ř Ž Ů Ě Š Ň Ť Ď).</p>
+<div class="doc-example" data-nocode><div class="doc-example__title">Type scale</div><div class="doc-example__preview is-block">
+<div class="doc-type-sample"><div><code>h1 / Heading H4</code><br><small>28 / 36 · 600</small></div><div style="font-size:var(--text-h4-size);line-height:var(--text-h4-line);font-weight:600">Příliš žluťoučký kůň úpěl ďábelské ódy</div></div>
+<div class="doc-type-sample"><div><code>h4 / Heading H6</code><br><small>20 / 28 · 600</small></div><div style="font-size:var(--text-h6-size);line-height:var(--text-h6-line);font-weight:600">Timetable for 7.B, week 12</div></div>
+<div class="doc-type-sample"><div><code>Body</code><br><small>14 / 24 · 400</small></div><div>Students can see their timetable, grades and messages from teachers in one place.</div></div>
+<div class="doc-type-sample"><div><code>Body small</code><br><small>12 / 20 · 400</small></div><div style="font-size:var(--text-small-size);line-height:var(--text-small-line)">Last updated yesterday at 18:42</div></div>
+<div class="doc-type-sample"><div><code>Input label</code><br><small>14 / 20 · 500</small></div><div style="font-size:var(--text-label-size);line-height:var(--text-label-line);font-weight:500">Date of birth</div></div>
+<div class="doc-type-sample"><div><code>Input text</code><br><small>13 / 24 · 400</small></div><div style="font-size:var(--text-input-size);line-height:var(--text-input-line)">Typed value (see note below)</div></div>
+<div class="doc-type-sample"><div><code>Button</code><br><small>14 / 24 · 500</small></div><div style="font-size:var(--text-button-size);line-height:var(--text-button-line);font-weight:500">Save changes</div></div>
+<div class="doc-type-sample"><div><code>Button small</code><br><small>12 / 20 · 600</small></div><div style="font-size:var(--text-button-sm-size);line-height:var(--text-button-sm-line);font-weight:600">View details</div></div>
+<div class="doc-type-sample"><div><code>Caption</code><br><small>12 / 16 · 0.5 tracking</small></div><div style="font-size:var(--text-caption-size);line-height:var(--text-caption-line);letter-spacing:var(--text-caption-tracking)">27 words</div></div>
+<div class="doc-type-sample"><div><code>Fineprint</code><br><small>11 / 16 · 1 tracking</small></div><div style="font-size:var(--text-fineprint-size);line-height:var(--text-fineprint-line);letter-spacing:var(--text-fineprint-tracking)">SECTION LABEL</div></div>
+</div></div>
+<div class="lyceum-alert lyceum-alert--warning lyceum-alert--fluid doc-note" role="note"><svg class="lyceum-icon lyceum-alert__icon" aria-hidden="true"><use href="#icon-triangle-alert"/></svg><div><div class="lyceum-alert__title">Input text is 13px in Figma</div><div class="lyceum-alert__body">Everything else on the form is 14px, and iOS Safari zooms the page when a focused input is below 16px. The CSS follows Figma on desktop; on touch devices (<code>pointer: coarse</code>) it should go to 16px. Pending design decision, see <code>FIGMA-NOTES.md</code>.</div></div><span></span></div>
+<h2>Font loading</h2>
+<pre><code>@font-face {
+  font-family: "Noto Sans"; font-weight: 400; font-display: swap;
+  src: url("../fonts/noto-sans-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, ...;
+}</code></pre>
+<p>Weights shipped: 400, 500, 600, 700. Each weight is split into <em>latin</em> and <em>latin-ext</em> files, so a page with English text only downloads the small latin file.</p>
+</main>
+</body>
+</html>

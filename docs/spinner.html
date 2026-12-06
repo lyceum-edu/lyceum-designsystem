@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spinner · Lyceum design system</title>
+<link rel="stylesheet" href="../css/lyceum.css">
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/sprite.js" defer></script>
+<script src="../js/lyceum.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body data-page="spinner">
+<main id="main">
+<h1>Spinner</h1>
+<p class="doc-lead">Loading indicator in three sizes. Pair with text or an <code>aria-busy</code> region so the state is announced.</p>
+<div class="doc-meta"><span><strong>Figma:</strong> Spinner</span><span><strong>Native element:</strong> <code>&lt;span role="status"&gt;</code></span></div>
+<div class="doc-example"><div class="doc-example__title">Sizes and colours</div>
+<div class="doc-example__preview ">
+<span class="lyceum-spinner lyceum-spinner--sm" role="status" aria-label="Loading"></span>
+<span class="lyceum-spinner" role="status" aria-label="Loading"></span>
+<span class="lyceum-spinner lyceum-spinner--lg" role="status" aria-label="Loading"></span>
+<span class="lyceum-spinner lyceum-spinner--sm lyceum-spinner--neutral" role="status" aria-label="Loading"></span>
+<span class="lyceum-spinner lyceum-spinner--neutral" role="status" aria-label="Loading"></span>
+<span class="lyceum-spinner lyceum-spinner--lg lyceum-spinner--neutral" role="status" aria-label="Loading"></span>
+</div></div>
+<div class="doc-example"><div class="doc-example__title">With text</div>
+<div class="doc-example__preview ">
+<div class="lyceum-cluster" role="status"><span class="lyceum-spinner lyceum-spinner--sm" aria-hidden="true"></span><span>Loading data…</span></div>
+</div></div>
+<p>The spinner keeps rotating under <code>prefers-reduced-motion</code> because it is essential feedback. Use the button’s <code>disabled</code> state plus a spinner for in-flight HTMX requests (<code>.htmx-request</code>).</p>
+</main>
+</body>
+</html>

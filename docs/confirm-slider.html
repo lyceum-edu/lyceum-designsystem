@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirmation slider · Lyceum design system</title>
+<link rel="stylesheet" href="../css/lyceum.css">
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/sprite.js" defer></script>
+<script src="../js/lyceum.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body data-page="confirm-slider">
+<main id="main">
+<h1>Confirmation slider</h1>
+<p class="doc-lead">“Slide to confirm” for a high-consequence action. Requires <code>js/lyceum.js</code>. Fires a <code>lyceum:confirm</code> event.</p>
+<div class="doc-meta"><span><strong>Figma:</strong> Confirmation slider</span><span><strong>Native element:</strong> <code>&lt;div&gt;</code> + <code>&lt;button&gt;</code> handle (custom, needs JS)</span></div>
+<div class="doc-example"><div class="doc-example__title">Brand and negative: drag the handle, or focus it and press Enter</div>
+<div class="doc-example__preview ">
+<div class="lyceum-slide-confirm" data-done-label="Confirmed"><button type="button" class="lyceum-slide-confirm__handle" aria-label="Slide to confirm"><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg></button><span class="lyceum-slide-confirm__label">Slide to confirm</span></div>
+<div class="lyceum-slide-confirm lyceum-slide-confirm--negative" data-done-label="Deleted"><button type="button" class="lyceum-slide-confirm__handle" aria-label="Slide to delete"><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg></button><span class="lyceum-slide-confirm__label">Slide to delete</span></div>
+<div class="lyceum-slide-confirm" aria-disabled="true"><button type="button" class="lyceum-slide-confirm__handle" aria-label="Slide to confirm (unavailable)" disabled><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg></button><span class="lyceum-slide-confirm__label">Slide to confirm</span></div>
+</div></div>
+<p><button type="button" class="lyceum-btn lyceum-btn--tertiary lyceum-btn--sm" data-reset-slide>Reset demos</button> <span id="slide-log" class="lyceum-text-muted lyceum-text-small" role="status">No event yet</span></p>
+<h2>Listening</h2>
+<pre><code>document.addEventListener("lyceum:confirm", (e) =&gt; {
+  const form = e.target.closest("form");
+  form.requestSubmit();
+});</code></pre>
+<h2>Accessibility (read this)</h2>
+<ul><li>Dragging is not operable by keyboard, switch or voice users. The handle is a real button: <kbd>Enter</kbd>, <kbd>Space</kbd> or <kbd>→</kbd> confirm instantly. This is required for WCAG 2.1.1 and 2.5.1.</li><li>Because of that, the slider never protects against accidental <em>keyboard</em> confirmation. For irreversible actions, prefer a <a href="modal.html">Modal</a> with a named danger button.</li><li>After confirmation the label changes text (not only colour) and the handle is disabled.</li><li>Disabled state uses <code>aria-disabled</code> on the container and <code>disabled</code> on the handle.</li></ul>
+</main>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Input · Lyceum design system</title>
+<link rel="stylesheet" href="../css/lyceum.css">
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/sprite.js" defer></script>
+<script src="../js/lyceum.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body data-page="input">
+<main id="main">
+<h1>Input</h1>
+<p class="doc-lead">Single-line text, password, email, number, date and search. Sizes: small 28, medium 32 (default), large 40.</p>
+<div class="doc-meta"><span><strong>Figma:</strong> Input, Number Input, Date Input</span><span><strong>Native element:</strong> <code>&lt;input&gt;</code></span></div>
+<h2>States</h2>
+<div class="doc-example"><div class="doc-example__title">Empty</div>
+<div class="doc-example__preview ">
+<input class="lyceum-input" placeholder="Default" aria-label="Default empty" style="max-inline-size:200px">
+<input class="lyceum-input is-hover" placeholder="Hover" aria-label="Hover empty" style="max-inline-size:200px">
+<input class="lyceum-input is-focus" placeholder="Focus" aria-label="Focus empty" style="max-inline-size:200px">
+<input class="lyceum-input" placeholder="Error" aria-invalid="true" aria-label="Error empty" style="max-inline-size:200px">
+<input class="lyceum-input" placeholder="Disabled" disabled aria-label="Disabled empty" style="max-inline-size:200px">
+</div></div>
+<div class="doc-example"><div class="doc-example__title">Filled</div>
+<div class="doc-example__preview ">
+<input class="lyceum-input" value="Input text" aria-label="Default filled" style="max-inline-size:200px">
+<input class="lyceum-input is-hover" value="Input text" aria-label="Hover filled" style="max-inline-size:200px">
+<input class="lyceum-input is-focus" value="Input text" aria-label="Focus filled" style="max-inline-size:200px">
+<input class="lyceum-input" value="Input text" aria-invalid="true" aria-label="Error filled" style="max-inline-size:200px">
+<input class="lyceum-input" value="Input text" disabled aria-label="Disabled filled" style="max-inline-size:200px">
+</div></div>
+<h2>Sizes</h2>
+<div class="doc-example"><div class="doc-example__title">Small · Medium · Large</div>
+<div class="doc-example__preview ">
+<input class="lyceum-input lyceum-input--sm" placeholder="Small" aria-label="Small" style="max-inline-size:200px">
+<input class="lyceum-input" placeholder="Medium" aria-label="Medium" style="max-inline-size:200px">
+<input class="lyceum-input lyceum-input--lg" placeholder="Large" aria-label="Large" style="max-inline-size:200px">
+</div></div>
+<h2>Types</h2>
+<div class="doc-example"><div class="doc-example__title">Number, date, password, search</div>
+<div class="doc-example__preview ">
+<div class="lyceum-field"><label class="lyceum-label" for="in-n">Year</label><input id="in-n" type="number" min="1" max="9" value="3" class="lyceum-input lyceum-input--narrow" inputmode="numeric"></div>
+<div class="lyceum-field"><label class="lyceum-label" for="in-d">Date</label><input id="in-d" type="date" class="lyceum-input lyceum-input--default" value="2026-09-01"></div>
+<div class="lyceum-field"><label class="lyceum-label" for="in-p">Password</label><input id="in-p" type="password" class="lyceum-input lyceum-input--default" autocomplete="current-password"></div>
+<div class="lyceum-field"><label class="lyceum-label" for="in-s">Search</label><span class="lyceum-input-wrap"><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-search"/></svg><input id="in-s" type="search" class="lyceum-input lyceum-input--default" placeholder="Search students"></span></div>
+</div></div>
+<h2>Accessibility</h2>
+<ul><li>Use the correct <code>type</code>, <code>autocomplete</code> and <code>inputmode</code> so browsers and phones offer the right keyboard and autofill (WCAG 1.3.5).</li><li>Border contrast 3.6:1 (Figma’s 1.45:1 fails 1.4.11), see <a href="accessibility.html">Accessibility</a>.</li><li>Focus: border turns brand-coloured and a 2px halo appears; it is also a 4.6:1 contrast change.</li><li>Native date and number inputs keep their built-in keyboard and screen-reader behaviour. The browser draws the picker, so it is not themed.</li></ul>
+</main>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toolbar & rich text · Lyceum design system</title>
+<link rel="stylesheet" href="../css/lyceum.css">
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/sprite.js" defer></script>
+<script src="../js/lyceum.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body data-page="editor">
+<main id="main">
+<h1>Toolbar & rich text</h1>
+<p class="doc-lead">Toolbar building blocks (button, divider, select) and the frame of a rich-text editor. The CSS provides the <em>look</em> only. Plug in a real editor (for example ProseMirror or Trix) for behaviour and keep its toolbar keyboard accessible.</p>
+<div class="doc-meta"><span><strong>Figma:</strong> Toolbar button, Toolbar divider, Toolbar select, Rich text editor</span><span><strong>Native element:</strong> <code>&lt;div role="toolbar"&gt;</code> + <code>contenteditable</code></span></div>
+<div class="doc-example"><div class="doc-example__title">Toolbar parts</div>
+<div class="doc-example__preview ">
+<div class="lyceum-toolbar" role="toolbar" aria-label="Formatting" style="border:1px solid var(--color-border-default);border-radius:var(--radius-sm)">
+  <span class="lyceum-select lyceum-select--toolbar"><select class="lyceum-toolbar__select" aria-label="Paragraph style"><option>Paragraph</option><option>Heading</option></select></span>
+  <span class="lyceum-toolbar__divider" role="separator"></span>
+  <button type="button" class="lyceum-toolbar__btn" aria-label="Bold" aria-pressed="false" data-toggle-pressed><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-bold"/></svg></button>
+  <button type="button" class="lyceum-toolbar__btn" aria-label="Italic" aria-pressed="false" data-toggle-pressed><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-italic"/></svg></button>
+  <button type="button" class="lyceum-toolbar__btn" aria-label="Underline" aria-pressed="true" data-toggle-pressed><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-underline"/></svg></button>
+  <span class="lyceum-toolbar__divider" role="separator"></span>
+  <button type="button" class="lyceum-toolbar__btn" aria-label="Bulleted list"><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-list"/></svg></button>
+  <button type="button" class="lyceum-toolbar__btn" aria-label="Numbered list"><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-list-ordered"/></svg></button>
+  <span class="lyceum-toolbar__divider" role="separator"></span>
+  <button type="button" class="lyceum-toolbar__btn" aria-label="Link"><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-link"/></svg></button>
+  <button type="button" class="lyceum-toolbar__btn" aria-label="Image"><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-image"/></svg></button>
+  <button type="button" class="lyceum-toolbar__btn" aria-label="Undo" disabled><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-undo-2"/></svg></button>
+  <button type="button" class="lyceum-toolbar__btn" aria-label="Redo"><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-redo-2"/></svg></button>
+</div>
+</div></div>
+<div class="doc-example"><div class="doc-example__title">Editor shell (type in it)</div>
+<div class="doc-example__preview ">
+<div class="lyceum-field" style="inline-size:100%;max-inline-size:560px">
+  <label class="lyceum-label" id="ed1-l">Message</label>
+  <div class="lyceum-editor">
+    <div class="lyceum-toolbar" role="toolbar" aria-label="Formatting" aria-controls="ed1">
+      <button type="button" class="lyceum-toolbar__btn" aria-label="Bold" aria-pressed="false" data-toggle-pressed><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-bold"/></svg></button>
+      <button type="button" class="lyceum-toolbar__btn" aria-label="Italic" aria-pressed="false" data-toggle-pressed><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-italic"/></svg></button>
+      <span class="lyceum-toolbar__divider" role="separator"></span>
+      <button type="button" class="lyceum-toolbar__btn" aria-label="Link"><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-link"/></svg></button>
+    </div>
+    <div class="lyceum-editor__content" id="ed1" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="ed1-l" data-placeholder="Write your message…" data-word-count></div>
+    <div class="lyceum-editor__footer"><span data-words>0 words</span></div>
+  </div>
+</div>
+</div></div>
+<div class="doc-example"><div class="doc-example__title">Invalid and disabled</div>
+<div class="doc-example__preview ">
+<div class="lyceum-editor lyceum-editor--invalid" style="inline-size:100%;max-inline-size:360px"><div class="lyceum-editor__content" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Invalid message" aria-invalid="true" data-placeholder="Write your message…"></div><div class="lyceum-editor__footer">0 words</div></div>
+<div class="lyceum-editor lyceum-editor--disabled" style="inline-size:100%;max-inline-size:360px"><div class="lyceum-editor__content" role="textbox" aria-disabled="true" aria-multiline="true" aria-label="Disabled message">Dear parents, the evenings take place on 12 March.</div><div class="lyceum-editor__footer">9 words</div></div>
+</div></div>
+<h2>Accessibility</h2>
+<ul><li>Toolbar: <code>role="toolbar"</code>, labelled; every button has <code>aria-label</code>; toggles use <code>aria-pressed</code>. Implement roving tabindex (one tab stop, arrows inside) in the real editor.</li><li>Editable region needs <code>role="textbox"</code>, <code>aria-multiline="true"</code> and a label.</li><li>Pressed state: brand fill, 6.0:1 contrast.</li></ul>
+</main>
+</body>
+</html>

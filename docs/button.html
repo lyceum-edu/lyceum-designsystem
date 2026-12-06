@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button · Lyceum design system</title>
+<link rel="stylesheet" href="../css/lyceum.css">
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/sprite.js" defer></script>
+<script src="../js/lyceum.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body data-page="button">
+<main id="main">
+<h1>Button</h1>
+<p class="doc-lead">Three variants, three sizes, optional leading icon, icon-only and dropdown caret. Plus <code>--danger</code> for destructive confirmations (used by the Modal in Figma).</p>
+<div class="doc-meta"><span><strong>Figma:</strong> Button</span><span><strong>Native element:</strong> <code>&lt;button&gt;</code> or <code>&lt;a&gt;</code> for navigation</span></div>
+<h2>Variants and states</h2>
+<div class="doc-example"><div class="doc-example__title">Primary</div>
+<div class="doc-example__preview ">
+<button type="button" class="lyceum-btn ">Default</button>
+<button type="button" class="lyceum-btn  is-hover">Hover</button>
+<button type="button" class="lyceum-btn  is-active">Pressed</button>
+<button type="button" class="lyceum-btn  is-focus">Focus</button>
+<button type="button" class="lyceum-btn " disabled>Disabled</button>
+</div></div>
+<div class="doc-example"><div class="doc-example__title">Secondary</div>
+<div class="doc-example__preview ">
+<button type="button" class="lyceum-btn lyceum-btn--secondary">Default</button>
+<button type="button" class="lyceum-btn lyceum-btn--secondary is-hover">Hover</button>
+<button type="button" class="lyceum-btn lyceum-btn--secondary is-active">Pressed</button>
+<button type="button" class="lyceum-btn lyceum-btn--secondary is-focus">Focus</button>
+<button type="button" class="lyceum-btn lyceum-btn--secondary" disabled>Disabled</button>
+</div></div>
+<div class="doc-example"><div class="doc-example__title">Tertiary</div>
+<div class="doc-example__preview ">
+<button type="button" class="lyceum-btn lyceum-btn--tertiary">Default</button>
+<button type="button" class="lyceum-btn lyceum-btn--tertiary is-hover">Hover</button>
+<button type="button" class="lyceum-btn lyceum-btn--tertiary is-active">Pressed</button>
+<button type="button" class="lyceum-btn lyceum-btn--tertiary is-focus">Focus</button>
+<button type="button" class="lyceum-btn lyceum-btn--tertiary" disabled>Disabled</button>
+</div></div>
+<div class="doc-example"><div class="doc-example__title">Danger</div>
+<div class="doc-example__preview ">
+<button type="button" class="lyceum-btn lyceum-btn--danger">Default</button>
+<button type="button" class="lyceum-btn lyceum-btn--danger is-hover">Hover</button>
+<button type="button" class="lyceum-btn lyceum-btn--danger is-active">Pressed</button>
+<button type="button" class="lyceum-btn lyceum-btn--danger is-focus">Focus</button>
+<button type="button" class="lyceum-btn lyceum-btn--danger" disabled>Disabled</button>
+</div></div>
+<p>Hover, pressed and focus are real pseudo-classes. The forced states above only exist to document them. Try hovering and tabbing the default buttons.</p>
+<h2>Sizes</h2>
+<div class="doc-example"><div class="doc-example__title">Small 28 · Medium 32 · Large 40</div>
+<div class="doc-example__preview ">
+<button type="button" class="lyceum-btn lyceum-btn--sm">Small</button>
+<button type="button" class="lyceum-btn">Medium</button>
+<button type="button" class="lyceum-btn lyceum-btn--lg">Large</button>
+<button type="button" class="lyceum-btn lyceum-btn--secondary lyceum-btn--sm">Small</button>
+<button type="button" class="lyceum-btn lyceum-btn--secondary">Medium</button>
+<button type="button" class="lyceum-btn lyceum-btn--secondary lyceum-btn--lg">Large</button>
+<button type="button" class="lyceum-btn lyceum-btn--tertiary lyceum-btn--sm">Small</button>
+<button type="button" class="lyceum-btn lyceum-btn--tertiary">Medium</button>
+<button type="button" class="lyceum-btn lyceum-btn--tertiary lyceum-btn--lg">Large</button>
+</div></div>
+<h2>With icon</h2>
+<div class="doc-example"><div class="doc-example__title">Leading icon</div>
+<div class="doc-example__preview ">
+<button type="button" class="lyceum-btn"><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-circle-plus"/></svg> Add lesson</button>
+<button type="button" class="lyceum-btn lyceum-btn--secondary"><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-download"/></svg> Export</button>
+<button type="button" class="lyceum-btn lyceum-btn--tertiary lyceum-btn--sm"><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-pencil"/></svg> Edit</button>
+<a class="lyceum-btn lyceum-btn--secondary" href="#"><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg> Link styled as button</a>
+</div></div>
+<div class="doc-example"><div class="doc-example__title">Icon only (needs aria-label)</div>
+<div class="doc-example__preview ">
+<button type="button" class="lyceum-btn lyceum-btn--icon" aria-label="Add"><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-circle-plus"/></svg></button>
+<button type="button" class="lyceum-btn lyceum-btn--icon lyceum-btn--secondary" aria-label="Add"><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-circle-plus"/></svg></button>
+<button type="button" class="lyceum-btn lyceum-btn--icon lyceum-btn--tertiary" aria-label="Add"><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-circle-plus"/></svg></button>
+<button type="button" class="lyceum-btn lyceum-btn--icon lyceum-btn--sm" aria-label="Add"><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-circle-plus"/></svg></button>
+<button type="button" class="lyceum-btn lyceum-btn--icon lyceum-btn--lg lyceum-btn--tertiary" aria-label="Add"><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-circle-plus"/></svg></button>
+<button type="button" class="lyceum-btn lyceum-btn--icon" aria-label="Add" disabled><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-circle-plus"/></svg></button>
+</div></div>
+<div class="doc-example"><div class="doc-example__title">Dropdown caret</div>
+<div class="doc-example__preview ">
+<button type="button" class="lyceum-btn" aria-haspopup="menu" aria-expanded="false">Actions <span class="lyceum-btn__caret"><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-chevron-down"/></svg></span></button>
+<button type="button" class="lyceum-btn lyceum-btn--secondary" aria-haspopup="menu" aria-expanded="false"><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-calendar"/></svg> Week <span class="lyceum-btn__caret"><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-chevron-down"/></svg></span></button>
+<button type="button" class="lyceum-btn lyceum-btn--tertiary" aria-haspopup="menu" aria-expanded="false">Sort <span class="lyceum-btn__caret"><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-chevron-down"/></svg></span></button>
+</div></div>
+<p>For the real menu see <a href="menu.html">Menu &amp; dropdown</a>.</p>
+<h2>Accessibility</h2>
+<ul><li>Use <code>&lt;button type="button"&gt;</code> for actions, <code>&lt;a href&gt;</code> for navigation. Never <code>&lt;div&gt;</code>.</li><li>Icon-only buttons require <code>aria-label</code>.</li><li>Disabled: use the <code>disabled</code> attribute. For a link, <code>aria-disabled="true"</code> and remove <code>href</code>.</li><li>Contrast: label on primary 4.60:1, on hover 6.10:1; secondary label 6.10:1; all ≥4.5:1.</li><li>On touch devices the minimum height becomes 44px.</li></ul>
+</main>
+</body>
+</html>

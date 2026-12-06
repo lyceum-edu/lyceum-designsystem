@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Icons · Lyceum design system</title>
+<link rel="stylesheet" href="../css/lyceum.css">
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/sprite.js" defer></script>
+<script src="../js/lyceum.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body data-page="icons">
+<main id="main">
+<h1>Icons</h1>
+<p class="doc-lead">Lucide, stroke width 2, 16px default. Only the icons the components use are shipped (ISC licence). Click one to copy its markup.</p>
+<div class="doc-example"><div class="doc-example__title">Sizes</div>
+<div class="doc-example__preview ">
+<svg class="lyceum-icon" aria-hidden="true"><use href="#icon-calendar"/></svg><svg class="lyceum-icon lyceum-icon--md" aria-hidden="true"><use href="#icon-calendar"/></svg><svg class="lyceum-icon lyceum-icon--lg" aria-hidden="true"><use href="#icon-calendar"/></svg>
+</div></div>
+<div id="icon-grid" class="doc-icon-grid"></div>
+<h2>Rules</h2>
+<ul><li>Decorative icons: <code>aria-hidden="true"</code>.</li><li>Icon-only buttons: put the name on the <code>&lt;button&gt;</code> (<code>aria-label</code>), never on the icon.</li><li>Stroke colour is <code>currentColor</code>, so icons follow text colour and theme.</li><li>Need another Lucide icon? Copy its SVG into <code>icons/</code>, run <code>python3 tools/build-sprite.py</code>.</li></ul>
+</main>
+</body>
+</html>

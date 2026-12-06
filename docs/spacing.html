@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spacing, radius, shadow · Lyceum design system</title>
+<link rel="stylesheet" href="../css/lyceum.css">
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/sprite.js" defer></script>
+<script src="../js/lyceum.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body data-page="spacing">
+<main id="main">
+<h1>Spacing, radius, shadow</h1>
+<p class="doc-lead">Scales exposed as <code>--spacing-*</code>, <code>--radius-*</code>, <code>--size-*</code> and <code>--shadow-menu</code>.</p>
+<h2>Spacing</h2>
+<div class="doc-example" data-nocode><div class="doc-example__preview is-block">
+<div class="doc-space-row"><code>--spacing-3xs</code><span style="inline-size:2.5rem">2px</span><div class="doc-space-bar" style="inline-size:var(--spacing-3xs)"></div></div><div class="doc-space-row"><code>--spacing-2xs</code><span style="inline-size:2.5rem">4px</span><div class="doc-space-bar" style="inline-size:var(--spacing-2xs)"></div></div><div class="doc-space-row"><code>--spacing-xs</code><span style="inline-size:2.5rem">6px</span><div class="doc-space-bar" style="inline-size:var(--spacing-xs)"></div></div><div class="doc-space-row"><code>--spacing-sm</code><span style="inline-size:2.5rem">8px</span><div class="doc-space-bar" style="inline-size:var(--spacing-sm)"></div></div><div class="doc-space-row"><code>--spacing-md</code><span style="inline-size:2.5rem">12px</span><div class="doc-space-bar" style="inline-size:var(--spacing-md)"></div></div><div class="doc-space-row"><code>--spacing-lg</code><span style="inline-size:2.5rem">16px</span><div class="doc-space-bar" style="inline-size:var(--spacing-lg)"></div></div><div class="doc-space-row"><code>--spacing-xl</code><span style="inline-size:2.5rem">20px</span><div class="doc-space-bar" style="inline-size:var(--spacing-xl)"></div></div><div class="doc-space-row"><code>--spacing-2xl</code><span style="inline-size:2.5rem">24px</span><div class="doc-space-bar" style="inline-size:var(--spacing-2xl)"></div></div><div class="doc-space-row"><code>--spacing-3xl</code><span style="inline-size:2.5rem">32px</span><div class="doc-space-bar" style="inline-size:var(--spacing-3xl)"></div></div><div class="doc-space-row"><code>--spacing-4xl</code><span style="inline-size:2.5rem">40px</span><div class="doc-space-bar" style="inline-size:var(--spacing-4xl)"></div></div>
+</div></div>
+<h2>Radius</h2>
+<div class="doc-example" data-nocode><div class="doc-example__preview">
+<div><div class="doc-box" style="border-radius:var(--radius-sm)">4px</div><code>--radius-sm</code></div><div><div class="doc-box" style="border-radius:var(--radius-md)">6px</div><code>--radius-md</code></div><div><div class="doc-box" style="border-radius:var(--radius-lg)">8px</div><code>--radius-lg</code></div><div><div class="doc-box" style="border-radius:var(--radius-full)">999px</div><code>--radius-full</code></div>
+</div></div>
+<h2>Shadow</h2>
+<div class="doc-example" data-nocode><div class="doc-example__preview is-canvas"><div class="doc-box" style="box-shadow:var(--shadow-menu);background:var(--color-surface-default);border-color:transparent">menu</div><code>--shadow-menu</code></div></div>
+<h2>Control and component sizes</h2>
+<div class="doc-scroll"><table class="doc-table"><thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Used by</th></tr></thead><tbody><tr><td><code>--size-control-sm</code></td><td>28px</td><td>Small button, toolbar button</td></tr><tr><td><code>--size-control-md</code></td><td>32px</td><td>Medium button, input, pagination</td></tr><tr><td><code>--size-control-lg</code></td><td>40px</td><td>Large button, large input</td></tr><tr><td><code>--size-control-xl</code></td><td>48px</td><td>Reserved (Figma)</td></tr><tr><td><code>--size-icon-sm / md / lg</code></td><td>16 / 20 / 24px</td><td>Icons</td></tr><tr><td><code>--size-choice-box / mark</code></td><td>18 / 14px</td><td>Checkbox, radio</td></tr><tr><td><code>--size-input-narrow / default</code></td><td>80 / 200px</td><td>Input widths</td></tr><tr><td><code>--size-field-default</code></td><td>320px</td><td>Field width</td></tr><tr><td><code>--size-alert-default</code></td><td>420px</td><td>Alert max width</td></tr><tr><td><code>--size-toast-default</code></td><td>380px</td><td>Toast width</td></tr><tr><td><code>--size-card-default</code></td><td>360px</td><td>Card max width</td></tr><tr><td><code>--size-dialog-sm / md / lg</code></td><td>400 / 560 / 720px</td><td>Modal widths</td></tr><tr><td><code>--size-track-default</code></td><td>8px</td><td>Progress track</td></tr><tr><td><code>--size-touch-target</code></td><td>44px</td><td>Added: minimum on coarse pointers</td></tr></tbody></table></div>
+</main>
+</body>
+</html>

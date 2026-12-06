@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alert · Lyceum design system</title>
+<link rel="stylesheet" href="../css/lyceum.css">
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/sprite.js" defer></script>
+<script src="../js/lyceum.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body data-page="alert">
+<main id="main">
+<h1>Alert</h1>
+<p class="doc-lead">Inline message about the state of the page or a form. Four tones. Closable (needs <code>lyceum.js</code> for the dismiss button) or fixed.</p>
+<div class="doc-meta"><span><strong>Figma:</strong> Alert</span><span><strong>Native element:</strong> <code>&lt;div role="status"&gt;</code> or <code>role="alert"</code></span></div>
+<div class="doc-example"><div class="doc-example__title">Tones</div>
+<div class="doc-example__preview is-col">
+<div class="lyceum-alert" role="status">
+  <svg class="lyceum-icon lyceum-alert__icon" aria-hidden="true"><use href="#icon-info"/></svg>
+  <div><div class="lyceum-alert__title">Alert title</div><div class="lyceum-alert__body">Supporting message explaining what happened and what to do next.</div></div>
+  <button type="button" class="lyceum-alert__close" aria-label="Dismiss" data-lyceum-dismiss><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-x"/></svg></button>
+</div><div class="lyceum-alert lyceum-alert--success" role="status">
+  <svg class="lyceum-icon lyceum-alert__icon" aria-hidden="true"><use href="#icon-circle-check"/></svg>
+  <div><div class="lyceum-alert__title">Alert title</div><div class="lyceum-alert__body">Supporting message explaining what happened and what to do next.</div></div>
+  <button type="button" class="lyceum-alert__close" aria-label="Dismiss" data-lyceum-dismiss><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-x"/></svg></button>
+</div><div class="lyceum-alert lyceum-alert--warning" role="status">
+  <svg class="lyceum-icon lyceum-alert__icon" aria-hidden="true"><use href="#icon-triangle-alert"/></svg>
+  <div><div class="lyceum-alert__title">Alert title</div><div class="lyceum-alert__body">Supporting message explaining what happened and what to do next.</div></div>
+  <button type="button" class="lyceum-alert__close" aria-label="Dismiss" data-lyceum-dismiss><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-x"/></svg></button>
+</div><div class="lyceum-alert lyceum-alert--negative" role="alert">
+  <svg class="lyceum-icon lyceum-alert__icon" aria-hidden="true"><use href="#icon-circle-x"/></svg>
+  <div><div class="lyceum-alert__title">Alert title</div><div class="lyceum-alert__body">Supporting message explaining what happened and what to do next.</div></div>
+  <button type="button" class="lyceum-alert__close" aria-label="Dismiss" data-lyceum-dismiss><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-x"/></svg></button>
+</div>
+</div></div>
+<div class="doc-example"><div class="doc-example__title">Without close button, fluid width</div>
+<div class="doc-example__preview ">
+<div class="lyceum-alert lyceum-alert--warning lyceum-alert--fluid" role="status" style="inline-size:100%">
+  <svg class="lyceum-icon lyceum-alert__icon" aria-hidden="true"><use href="#icon-triangle-alert"/></svg>
+  <div><div class="lyceum-alert__title">Timetable changes</div><div class="lyceum-alert__body">Two lessons on Thursday have been moved. <a href="#">See details</a></div></div>
+  <span></span>
+</div>
+</div></div>
+<h2>Accessibility</h2>
+<ul><li>Alerts that appear <em>after</em> user action or load dynamically: <code>role="status"</code> (polite) for info/success, <code>role="alert"</code> (assertive) only for errors that need immediate attention. Static alerts present at page load need no live role.</li><li>The icon is decorative; the tone must also be clear from the title and text (1.4.1).</li><li>Text contrast between 9.5:1 and 11.4:1. Icon on tinted background ≥4.7:1.</li><li>Close button has an <code>aria-label</code> (translate it!).</li></ul>
+</main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+/* Aggregates all components. Import individual files from ./components/ instead
+   if you want a smaller bundle. Every file fills the `components` layer. */
+@import url("./components/icon.css");
+@import url("./components/button.css");
+@import url("./components/form.css");
+@import url("./components/feedback.css");
+@import url("./components/overlay.css");
+@import url("./components/navigation.css");
+@import url("./components/card.css");
+@import url("./components/table.css");
+@import url("./components/editor.css");

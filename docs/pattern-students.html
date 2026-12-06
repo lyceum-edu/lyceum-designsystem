@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pattern: student list · Lyceum design system</title>
+<link rel="stylesheet" href="../css/lyceum.css">
+<link rel="stylesheet" href="assets/docs.css">
+
+<script src="assets/sprite.js" defer></script>
+<script src="../js/lyceum.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body data-page="pattern-students">
+<main id="main">
+<h1>Pattern: student list</h1>
+<p class="doc-lead">Composition of Breadcrumb, page heading, Alert, Table, Badge, Pagination and Buttons. No new CSS.</p>
+<div class="doc-example" data-nocode><div class="doc-example__preview is-block is-canvas">
+<nav aria-label="Breadcrumb"><ol class="lyceum-breadcrumb"><li class="lyceum-breadcrumb__item"><a href="#">Home</a></li><li class="lyceum-breadcrumb__item"><a href="#">Classes</a></li><li class="lyceum-breadcrumb__item"><span aria-current="page">7.B</span></li></ol></nav>
+<div class="lyceum-cluster" style="justify-content:space-between;margin-block:16px">
+<h2 style="border:0;margin:0;padding:0">Students in 7.B</h2>
+<div class="lyceum-cluster"><button type="button" class="lyceum-btn lyceum-btn--secondary"><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-download"/></svg> Export</button><button type="button" class="lyceum-btn"><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-circle-plus"/></svg> Add student</button></div>
+</div>
+<div class="lyceum-alert lyceum-alert--warning lyceum-alert--fluid" role="status" style="margin-block-end:16px"><svg class="lyceum-icon lyceum-alert__icon" aria-hidden="true"><use href="#icon-triangle-alert"/></svg><div><div class="lyceum-alert__title">3 students have no guardian contact</div><div class="lyceum-alert__body"><a href="#">Review records</a></div></div><span></span></div>
+<div class="lyceum-table-bar"><label class="lyceum-table-bar__group"><span class="lyceum-select lyceum-select--auto"><select class="lyceum-input" style="inline-size:72px" aria-label="Entries per page"><option>10</option><option>25</option><option>50</option></select></span> entries per page</label><label class="lyceum-table-bar__group lyceum-table-bar__search"><span>Search:</span><input type="search" class="lyceum-input" placeholder="Search…"></label></div>
+<div class="lyceum-table-wrap" data-demo-table role="region" aria-label="Students in 7.B" tabindex="0">
+<table class="lyceum-table lyceum-table--striped"><caption class="lyceum-visually-hidden">Students in 7.B</caption><thead><tr><th scope="col" class="lyceum-table__select"><label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input" data-select-all aria-label="Select all rows"></label></th><th scope="col" aria-sort="ascending"><button type="button" class="lyceum-table__sort">Student <svg class="lyceum-icon" aria-hidden="true"><use href="#icon-arrow-up"/></svg></button></th><th scope="col" aria-sort="none"><button type="button" class="lyceum-table__sort">Programme <svg class="lyceum-icon" aria-hidden="true"><use href="#icon-chevrons-up-down"/></svg></button></th><th scope="col" aria-sort="none" class=lyceum-table__num><button type="button" class="lyceum-table__sort">Year <svg class="lyceum-icon" aria-hidden="true"><use href="#icon-chevrons-up-down"/></svg></button></th><th scope="col">Status</th><th scope="col" aria-sort="none" class=lyceum-table__num><button type="button" class="lyceum-table__sort">Grade <svg class="lyceum-icon" aria-hidden="true"><use href="#icon-chevrons-up-down"/></svg></button></th></tr></thead><tbody><tr data-row><td class="lyceum-table__select"><label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input" aria-label="Select Aaliyah Brown"></label></td><td>Aaliyah Brown</td><td>BSc Mathematics</td><td class="lyceum-table__num">2</td><td><span class="lyceum-badge lyceum-badge--success">Enrolled</span></td><td class="lyceum-table__num">78</td></tr>
+<tr data-row><td class="lyceum-table__select"><label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input" aria-label="Select Ben Carter"></label></td><td>Ben Carter</td><td>BA History</td><td class="lyceum-table__num">1</td><td><span class="lyceum-badge lyceum-badge--success">Enrolled</span></td><td class="lyceum-table__num">64</td></tr>
+<tr data-row><td class="lyceum-table__select"><label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input" aria-label="Select Chloe Dubois"></label></td><td>Chloe Dubois</td><td>BSc Biology</td><td class="lyceum-table__num">3</td><td><span class="lyceum-badge lyceum-badge--warning">On leave</span></td><td class="lyceum-table__num">71</td></tr>
+<tr data-row><td class="lyceum-table__select"><label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input" aria-label="Select Daniel Evans"></label></td><td>Daniel Evans</td><td>LLB Law</td><td class="lyceum-table__num">2</td><td><span class="lyceum-badge lyceum-badge--success">Enrolled</span></td><td class="lyceum-table__num">82</td></tr>
+<tr data-row><td class="lyceum-table__select"><label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input" aria-label="Select Elena Fischer"></label></td><td>Elena Fischer</td><td>BEng Civil Engineering</td><td class="lyceum-table__num">4</td><td><span class="lyceum-badge lyceum-badge--brand">Graduating</span></td><td class="lyceum-table__num">90</td></tr>
+<tr data-row><td class="lyceum-table__select"><label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input" aria-label="Select Farid Haddad"></label></td><td>Farid Haddad</td><td>BA Economics</td><td class="lyceum-table__num">1</td><td><span class="lyceum-badge lyceum-badge--negative">Withdrawn</span></td><td class="lyceum-table__num">45</td></tr></tbody></table></div>
+<div class="lyceum-table-footer"><span aria-live="polite">Showing 1 to 6 of 57 entries · <span data-selected-count>0 selected</span></span><nav aria-label="Pagination"><ul class="lyceum-pagination"><li><a class="lyceum-pagination__item" href="#">Previous</a></li><li><a class="lyceum-pagination__item" href="#" aria-label="Page 1">1</a></li><li><span class="lyceum-pagination__gap" aria-hidden="true">…</span></li><li><a class="lyceum-pagination__item" href="#" aria-label="Page 4">4</a></li><li><a class="lyceum-pagination__item" href="#" aria-current="page" aria-label="Page 5">5</a></li><li><a class="lyceum-pagination__item" href="#" aria-label="Page 6">6</a></li><li><span class="lyceum-pagination__gap" aria-hidden="true">…</span></li><li><a class="lyceum-pagination__item" href="#" aria-label="Page 20">20</a></li><li><a class="lyceum-pagination__item" href="#">Next</a></li></ul></nav></div>
+</div></div>
+</main>
+</body>
+</html>

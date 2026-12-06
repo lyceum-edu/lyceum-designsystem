@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example: document viewer · Lyceum design system</title>
+<link rel="stylesheet" href="../css/lyceum.css">
+<link rel="stylesheet" href="assets/docs.css">
+<link rel="stylesheet" href="../examples/lyceum-documents/lyceum-documents.css">
+<script src="assets/sprite.js" defer></script>
+<script src="../js/lyceum.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body data-page="module-viewer">
+<main id="main">
+<h1>Example: document viewer</h1>
+<p class="doc-lead">A mock “documents” module page: toolbar, thumbnail sidebar and page canvas. Its stylesheet (<a href="../examples/lyceum-documents/lyceum-documents.css"><code>examples/lyceum-documents/lyceum-documents.css</code></a>) uses only tokens and Core components, inside <code>@layer modules</code>, scoped by <code>data-lyceum-owner</code>. Resize the window or switch the Theme to check it adapts.</p>
+<div class="doc-example" data-nocode><div class="doc-example__preview is-block">
+<section data-lyceum-owner="lyceum-documents" aria-label="Document viewer" style="inline-size:100%">
+<div class="lyceum-documents-viewer">
+  <div class="lyceum-documents-viewer__toolbar" role="toolbar" aria-label="Document tools">
+    <span class="lyceum-documents-viewer__title">Year 7 curriculum overview.pdf</span>
+    <button type="button" class="lyceum-btn lyceum-btn--tertiary lyceum-btn--icon lyceum-btn--sm" aria-label="Previous page" id="dv-prev"><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-chevron-left"/></svg></button>
+    <label class="lyceum-visually-hidden" for="dv-page">Page</label>
+    <input id="dv-page" class="lyceum-input lyceum-input--sm lyceum-documents-viewer__page-input" value="1" inputmode="numeric" aria-describedby="dv-of">
+    <span id="dv-of" class="lyceum-text-muted lyceum-text-small">of 4</span>
+    <button type="button" class="lyceum-btn lyceum-btn--tertiary lyceum-btn--icon lyceum-btn--sm" aria-label="Next page" id="dv-next"><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-chevron-right"/></svg></button>
+    <span class="lyceum-toolbar__divider" role="separator"></span>
+    <div class="lyceum-btn-group lyceum-btn-group--sm" role="group" aria-label="Zoom" id="dv-zoom">
+      <button type="button" class="lyceum-btn-group__item" aria-pressed="false" data-z="0.8">80%</button>
+      <button type="button" class="lyceum-btn-group__item" aria-pressed="true" data-z="1">100%</button>
+      <button type="button" class="lyceum-btn-group__item" aria-pressed="false" data-z="1.25">125%</button>
+    </div>
+    <button type="button" class="lyceum-btn lyceum-btn--sm"><svg class="lyceum-icon" aria-hidden="true"><use href="#icon-download"/></svg> Download</button>
+  </div>
+  <ol class="lyceum-documents-viewer__thumbs" aria-label="Pages" id="dv-thumbs">
+    <li><button type="button" class="lyceum-documents-viewer__thumb" aria-current="true" aria-label="Page 1" data-p="1"><span class="lyceum-documents-viewer__thumb-page" aria-hidden="true"><i class="lyceum-documents-viewer__thumb-line"></i><i class="lyceum-documents-viewer__thumb-line"></i><i class="lyceum-documents-viewer__thumb-line"></i><i class="lyceum-documents-viewer__thumb-line"></i><i class="lyceum-documents-viewer__thumb-line"></i></span><span>1</span></button></li><li><button type="button" class="lyceum-documents-viewer__thumb" aria-current="false" aria-label="Page 2" data-p="2"><span class="lyceum-documents-viewer__thumb-page" aria-hidden="true"><i class="lyceum-documents-viewer__thumb-line"></i><i class="lyceum-documents-viewer__thumb-line"></i><i class="lyceum-documents-viewer__thumb-line"></i><i class="lyceum-documents-viewer__thumb-line"></i><i class="lyceum-documents-viewer__thumb-line"></i></span><span>2</span></button></li><li><button type="button" class="lyceum-documents-viewer__thumb" aria-current="false" aria-label="Page 3" data-p="3"><span class="lyceum-documents-viewer__thumb-page" aria-hidden="true"><i class="lyceum-documents-viewer__thumb-line"></i><i class="lyceum-documents-viewer__thumb-line"></i><i class="lyceum-documents-viewer__thumb-line"></i><i class="lyceum-documents-viewer__thumb-line"></i><i class="lyceum-documents-viewer__thumb-line"></i></span><span>3</span></button></li><li><button type="button" class="lyceum-documents-viewer__thumb" aria-current="false" aria-label="Page 4" data-p="4"><span class="lyceum-documents-viewer__thumb-page" aria-hidden="true"><i class="lyceum-documents-viewer__thumb-line"></i><i class="lyceum-documents-viewer__thumb-line"></i><i class="lyceum-documents-viewer__thumb-line"></i><i class="lyceum-documents-viewer__thumb-line"></i><i class="lyceum-documents-viewer__thumb-line"></i></span><span>4</span></button></li>
+  </ol>
+  <div class="lyceum-documents-viewer__canvas" id="dv-canvas" tabindex="0" role="region" aria-label="Page preview">
+    <article class="lyceum-documents-viewer__page" id="dv-page-el">
+      <h3 class="lyceum-documents-viewer__page-title" id="dv-title">Page 1: Mathematics</h3>
+      <p>Pupils work with fractions, ratios and simple equations. Příliš žluťoučký kůň úpěl ďábelské ódy.</p>
+      <p>Assessment: two written tests and one project each term.</p>
+    </article>
+  </div>
+</div>
+</section>
+</div></div>
+<script>
+(function(){
+  var cur=1,max=4,titles=['Mathematics','Czech language','Science','Physical education'];
+  var el=document.getElementById('dv-page-el'),t=document.getElementById('dv-title'),inp=document.getElementById('dv-page');
+  function go(n){cur=Math.max(1,Math.min(max,n));inp.value=cur;t.textContent='Page '+cur+': '+titles[cur-1];
+    document.querySelectorAll('#dv-thumbs button').forEach(function(b){b.setAttribute('aria-current',b.dataset.p==cur)});}
+  document.getElementById('dv-prev').onclick=function(){go(cur-1)};document.getElementById('dv-next').onclick=function(){go(cur+1)};
+  inp.onchange=function(){go(parseInt(inp.value,10)||1)};
+  document.getElementById('dv-thumbs').onclick=function(e){var b=e.target.closest('button');if(b)go(+b.dataset.p)};
+  document.getElementById('dv-zoom').onclick=function(e){var b=e.target.closest('button');if(!b)return;
+    this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});el.style.setProperty('--lyceum-documents-zoom',b.dataset.z)};
+})();
+</script>
+<h2>What this proves</h2>
+<ul><li>The layout, thumbnails and page canvas are module CSS (about 100 lines, tokens only).</li><li>The buttons, button group and input are Core components with no overrides.</li><li>Switch the <em>Theme</em> in the header: the module follows because it never uses a raw colour.</li><li>The container query collapses the thumbnails into a strip when the module’s slot is narrow, regardless of the viewport.</li></ul>
+</main>
+</body>
+</html>

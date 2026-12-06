@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form field · Lyceum design system</title>
+<link rel="stylesheet" href="../css/lyceum.css">
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/sprite.js" defer></script>
+<script src="../js/lyceum.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body data-page="form-field">
+<main id="main">
+<h1>Form field</h1>
+<p class="doc-lead">Label, control, help text and error message, wired together with <code>for</code>/<code>id</code> and <code>aria-describedby</code>.</p>
+<div class="doc-meta"><span><strong>Figma:</strong> Form Field</span><span><strong>Native element:</strong> <code>&lt;label&gt;</code> + control</span></div>
+<div class="doc-example"><div class="doc-example__title">Default, error, disabled</div>
+<div class="doc-example__preview ">
+<div class="lyceum-field lyceum-field--default">
+  <label class="lyceum-label" for="ff1">Label</label>
+  <input id="ff1" class="lyceum-input" placeholder="Placeholder" aria-describedby="ff1-h">
+  <div class="lyceum-help" id="ff1-h">Helper text</div>
+</div>
+<div class="lyceum-field lyceum-field--default">
+  <label class="lyceum-label" for="ff2">Label</label>
+  <input id="ff2" class="lyceum-input" placeholder="Placeholder" aria-invalid="true" aria-describedby="ff2-e">
+  <div class="lyceum-error" id="ff2-e">Helper text</div>
+</div>
+<div class="lyceum-field lyceum-field--default lyceum-field--disabled">
+  <label class="lyceum-label" for="ff3">Label</label>
+  <input id="ff3" class="lyceum-input" placeholder="Placeholder" disabled aria-describedby="ff3-h">
+  <div class="lyceum-help" id="ff3-h">Helper text</div>
+</div>
+</div></div>
+<div class="doc-example"><div class="doc-example__title">Required and optional markers</div>
+<div class="doc-example__preview ">
+<div class="lyceum-field lyceum-field--default">
+  <label class="lyceum-label" for="ff4">Guardian email <span class="lyceum-label__required" aria-hidden="true">*</span></label>
+  <input id="ff4" type="email" class="lyceum-input" required autocomplete="email">
+</div>
+<div class="lyceum-field lyceum-field--default">
+  <label class="lyceum-label" for="ff5">Phone <span class="lyceum-label__optional">(optional)</span></label>
+  <input id="ff5" type="tel" class="lyceum-input" autocomplete="tel">
+</div>
+</div></div>
+<h2>Accessibility</h2>
+<ul><li>Every control has a visible <code>&lt;label&gt;</code>. Placeholder is a hint, not a label.</li><li>Errors: set <code>aria-invalid="true"</code> and link the message with <code>aria-describedby</code>. Do not rely on the red border (1.4.1); the message text is required. Move focus to the first invalid field or an error summary after submit.</li><li>Error text colour <code>--color-negative-fg</code> is 6.4:1 on the surface.</li></ul>
+</main>
+</body>
+</html>

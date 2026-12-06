@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio · Lyceum design system</title>
+<link rel="stylesheet" href="../css/lyceum.css">
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/sprite.js" defer></script>
+<script src="../js/lyceum.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body data-page="radio">
+<main id="main">
+<h1>Radio</h1>
+<p class="doc-lead">Native radio inputs with the same <code>.lyceum-choice</code> wrapper as checkbox. Arrow keys move within a group of the same <code>name</code>.</p>
+<div class="doc-meta"><span><strong>Figma:</strong> Radio</span><span><strong>Native element:</strong> <code>&lt;input type="radio"&gt;</code></span></div>
+<div class="doc-example"><div class="doc-example__title">Unchecked</div>
+<div class="doc-example__preview ">
+<label class="lyceum-choice"><input type="radio" name="r1" class="lyceum-choice__input"><span>Default</span></label>
+<label class="lyceum-choice"><input type="radio" name="r2" class="lyceum-choice__input is-hover"><span>Hover</span></label>
+<label class="lyceum-choice"><input type="radio" name="r3" class="lyceum-choice__input is-focus"><span>Focus</span></label>
+<label class="lyceum-choice"><input type="radio" name="r4" class="lyceum-choice__input" aria-invalid="true"><span>Error</span></label>
+<label class="lyceum-choice"><input type="radio" name="r5" class="lyceum-choice__input" disabled><span>Disabled</span></label>
+</div></div>
+<div class="doc-example"><div class="doc-example__title">Checked</div>
+<div class="doc-example__preview ">
+<label class="lyceum-choice"><input type="radio" name="r6" class="lyceum-choice__input" checked><span>Default</span></label>
+<label class="lyceum-choice"><input type="radio" name="r7" class="lyceum-choice__input is-hover" checked><span>Hover</span></label>
+<label class="lyceum-choice"><input type="radio" name="r8" class="lyceum-choice__input is-focus" checked><span>Focus</span></label>
+<label class="lyceum-choice"><input type="radio" name="r9" class="lyceum-choice__input" checked aria-invalid="true"><span>Error</span></label>
+<label class="lyceum-choice"><input type="radio" name="r10" class="lyceum-choice__input" checked disabled><span>Disabled</span></label>
+</div></div>
+<div class="doc-example"><div class="doc-example__title">Group</div>
+<div class="doc-example__preview ">
+<fieldset class="lyceum-field">
+  <legend class="lyceum-label">Attendance</legend>
+  <div class="lyceum-choice-group">
+    <label class="lyceum-choice"><input type="radio" name="att" class="lyceum-choice__input" checked><span>Present</span></label>
+    <label class="lyceum-choice"><input type="radio" name="att" class="lyceum-choice__input"><span>Late</span></label>
+    <label class="lyceum-choice"><input type="radio" name="att" class="lyceum-choice__input"><span>Absent</span></label>
+  </div>
+</fieldset>
+<fieldset class="lyceum-field">
+  <legend class="lyceum-label">Inline</legend>
+  <div class="lyceum-choice-group lyceum-choice-group--inline">
+    <label class="lyceum-choice"><input type="radio" name="inl" class="lyceum-choice__input" checked><span>Yes</span></label>
+    <label class="lyceum-choice"><input type="radio" name="inl" class="lyceum-choice__input"><span>No</span></label>
+  </div>
+</fieldset>
+</div></div>
+</main>
+</body>
+</html>
