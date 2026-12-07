@@ -15,5 +15,6 @@
   legend { padding: 0; }
   [hidden] { display: none !important; }
   dialog { color: inherit; }
+  dialog:modal { margin: auto; }
   summary { cursor: pointer; }
 }

@@ -72,15 +72,15 @@
   .lyceum-choice__input::after { content: ""; inline-size: var(--size-choice-mark); block-size: var(--size-choice-mark);
     background: var(--color-fg-on-solid); opacity: 0;
     -webkit-mask: var(--icon-mask-check) center / contain no-repeat; mask: var(--icon-mask-check) center / contain no-repeat; }
-  .lyceum-choice__input:checked, .lyceum-choice__input:indeterminate { background: var(--color-brand-solid); border-color: var(--color-brand-solid); }
-  .lyceum-choice__input:checked::after, .lyceum-choice__input:indeterminate::after { opacity: 1; }
-  .lyceum-choice__input:indeterminate::after { -webkit-mask-image: var(--icon-mask-minus); mask-image: var(--icon-mask-minus); }
-  .lyceum-choice__input:checked:hover:not(:disabled), .lyceum-choice__input:indeterminate:hover:not(:disabled) {
+  .lyceum-choice__input:checked, .lyceum-choice__input[type="checkbox"]:indeterminate { background: var(--color-brand-solid); border-color: var(--color-brand-solid); }
+  .lyceum-choice__input:checked::after, .lyceum-choice__input[type="checkbox"]:indeterminate::after { opacity: 1; }
+  .lyceum-choice__input[type="checkbox"]:indeterminate::after { -webkit-mask-image: var(--icon-mask-minus); mask-image: var(--icon-mask-minus); }
+  .lyceum-choice__input:checked:hover:not(:disabled), .lyceum-choice__input[type="checkbox"]:indeterminate:hover:not(:disabled) {
     background: var(--color-brand-solid-strong); border-color: var(--color-brand-solid-strong); }
   .lyceum-choice__input[aria-invalid="true"] { border-color: var(--color-negative-solid); }
-  .lyceum-choice__input[aria-invalid="true"]:checked, .lyceum-choice__input[aria-invalid="true"]:indeterminate { background: var(--color-negative-solid); }
+  .lyceum-choice__input[aria-invalid="true"]:checked, .lyceum-choice__input[type="checkbox"][aria-invalid="true"]:indeterminate { background: var(--color-negative-solid); }
   .lyceum-choice__input:disabled { border-color: var(--color-border-default); background: var(--color-surface-subtle); }
-  .lyceum-choice__input:disabled:checked, .lyceum-choice__input:disabled:indeterminate { background: var(--color-brand-solid); border-color: var(--color-brand-solid); opacity: 0.5; }
+  .lyceum-choice__input:disabled:checked, .lyceum-choice__input[type="checkbox"]:disabled:indeterminate { background: var(--color-brand-solid); border-color: var(--color-brand-solid); opacity: 0.5; }
 
   .lyceum-choice__input[type="radio"] { border-radius: var(--radius-full); }
   .lyceum-choice__input[type="radio"]::after { inline-size: 8px; block-size: 8px; border-radius: var(--radius-full);

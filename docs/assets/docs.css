@@ -15,14 +15,15 @@ html { scroll-padding-top: 72px; }
 .doc-nav li + li { margin: 0; }
 .doc-nav a { display: block; padding: var(--spacing-xs) var(--spacing-sm); border-radius: var(--radius-sm); color: var(--color-fg-secondary); text-decoration: none; }
 .doc-nav a:hover { background: var(--color-surface-muted); color: var(--color-fg-primary); }
-.doc-nav a[aria-current="page"] { background: var(--color-brand-subtle); color: var(--color-brand-text); font-weight: 500; }
+.doc-nav a[aria-current="page"] { background: var(--color-brand-solid); color: var(--color-fg-on-solid); font-weight: 600; }
+.doc-nav a[aria-current="page"]:hover { background: var(--color-brand-solid-strong); color: var(--color-fg-on-solid); }
 .doc-main { padding: var(--spacing-2xl) var(--spacing-3xl) 64px; max-inline-size: 1040px; min-inline-size: 0; }
 .doc-main > h1 { margin-block-end: var(--spacing-sm); }
 .doc-lead { font-size: 16px; line-height: 26px; color: var(--color-fg-secondary); max-inline-size: 70ch; margin-block-end: var(--spacing-lg); }
-.doc-main h2 { margin-block: var(--spacing-3xl) var(--spacing-sm); font-size: 20px; line-height: 28px; padding-block-start: var(--spacing-lg); border-block-start: 1px solid var(--color-border-default); }
-.doc-main h3 { margin-block: var(--spacing-xl) var(--spacing-xs); font-size: 16px; line-height: 24px; }
+.doc-main > h2 { margin-block: var(--spacing-3xl) var(--spacing-sm); font-size: 20px; line-height: 28px; padding-block-start: var(--spacing-lg); border-block-start: 1px solid var(--color-border-default); }
+.doc-main > h3 { margin-block: var(--spacing-xl) var(--spacing-xs); font-size: 16px; line-height: 24px; }
 .doc-main p, .doc-main ul, .doc-main ol { max-inline-size: 75ch; }
-.doc-main h2 + p, .doc-main h3 + p { margin-block-start: 0; }
+.doc-main > h2 + p, .doc-main > h3 + p { margin-block-start: 0; }
 .doc-meta { display: flex; flex-wrap: wrap; gap: var(--spacing-sm) var(--spacing-lg); margin-block-end: var(--spacing-lg); color: var(--color-fg-muted); font-size: 12px; }
 .doc-example { margin-block: var(--spacing-md) var(--spacing-lg); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); background: var(--color-surface-default); overflow: clip; }
 .doc-example__title { padding: var(--spacing-sm) var(--spacing-lg); font-size: 12px; font-weight: 600; color: var(--color-fg-muted); background: var(--color-surface-subtle); border-block-end: 1px solid var(--color-border-subtle); }

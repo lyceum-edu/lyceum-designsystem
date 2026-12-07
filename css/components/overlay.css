@@ -4,7 +4,7 @@
   .lyceum-modal {
     --modal-w: var(--size-dialog-md);
     inline-size: min(var(--modal-w), calc(100vw - 2 * var(--spacing-lg))); max-block-size: calc(100dvh - 2 * var(--spacing-lg));
-    padding: 0; border: 0; border-radius: var(--radius-lg); background: var(--color-surface-default);
+    margin: auto; padding: 0; border: 0; border-radius: var(--radius-lg); background: var(--color-surface-default);
     color: var(--color-fg-primary); box-shadow: var(--shadow-menu); overflow: auto;
   }
   .lyceum-modal::backdrop { background: color-mix(in srgb, var(--color-surface-inverse) 55%, transparent); }
