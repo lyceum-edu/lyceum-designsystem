@@ -1,0 +1,26 @@
+# Portainer stack for lyceum-cdn.jonasholub.cz
+#
+# Portainer → Stacks → Add stack → Repository
+#   Repository URL:  https://github.com/lyceum-edu/lyceum-designsystem
+#   Reference:       refs/heads/main
+#   Compose path:    deploy/docker-compose.yml
+#
+# The container joins Nginx Proxy Manager's Docker network, so no host port is opened.
+# Set NPM_NETWORK (Portainer "Environment variables") to the name of that network
+# if it is ever renamed (default: proxy_network).
+
+services:
+  lyceum-cdn:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: lyceum-cdn:latest
+    container_name: lyceum-cdn
+    restart: unless-stopped
+    networks:
+      - npm
+
+networks:
+  npm:
+    external: true
+    name: ${NPM_NETWORK:-proxy_network}
