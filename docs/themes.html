@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Themes · Lyceum design system</title>
+<link rel="stylesheet" href="../css/lyceum.css">
+<link rel="stylesheet" href="assets/docs.css">
+
+<script src="assets/sprite.js" defer></script>
+<script src="../js/lyceum.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body data-page="themes">
+<main id="main">
+<h1>Themes</h1>
+<p class="doc-lead">Four ready-made themes and a recipe for your own. A theme is only a set of token overrides selected with <code>data-theme</code>; components contain no colours, so nothing else changes. Use the <em>Theme</em> switcher in the header to flip this whole showcase.</p>
+<div class="doc-scroll"><table class="doc-table"><thead><tr><th scope="col">Theme</th><th scope="col">Attribute</th><th scope="col">Character</th></tr></thead><tbody><tr><td>Lyceum Light</td><td><em>(none)</em> or <code>data-theme="light"</code></td><td>Default. Figma values, with the AA corrections</td></tr><tr><td>Lyceum Dark</td><td><code>data-theme="dark"</code></td><td>Blue-grey surfaces, light text, brand shifts lighter for text and links</td></tr><tr><td>OLED</td><td><code>data-theme="oled"</code></td><td>Dark with a true-black page and near-black cards, to save power on OLED phones</td></tr><tr><td>Sunset</td><td><code>data-theme="sunset"</code></td><td>Warm light theme: peach surfaces, plum text, orange brand</td></tr></tbody></table></div>
+<h2>Turn a theme on</h2>
+<pre><code>&lt;html lang="en" data-theme="dark"&gt;       &lt;!-- whole page --&gt;
+
+&lt;section data-theme="sunset"&gt;…&lt;/section&gt;  &lt;!-- just this subtree: it paints its own background --&gt;</code></pre>
+<p><code>css/themes.css</code> ships with <code>lyceum.css</code> (about 3 KB). Where the user’s choice is stored (account setting, cookie) is up to the Django app: render the attribute on <code>&lt;html&gt;</code> on the server so there is no flash. To follow the operating system when the user has no saved choice:</p>
+<pre><code>&lt;script&gt;
+  // run before the stylesheet paints, e.g. in &lt;head&gt;
+  if (!document.documentElement.dataset.theme &amp;&amp;
+      matchMedia("(prefers-color-scheme: dark)").matches) {
+    document.documentElement.dataset.theme = "dark";
+  }
+&lt;/script&gt;</code></pre>
+<h2>Preview (scoped themes side by side)</h2>
+<p>Each panel below is a real <code>data-theme</code> subtree on the same page, so they show the themes at once regardless of the header switcher.</p>
+<div class="doc-theme-grid">
+<section data-theme="light" class="doc-theme-panel" aria-label="Lyceum Light preview">
+<h3 class="lyceum-h5" style="margin:0 0 4px">Lyceum Light</h3>
+<p class="lyceum-text-small lyceum-text-muted" style="margin:0 0 12px"><code>data-theme="light"</code></p>
+<div class="lyceum-cluster" style="margin-block-end:12px">
+<button type="button" class="lyceum-btn lyceum-btn--sm">Primary</button><button type="button" class="lyceum-btn lyceum-btn--secondary lyceum-btn--sm">Secondary</button><button type="button" class="lyceum-btn lyceum-btn--tertiary lyceum-btn--sm">Tertiary</button><button type="button" class="lyceum-btn lyceum-btn--danger lyceum-btn--sm">Delete</button>
+</div>
+<div class="lyceum-field" style="margin-block-end:12px"><label class="lyceum-label" for="th-light">Student name</label><input id="th-light" class="lyceum-input" placeholder="Placeholder"><div class="lyceum-help">Helper text</div></div>
+<div class="lyceum-cluster" style="margin-block-end:12px">
+<label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input" checked><span>Checked</span></label>
+<label class="lyceum-choice"><input type="radio" name="thr-light" class="lyceum-choice__input" checked><span>Radio</span></label>
+<label class="lyceum-choice"><input type="radio" name="thr-light" class="lyceum-choice__input"><span>Radio</span></label>
+</div>
+<div class="lyceum-cluster" style="margin-block-end:12px">
+<span class="lyceum-badge">Neutral</span><span class="lyceum-badge lyceum-badge--brand">Brand</span><span class="lyceum-badge lyceum-badge--success">Enrolled</span><span class="lyceum-badge lyceum-badge--warning">On leave</span><span class="lyceum-badge lyceum-badge--negative">Withdrawn</span>
+<span class="lyceum-badge lyceum-badge--solid lyceum-badge--brand">Solid</span><span class="lyceum-badge lyceum-badge--solid lyceum-badge--success">Solid</span>
+</div>
+<div class="lyceum-alert lyceum-alert--fluid lyceum-alert--warning" role="note" style="margin-block-end:12px"><svg class="lyceum-icon lyceum-alert__icon" aria-hidden="true"><use href="#icon-triangle-alert"/></svg><div><div class="lyceum-alert__title">Timetable changed</div><div class="lyceum-alert__body">Two lessons moved. <a href="#">Details</a></div></div><span></span></div>
+<div class="lyceum-progress" style="margin-block-end:12px"><div class="lyceum-progress__header"><label class="lyceum-progress__label" for="thp-light">Credits</label><span class="lyceum-progress__value" aria-hidden="true">60%</span></div><progress class="lyceum-progress__bar" id="thp-light" max="100" value="60">60%</progress></div>
+<div class="lyceum-table-wrap" style="margin-block-end:12px"><table class="lyceum-table lyceum-table--striped" style="min-inline-size:0"><thead><tr><th scope="col">Student</th><th scope="col" class="lyceum-table__num">Grade</th></tr></thead><tbody><tr><td>Aaliyah Brown</td><td class="lyceum-table__num">78</td></tr><tr class="is-selected"><td>Chloe Dubois</td><td class="lyceum-table__num">71</td></tr><tr><td>Daniel Evans</td><td class="lyceum-table__num">82</td></tr></tbody></table></div>
+<div class="lyceum-toast" style="inline-size:100%"><svg class="lyceum-icon lyceum-toast__icon" aria-hidden="true"><use href="#icon-circle-check"/></svg><span class="lyceum-toast__message">Changes saved</span><button type="button" class="lyceum-toast__action">Undo</button></div>
+</section>
+<section data-theme="dark" class="doc-theme-panel" aria-label="Lyceum Dark preview">
+<h3 class="lyceum-h5" style="margin:0 0 4px">Lyceum Dark</h3>
+<p class="lyceum-text-small lyceum-text-muted" style="margin:0 0 12px"><code>data-theme="dark"</code></p>
+<div class="lyceum-cluster" style="margin-block-end:12px">
+<button type="button" class="lyceum-btn lyceum-btn--sm">Primary</button><button type="button" class="lyceum-btn lyceum-btn--secondary lyceum-btn--sm">Secondary</button><button type="button" class="lyceum-btn lyceum-btn--tertiary lyceum-btn--sm">Tertiary</button><button type="button" class="lyceum-btn lyceum-btn--danger lyceum-btn--sm">Delete</button>
+</div>
+<div class="lyceum-field" style="margin-block-end:12px"><label class="lyceum-label" for="th-dark">Student name</label><input id="th-dark" class="lyceum-input" placeholder="Placeholder"><div class="lyceum-help">Helper text</div></div>
+<div class="lyceum-cluster" style="margin-block-end:12px">
+<label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input" checked><span>Checked</span></label>
+<label class="lyceum-choice"><input type="radio" name="thr-dark" class="lyceum-choice__input" checked><span>Radio</span></label>
+<label class="lyceum-choice"><input type="radio" name="thr-dark" class="lyceum-choice__input"><span>Radio</span></label>
+</div>
+<div class="lyceum-cluster" style="margin-block-end:12px">
+<span class="lyceum-badge">Neutral</span><span class="lyceum-badge lyceum-badge--brand">Brand</span><span class="lyceum-badge lyceum-badge--success">Enrolled</span><span class="lyceum-badge lyceum-badge--warning">On leave</span><span class="lyceum-badge lyceum-badge--negative">Withdrawn</span>
+<span class="lyceum-badge lyceum-badge--solid lyceum-badge--brand">Solid</span><span class="lyceum-badge lyceum-badge--solid lyceum-badge--success">Solid</span>
+</div>
+<div class="lyceum-alert lyceum-alert--fluid lyceum-alert--warning" role="note" style="margin-block-end:12px"><svg class="lyceum-icon lyceum-alert__icon" aria-hidden="true"><use href="#icon-triangle-alert"/></svg><div><div class="lyceum-alert__title">Timetable changed</div><div class="lyceum-alert__body">Two lessons moved. <a href="#">Details</a></div></div><span></span></div>
+<div class="lyceum-progress" style="margin-block-end:12px"><div class="lyceum-progress__header"><label class="lyceum-progress__label" for="thp-dark">Credits</label><span class="lyceum-progress__value" aria-hidden="true">60%</span></div><progress class="lyceum-progress__bar" id="thp-dark" max="100" value="60">60%</progress></div>
+<div class="lyceum-table-wrap" style="margin-block-end:12px"><table class="lyceum-table lyceum-table--striped" style="min-inline-size:0"><thead><tr><th scope="col">Student</th><th scope="col" class="lyceum-table__num">Grade</th></tr></thead><tbody><tr><td>Aaliyah Brown</td><td class="lyceum-table__num">78</td></tr><tr class="is-selected"><td>Chloe Dubois</td><td class="lyceum-table__num">71</td></tr><tr><td>Daniel Evans</td><td class="lyceum-table__num">82</td></tr></tbody></table></div>
+<div class="lyceum-toast" style="inline-size:100%"><svg class="lyceum-icon lyceum-toast__icon" aria-hidden="true"><use href="#icon-circle-check"/></svg><span class="lyceum-toast__message">Changes saved</span><button type="button" class="lyceum-toast__action">Undo</button></div>
+</section>
+<section data-theme="oled" class="doc-theme-panel" aria-label="OLED preview">
+<h3 class="lyceum-h5" style="margin:0 0 4px">OLED</h3>
+<p class="lyceum-text-small lyceum-text-muted" style="margin:0 0 12px"><code>data-theme="oled"</code></p>
+<div class="lyceum-cluster" style="margin-block-end:12px">
+<button type="button" class="lyceum-btn lyceum-btn--sm">Primary</button><button type="button" class="lyceum-btn lyceum-btn--secondary lyceum-btn--sm">Secondary</button><button type="button" class="lyceum-btn lyceum-btn--tertiary lyceum-btn--sm">Tertiary</button><button type="button" class="lyceum-btn lyceum-btn--danger lyceum-btn--sm">Delete</button>
+</div>
+<div class="lyceum-field" style="margin-block-end:12px"><label class="lyceum-label" for="th-oled">Student name</label><input id="th-oled" class="lyceum-input" placeholder="Placeholder"><div class="lyceum-help">Helper text</div></div>
+<div class="lyceum-cluster" style="margin-block-end:12px">
+<label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input" checked><span>Checked</span></label>
+<label class="lyceum-choice"><input type="radio" name="thr-oled" class="lyceum-choice__input" checked><span>Radio</span></label>
+<label class="lyceum-choice"><input type="radio" name="thr-oled" class="lyceum-choice__input"><span>Radio</span></label>
+</div>
+<div class="lyceum-cluster" style="margin-block-end:12px">
+<span class="lyceum-badge">Neutral</span><span class="lyceum-badge lyceum-badge--brand">Brand</span><span class="lyceum-badge lyceum-badge--success">Enrolled</span><span class="lyceum-badge lyceum-badge--warning">On leave</span><span class="lyceum-badge lyceum-badge--negative">Withdrawn</span>
+<span class="lyceum-badge lyceum-badge--solid lyceum-badge--brand">Solid</span><span class="lyceum-badge lyceum-badge--solid lyceum-badge--success">Solid</span>
+</div>
+<div class="lyceum-alert lyceum-alert--fluid lyceum-alert--warning" role="note" style="margin-block-end:12px"><svg class="lyceum-icon lyceum-alert__icon" aria-hidden="true"><use href="#icon-triangle-alert"/></svg><div><div class="lyceum-alert__title">Timetable changed</div><div class="lyceum-alert__body">Two lessons moved. <a href="#">Details</a></div></div><span></span></div>
+<div class="lyceum-progress" style="margin-block-end:12px"><div class="lyceum-progress__header"><label class="lyceum-progress__label" for="thp-oled">Credits</label><span class="lyceum-progress__value" aria-hidden="true">60%</span></div><progress class="lyceum-progress__bar" id="thp-oled" max="100" value="60">60%</progress></div>
+<div class="lyceum-table-wrap" style="margin-block-end:12px"><table class="lyceum-table lyceum-table--striped" style="min-inline-size:0"><thead><tr><th scope="col">Student</th><th scope="col" class="lyceum-table__num">Grade</th></tr></thead><tbody><tr><td>Aaliyah Brown</td><td class="lyceum-table__num">78</td></tr><tr class="is-selected"><td>Chloe Dubois</td><td class="lyceum-table__num">71</td></tr><tr><td>Daniel Evans</td><td class="lyceum-table__num">82</td></tr></tbody></table></div>
+<div class="lyceum-toast" style="inline-size:100%"><svg class="lyceum-icon lyceum-toast__icon" aria-hidden="true"><use href="#icon-circle-check"/></svg><span class="lyceum-toast__message">Changes saved</span><button type="button" class="lyceum-toast__action">Undo</button></div>
+</section>
+<section data-theme="sunset" class="doc-theme-panel" aria-label="Sunset preview">
+<h3 class="lyceum-h5" style="margin:0 0 4px">Sunset</h3>
+<p class="lyceum-text-small lyceum-text-muted" style="margin:0 0 12px"><code>data-theme="sunset"</code></p>
+<div class="lyceum-cluster" style="margin-block-end:12px">
+<button type="button" class="lyceum-btn lyceum-btn--sm">Primary</button><button type="button" class="lyceum-btn lyceum-btn--secondary lyceum-btn--sm">Secondary</button><button type="button" class="lyceum-btn lyceum-btn--tertiary lyceum-btn--sm">Tertiary</button><button type="button" class="lyceum-btn lyceum-btn--danger lyceum-btn--sm">Delete</button>
+</div>
+<div class="lyceum-field" style="margin-block-end:12px"><label class="lyceum-label" for="th-sunset">Student name</label><input id="th-sunset" class="lyceum-input" placeholder="Placeholder"><div class="lyceum-help">Helper text</div></div>
+<div class="lyceum-cluster" style="margin-block-end:12px">
+<label class="lyceum-choice"><input type="checkbox" class="lyceum-choice__input" checked><span>Checked</span></label>
+<label class="lyceum-choice"><input type="radio" name="thr-sunset" class="lyceum-choice__input" checked><span>Radio</span></label>
+<label class="lyceum-choice"><input type="radio" name="thr-sunset" class="lyceum-choice__input"><span>Radio</span></label>
+</div>
+<div class="lyceum-cluster" style="margin-block-end:12px">
+<span class="lyceum-badge">Neutral</span><span class="lyceum-badge lyceum-badge--brand">Brand</span><span class="lyceum-badge lyceum-badge--success">Enrolled</span><span class="lyceum-badge lyceum-badge--warning">On leave</span><span class="lyceum-badge lyceum-badge--negative">Withdrawn</span>
+<span class="lyceum-badge lyceum-badge--solid lyceum-badge--brand">Solid</span><span class="lyceum-badge lyceum-badge--solid lyceum-badge--success">Solid</span>
+</div>
+<div class="lyceum-alert lyceum-alert--fluid lyceum-alert--warning" role="note" style="margin-block-end:12px"><svg class="lyceum-icon lyceum-alert__icon" aria-hidden="true"><use href="#icon-triangle-alert"/></svg><div><div class="lyceum-alert__title">Timetable changed</div><div class="lyceum-alert__body">Two lessons moved. <a href="#">Details</a></div></div><span></span></div>
+<div class="lyceum-progress" style="margin-block-end:12px"><div class="lyceum-progress__header"><label class="lyceum-progress__label" for="thp-sunset">Credits</label><span class="lyceum-progress__value" aria-hidden="true">60%</span></div><progress class="lyceum-progress__bar" id="thp-sunset" max="100" value="60">60%</progress></div>
+<div class="lyceum-table-wrap" style="margin-block-end:12px"><table class="lyceum-table lyceum-table--striped" style="min-inline-size:0"><thead><tr><th scope="col">Student</th><th scope="col" class="lyceum-table__num">Grade</th></tr></thead><tbody><tr><td>Aaliyah Brown</td><td class="lyceum-table__num">78</td></tr><tr class="is-selected"><td>Chloe Dubois</td><td class="lyceum-table__num">71</td></tr><tr><td>Daniel Evans</td><td class="lyceum-table__num">82</td></tr></tbody></table></div>
+<div class="lyceum-toast" style="inline-size:100%"><svg class="lyceum-icon lyceum-toast__icon" aria-hidden="true"><use href="#icon-circle-check"/></svg><span class="lyceum-toast__message">Changes saved</span><button type="button" class="lyceum-toast__action">Undo</button></div>
+</section>
+</div>
+<h2>Make your own theme</h2>
+<ol>
+<li>Copy a block from <code>css/themes.css</code> and rename the attribute value.</li>
+<li>Override only <code>--color-*</code> tokens (and <code>--shadow-menu</code> if needed). Never override component custom properties such as <code>--btn-bg</code>.</li>
+<li>Set <code>color-scheme: dark</code> for dark themes so native controls (date pickers, scrollbars, select popups) follow.</li>
+<li>Keep these relationships, because components rely on them:</li>
+</ol>
+<div class="doc-scroll"><table class="doc-table"><thead><tr><th scope="col">Token family</th><th scope="col">Meaning (must hold in every theme)</th></tr></thead><tbody><tr><td><code>surface-default / canvas / muted / strong</code></td><td>Card, page, tinted and stronger fills. Text tokens must reach 4.5:1 on all of them</td></tr><tr><td><code>surface-inverse</code>, <code>fg-inverse</code>, <code>*-on-inverse</code></td><td>The “opposite” surface used by toasts and tooltips. In dark themes it is <em>light</em>, so the <code>*-on-inverse</code> accents become dark</td></tr><tr><td><code>brand-solid</code>, <code>*-solid-strong</code>, <code>*-solid-pressed</code>, <code>neutral-solid</code></td><td>Fills that carry <code>fg-on-solid</code> text (buttons, solid badges). Must stay ≥4.5:1 with <code>fg-on-solid</code>, even in dark themes</td></tr><tr><td><code>brand-fg</code>, <code>success-fg</code>, <code>warning-fg</code>, <code>negative-fg</code></td><td>Coloured <em>text and icons</em> on surfaces. Light in dark themes</td></tr><tr><td><code>*-subtle</code>, <code>*-subtle-strong</code>, <code>*-text</code>, <code>*-text-strong</code></td><td>Tinted backgrounds (alerts, badges) and the text on them</td></tr><tr><td><code>border-control</code></td><td>Outline of inputs and checkboxes: ≥3:1 against <code>surface-default</code> (WCAG 1.4.11)</td></tr><tr><td><code>focus-ring</code></td><td>≥3:1 against every surface it can appear on</td></tr><tr><td><code>scrim</code>, <code>code-surface</code>, <code>code-fg</code></td><td>Modal backdrop and code block colours</td></tr></tbody></table></div>
+<p>After defining it, open <a href="accessibility.html">Accessibility</a> with your theme active: the contrast table is recomputed from your tokens and shows every failing pair.</p>
+<h2>Notes</h2>
+<ul><li>Images and illustrations are not themed. Provide transparent or dark-safe artwork.</li><li>Module CSS that follows the <a href="modules.html">module rules</a> (tokens only) is themed automatically.</li><li>The <em>Forest</em> and <em>Plum</em> entries in the switcher are not themes: they override only the brand tokens, to show how a school rebrands.</li></ul>
+</main>
+</body>
+</html>

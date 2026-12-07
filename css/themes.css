@@ -1,0 +1,166 @@
+/*!
+ * Lyceum themes: token overrides selected with a data-theme attribute.
+ *   <html data-theme="dark">     whole page
+ *   <section data-theme="sunset"> any subtree (scoped)
+ * Available: "dark" (Lyceum Dark), "oled" (true-black Dark), "sunset" (warm light).
+ * Light (default) needs no attribute. Components contain no colours, so nothing else changes.
+ * Every pair was checked against WCAG 2.1 AA (see docs/accessibility.html, switch the theme first).
+ */
+@layer tokens {
+  /* A scoped theme paints its own background and text. (On <html> the body already does.) */
+  [data-theme]:not(:root) { background: var(--color-surface-canvas); color: var(--color-fg-primary); }
+
+  /* ───────────── Lyceum Dark ───────────── */
+  [data-theme="dark"], [data-theme="oled"] {
+    color-scheme: dark;
+
+    --color-surface-default: #1b1f28;
+    --color-surface-canvas: #12151c;
+    --color-surface-subtle: #12151c;
+    --color-surface-muted: #2a303c;
+    --color-surface-strong: #3a4252;
+    --color-surface-stronger: #5a6477;
+    --color-surface-inverse: #e3e5eb;       /* "inverse" flips: toasts and tooltips become light */
+
+    --color-border-subtle: #2a303c;
+    --color-border-default: #3a4252;
+    --color-border-strong: #5a6477;
+    --color-border-control: #7d879b;
+    --color-border-control-hover: #aab2c3;
+
+    --color-fg-primary: #eef0f4;
+    --color-fg-secondary: #cfd4de;
+    --color-fg-muted: #aab2c3;
+    --color-fg-subtle: #9aa3b5;
+    --color-fg-placeholder: #9aa3b5;
+    --color-fg-on-solid: #f9f9fb;
+    --color-fg-inverse: #1b1f28;
+    --color-fg-inverse-muted: #545d6d;
+    --color-gray-700: #cfd4de;
+
+    --color-brand-solid: #1d79a7;
+    --color-brand-solid-strong: #18658b;
+    --color-brand-solid-pressed: #13506f;
+    --color-brand-action: #1d79a7;
+    --color-brand-fg: #66bae4;
+    --color-brand-fg-strong: #96d0ed;
+    --color-brand-text: #c7e6f5;
+    --color-brand-text-strong: #e6f4fb;
+    --color-brand-subtle: #0f2733;
+    --color-brand-subtle-strong: #14394d;
+    --color-brand-border: #1f5f7e;
+    --color-brand-on-inverse: #18658b;
+
+    --color-success-solid: #1f9a58;
+    --color-success-solid-strong: #187b46;
+    --color-success-fg: #3bb872;
+    --color-success-text: #b5ebc9;
+    --color-success-text-strong: #d7f5e2;
+    --color-success-subtle: #0e2a1c;
+    --color-success-subtle-strong: #14402a;
+    --color-success-border: #1d6b43;
+    --color-success-on-inverse: #187b46;
+
+    --color-warning-solid: #c77a0a;
+    --color-warning-solid-strong: #a35f08;
+    --color-warning-fg: #f8bb4f;
+    --color-warning-text: #fde8bd;
+    --color-warning-text-strong: #fff3d6;
+    --color-warning-subtle: #2b1d08;
+    --color-warning-subtle-strong: #4a3210;
+    --color-warning-border: #7a5311;
+    --color-warning-border-strong: #a36f16;
+    --color-warning-on-inverse: #a35f08;
+
+    --color-negative-solid: #d42e2e;
+    --color-negative-solid-strong: #b02424;
+    --color-negative-solid-pressed: #8a1c1c;
+    --color-negative-fg: #f08a8a;
+    --color-negative-text: #f6d1d1;
+    --color-negative-text-strong: #fde8e8;
+    --color-negative-subtle: #2d1214;
+    --color-negative-subtle-strong: #4d1c1f;
+    --color-negative-border: #8a2f33;
+    --color-negative-on-inverse: #b02424;
+
+    --color-neutral-solid: #545d6d;
+    --color-scrim: rgb(0 0 0 / 0.65);
+    --color-code-surface: #0d1016;
+    --color-code-fg: #eef0f4;
+    --color-focus-ring: #66bae4;
+    --color-focus-halo: #1f5f7e;
+
+    --shadow-menu: 0 4px 12px #0000008f, 0 1px 2px #0000006b;
+  }
+
+  /* ───────────── OLED: Dark with true-black page, for power saving on OLED screens ───────────── */
+  [data-theme="oled"] {
+    --color-surface-default: #090b0f;
+    --color-surface-canvas: #000;
+    --color-surface-subtle: #000;
+    --color-surface-muted: #1a1e26;
+    --color-surface-strong: #2a303c;
+    --color-surface-stronger: #4a5366;
+
+    --color-border-subtle: #1a1e26;
+    --color-border-default: #2a303c;
+    --color-border-strong: #4a5366;
+    --color-border-control: #747e92;
+
+    --color-brand-subtle: #061a24;
+    --color-brand-subtle-strong: #0f3043;
+    --color-success-subtle: #05190f;
+    --color-warning-subtle: #1c1305;
+    --color-negative-subtle: #1f0b0c;
+    --color-code-surface: #000;
+    --shadow-menu: 0 0 0 1px #2a303c, 0 4px 12px #000000cc;
+  }
+
+  /* ───────────── Sunset: warm light theme, orange brand ───────────── */
+  [data-theme="sunset"] {
+    --color-surface-default: #fffaf6;
+    --color-surface-canvas: #fbf0e8;
+    --color-surface-subtle: #fbf0e8;
+    --color-surface-muted: #f3e1d4;
+    --color-surface-strong: #e6c9b4;
+    --color-surface-stronger: #bf9b84;
+    --color-surface-inverse: #2b1a24;
+
+    --color-border-subtle: #f0dccd;
+    --color-border-default: #e0c4af;
+    --color-border-strong: #b89580;
+    --color-border-control: #8f6f5c;
+    --color-border-control-hover: #5e4452;
+
+    --color-fg-primary: #2b1a24;
+    --color-fg-secondary: #4a3340;
+    --color-fg-muted: #66505b;
+    --color-fg-subtle: #765b66;
+    --color-fg-placeholder: #765b66;
+    --color-fg-on-solid: #fffaf6;
+    --color-fg-inverse: #fffaf6;
+    --color-fg-inverse-muted: #d9b9c7;
+    --color-gray-700: #4a3340;
+
+    --color-brand-solid: #c2410c;
+    --color-brand-solid-strong: #9a3412;
+    --color-brand-solid-pressed: #7c2d12;
+    --color-brand-action: #c2410c;
+    --color-brand-fg: #9a3412;
+    --color-brand-fg-strong: #7c2d12;
+    --color-brand-text: #5a1f0d;
+    --color-brand-text-strong: #3d1508;
+    --color-brand-subtle: #fff4ec;
+    --color-brand-subtle-strong: #fddcc6;
+    --color-brand-border: #f6b48e;
+    --color-brand-on-inverse: #ff9a6b;
+
+    --color-scrim: rgb(43 26 36 / 0.55);
+    --color-code-surface: #2b1a24;
+    --color-code-fg: #fffaf6;
+    --color-focus-ring: #c2410c;
+    --color-focus-halo: #f6b48e;
+
+    --shadow-menu: 0 4px 12px #2b1a2424, 0 1px 2px #2b1a2418;
+  }
+}

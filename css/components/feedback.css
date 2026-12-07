@@ -61,11 +61,11 @@
   .lyceum-badge--success { --badge-bg: var(--color-success-subtle-strong); --badge-fg: var(--color-success-text-strong); }
   .lyceum-badge--warning { --badge-bg: var(--color-warning-subtle-strong); --badge-fg: var(--color-warning-text-strong); }
   .lyceum-badge--negative { --badge-bg: var(--color-negative-subtle-strong); --badge-fg: var(--color-negative-text-strong); }
-  .lyceum-badge--solid { --badge-bg: var(--color-fg-muted); --badge-fg: var(--color-fg-on-solid); }
-  .lyceum-badge--solid.lyceum-badge--brand { --badge-bg: var(--color-brand-fg); }
-  .lyceum-badge--solid.lyceum-badge--success { --badge-bg: var(--color-success-fg); }
-  .lyceum-badge--solid.lyceum-badge--warning { --badge-bg: var(--color-warning-fg); }
-  .lyceum-badge--solid.lyceum-badge--negative { --badge-bg: var(--color-negative-fg); }
+  .lyceum-badge--solid { --badge-bg: var(--color-neutral-solid); --badge-fg: var(--color-fg-on-solid); }
+  .lyceum-badge--solid.lyceum-badge--brand { --badge-bg: var(--color-brand-solid-strong); }
+  .lyceum-badge--solid.lyceum-badge--success { --badge-bg: var(--color-success-solid-strong); }
+  .lyceum-badge--solid.lyceum-badge--warning { --badge-bg: var(--color-warning-solid-strong); }
+  .lyceum-badge--solid.lyceum-badge--negative { --badge-bg: var(--color-negative-solid-strong); }
   .lyceum-badge--lg { padding-inline: var(--spacing-md); min-block-size: 24px; font-size: var(--text-body-size); line-height: var(--text-body-line); font-weight: var(--font-weight-semibold); }
 
   /* ── Spinner ────────────────────────────────────────── */

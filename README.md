@@ -65,7 +65,18 @@ Custom properties can't be used inside `@media`, so write the pixel values (`--b
 
 Everything reads custom properties from `tokens.css` (names match the Figma variables). Override a few
 `--color-brand-*` tokens to rebrand; keep ≥4.5:1 for `--color-fg-on-solid` on `--color-brand-solid`.
-All values are on `:root`, so a later `[data-theme="dark"]` block can redefine them.
+
+Built-in themes live in `css/themes.css` and are switched with `data-theme` on `<html>` or on any subtree:
+
+| `data-theme` | Look |
+| --- | --- |
+| *(none)* / `light` | Lyceum Light (Figma values) |
+| `dark` | Lyceum Dark, blue-grey surfaces |
+| `oled` | True-black canvas for OLED screens |
+| `sunset` | Warm light theme with an orange brand |
+
+All themes keep the WCAG 2.1 AA pairs (see the live table on the *Accessibility* page). Use
+`<section data-theme="light">` to keep a light island inside a dark page. See `docs/themes.html`.
 
 ## Modules
 

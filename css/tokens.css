@@ -6,7 +6,9 @@
  * Rebranding: override the --color-brand-* tokens (see README, "Theming").
  */
 @layer tokens {
-  :root {
+  /* [data-theme="light"] lets a light subtree sit inside a dark page. */
+  :root,
+  [data-theme="light"] {
     /* ── Colour: surfaces ─────────────────────────────── */
     --color-surface-default: #f9f9fb;
     --color-surface-canvas: #f1f3f6;
@@ -41,6 +43,7 @@
     /* ── Colour: brand ────────────────────────────────── */
     --color-brand-solid: #1d79a7;
     --color-brand-solid-strong: #18658b;
+    --color-brand-solid-pressed: #13506f; /* added: pressed fill of solid brand controls */
     --color-brand-action: #1d79a7; /* alias in Figma; prefer brand-solid */
     --color-brand-fg: #18658b;
     --color-brand-fg-strong: #13506f;
@@ -53,6 +56,7 @@
 
     /* ── Colour: success ──────────────────────────────── */
     --color-success-solid: #1f9a58;
+    --color-success-solid-strong: #187b46; /* added: fill behind white text (solid badge) */
     --color-success-fg: #187b46;
     --color-success-text: #0f4a2c;
     --color-success-text-strong: #0a321e;
@@ -63,6 +67,7 @@
 
     /* ── Colour: warning ──────────────────────────────── */
     --color-warning-solid: #c77a0a;
+    --color-warning-solid-strong: #a35f08; /* added */
     --color-warning-fg: #a35f08;
     --color-warning-text: #5f3a0b;
     --color-warning-text-strong: #3e260a;
@@ -74,7 +79,8 @@
 
     /* ── Colour: negative ─────────────────────────────── */
     --color-negative-solid: #d42e2e;
-    --color-negative-solid-strong: #b02424; /* derived: hover on solid */
+    --color-negative-solid-strong: #b02424; /* derived: hover on solid, solid badge */
+    --color-negative-solid-pressed: #651515; /* added: pressed danger fill */
     --color-negative-fg: #b02424;
     --color-negative-text: #651515;
     --color-negative-text-strong: #430e0e;
@@ -82,6 +88,12 @@
     --color-negative-subtle-strong: #f6d1d1;
     --color-negative-border: #eeacac;
     --color-negative-on-inverse: #e68686;
+
+    /* ── Colour: neutral solid, overlay, code ──────────── */
+    --color-neutral-solid: #545d6d;          /* added: fill behind white text (solid neutral badge) */
+    --color-scrim: rgb(27 31 40 / 0.55);     /* added: modal backdrop */
+    --color-code-surface: #1b1f28;           /* added: code blocks */
+    --color-code-fg: #f9f9fb;
 
     /* ── Colour: focus ────────────────────────────────── */
     --color-focus-ring: #1d79a7;       /* 4.60:1 on surface-default */

@@ -21,3 +21,8 @@ drawer and event list are **not in this library**, so they are not built yet. Th
 ## Cannot be built accessibly exactly as drawn
 See `docs/accessibility.html`: placeholder and subtle text contrast, input border contrast (1.4.11),
 confirmation slider (drag only), colour-only status in badges/progress, native select popup not themable.
+
+## Themes (not in Figma)
+Lyceum Dark, OLED and Sunset are derived by us from the Figma tokens and are **not** part of the Figma library.
+They need design review. The extra tokens (`*-solid-strong`, `*-pressed`, `--color-scrim`, `--color-code-*`) are
+additions so solid fills, backdrop and code blocks stay correct when surfaces invert.

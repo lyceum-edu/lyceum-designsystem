@@ -24,6 +24,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/), semantic versioning.
 - Responsive tables: `.lyceum-table--stack` / `--stack-md` (container queries, cards with `data-label`) and `.lyceum-table__hide-below-*`.
 - Full heading scale H1–H6 as fluid tokens (`--text-h1-size` … `--text-h6-size`), `.lyceum-h1`–`.lyceum-h6`, lead/body/small/caption/fineprint classes; `docs/typography.html` is now “Type scale”.
 - `tools/build-layout.py` generator (dev-only).
+- Themes: Lyceum Dark, OLED and Sunset (`css/themes.css`, `[data-theme]`, scopable to subtrees); `docs/themes.html`; docs theme switcher lists them.
+- Tokens that decouple meaning from inversion: `--color-brand-solid-pressed`, `--color-success-solid-strong`, `--color-warning-solid-strong`, `--color-negative-solid-strong`, `--color-negative-solid-pressed`, `--color-neutral-solid`, `--color-scrim`, `--color-code-surface`, `--color-code-fg`.
 ### Changed
 - Input, select, textarea, editor text is 16px on touch devices (`pointer: coarse`) to stop iOS zoom on focus.
 - Bare `h1`–`h6` now follow the new scale. `.lyceum-gap-sm` / `.lyceum-gap-lg` are now real `gap` utilities (`--spacing-sm`, `--spacing-lg`) instead of setting `--lyceum-gap`; `.lyceum-text-right` is replaced by `.lyceum-text-end`.

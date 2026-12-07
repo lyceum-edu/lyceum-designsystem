@@ -7,7 +7,7 @@
     margin: auto; padding: 0; border: 0; border-radius: var(--radius-lg); background: var(--color-surface-default);
     color: var(--color-fg-primary); box-shadow: var(--shadow-menu); overflow: auto;
   }
-  .lyceum-modal::backdrop { background: color-mix(in srgb, var(--color-surface-inverse) 55%, transparent); }
+  .lyceum-modal::backdrop { background: var(--color-scrim); }
   .lyceum-modal[open] { animation: lyceum-modal-in var(--duration-base) var(--ease-standard); }
   .lyceum-modal--sm { --modal-w: var(--size-dialog-sm); }
   .lyceum-modal--lg { --modal-w: var(--size-dialog-lg); }
@@ -45,7 +45,7 @@
      Needs js/lyceum.js. Keyboard: focus the handle, press Enter, Space or → to confirm. */
   .lyceum-slide-confirm {
     --slide-bg: var(--color-brand-subtle); --slide-border: var(--color-brand-border); --slide-fill: var(--color-brand-border);
-    --slide-handle: var(--color-brand-solid); --slide-handle-active: var(--color-brand-fg-strong); --slide-text: var(--color-brand-text);
+    --slide-handle: var(--color-brand-solid); --slide-handle-active: var(--color-brand-solid-pressed); --slide-text: var(--color-brand-text);
     --slide-done: var(--color-brand-solid); --slide-progress: 0;
     position: relative; display: grid; place-items: center; overflow: hidden; touch-action: pan-y;
     inline-size: 100%; max-inline-size: 320px; block-size: var(--size-control-lg);
@@ -53,7 +53,7 @@
     color: var(--slide-text); font-size: var(--text-small-size); font-weight: var(--font-weight-medium); user-select: none;
   }
   .lyceum-slide-confirm--negative { --slide-bg: var(--color-negative-subtle); --slide-border: var(--color-negative-border); --slide-fill: var(--color-negative-border);
-    --slide-handle: var(--color-negative-solid); --slide-handle-active: var(--color-negative-text); --slide-text: var(--color-negative-text); --slide-done: var(--color-negative-solid); }
+    --slide-handle: var(--color-negative-solid); --slide-handle-active: var(--color-negative-solid-pressed); --slide-text: var(--color-negative-text); --slide-done: var(--color-negative-solid); }
   .lyceum-slide-confirm::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0;
     inline-size: calc(var(--slide-progress) * 100%); background: var(--slide-fill); }
   .lyceum-slide-confirm__label { position: relative; padding-inline: calc(var(--size-control-lg) + var(--spacing-xs)); text-align: center; }

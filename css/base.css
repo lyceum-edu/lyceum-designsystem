@@ -33,7 +33,7 @@
     background: var(--color-surface-default); border: var(--size-border-default) solid var(--color-border-default);
     border-block-end-width: 2px; border-radius: var(--radius-sm); padding: 0 var(--spacing-xs);
   }
-  pre { overflow: auto; background: var(--color-surface-inverse); color: var(--color-fg-inverse);
+  pre { overflow: auto; background: var(--color-code-surface); color: var(--color-code-fg);
     padding: var(--spacing-lg); border-radius: var(--radius-lg); line-height: 1.6; }
   pre code { background: none; padding: 0; color: inherit; }
 
