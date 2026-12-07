@@ -15,3 +15,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/), semantic versioning.
 ### Changed (vs Figma, for WCAG 2.1 AA)
 - `--color-fg-placeholder` #9da5b4 → #656e7f, `--color-fg-subtle` #6d7688 → #656e7f.
 - New `--color-border-control` (#7a8394) for input/checkbox/pagination borders.
+
+## [0.1.1] - 2026-12-07
+### Fixed
+- Unchecked radios rendered filled: they match `:indeterminate` when no radio in the group is checked. Indeterminate styling is now checkbox-only.
+- `<dialog>` modals were pinned top-left because the reset's `* { margin: 0 }` removed the UA `margin: auto`. Modals are centred again.
+- Showcase: page-heading rules (`h2`/`h3`) leaked into modal and card titles, adding a top rule and extra padding.
+- Showcase: navigation keeps its scroll position across pages, reveals the active link, and highlights it with a solid fill.

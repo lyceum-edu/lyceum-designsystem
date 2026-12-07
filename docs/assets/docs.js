@@ -63,6 +63,15 @@
     main.appendChild(footer);
 
     var btn = document.querySelector(".doc-menu-btn"), nav = document.getElementById("doc-nav");
+    var saved0 = 0; try { saved0 = parseInt(sessionStorage.getItem("lyceum-docs-nav"), 10) || 0; } catch (e) {}
+    nav.scrollTop = saved0;
+    var cur = nav.querySelector('[aria-current="page"]');
+    if (cur) {
+      var r = cur.getBoundingClientRect(), nr = nav.getBoundingClientRect();
+      if (r.top < nr.top + 8 || r.bottom > nr.bottom - 8) nav.scrollTop += r.top - nr.top - nr.height / 3;
+    }
+    nav.addEventListener("scroll", function () { try { sessionStorage.setItem("lyceum-docs-nav", nav.scrollTop); } catch (e) {} });
+    window.addEventListener("pagehide", function () { try { sessionStorage.setItem("lyceum-docs-nav", nav.scrollTop); } catch (e) {} });
     btn.addEventListener("click", function () {
       var open = nav.classList.toggle("is-open"); btn.setAttribute("aria-expanded", open);
     });
