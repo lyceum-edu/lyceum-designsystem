@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grid and containers · Lyceum design system</title>
+<link rel="stylesheet" href="../css/lyceum.css">
+<link rel="stylesheet" href="assets/docs.css">
+
+<script src="assets/sprite.js" defer></script>
+<script src="../js/lyceum.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body data-page="grid">
+<main id="main">
+<h1>Grid and containers</h1>
+<p class="doc-lead">A 12-column grid built on CSS Grid, with the same class names and breakpoints as Bootstrap (prefixed <code>lyceum-</code>). Containers set the page width, rows hold up to 12 columns, columns say how many they span at each breakpoint.</p>
+<h2>Container</h2>
+<div class="doc-scroll"><table class="doc-table"><thead><tr><th scope="col">Class</th><th scope="col">Behaviour</th></tr></thead><tbody><tr><td><code>.lyceum-container</code></td><td>Full width, then fixed max width at each breakpoint (540, 720, 960, 1140, 1320px), centred, with side padding</td></tr><tr><td><code>.lyceum-container--fluid</code></td><td>Always full width</td></tr><tr><td><code>.lyceum-container-md</code> (sm, lg, xl, xxl)</td><td>Full width until that breakpoint, then fixed widths</td></tr></tbody></table></div>
+<p>Side padding is <code>--lyceum-container-gutter</code> (default <code>--spacing-lg</code>).</p>
+<h2>Columns</h2>
+<div class="doc-example"><div class="doc-example__title">Equal split: 12 → 6 + 6 from md</div>
+<div class="doc-example__preview is-block">
+<div class="lyceum-row" style="inline-size:100%"><div class="lyceum-col-12 lyceum-col-md-6 doc-cell">col-12 col-md-6</div><div class="lyceum-col-12 lyceum-col-md-6 doc-cell">col-12 col-md-6</div></div>
+</div></div>
+<div class="doc-example"><div class="doc-example__title">Three tiers: stacked on phones, 2 up on tablets, 3 up on desktops</div>
+<div class="doc-example__preview is-block">
+<div class="lyceum-row" style="inline-size:100%"><div class="lyceum-col-12 lyceum-col-sm-6 lyceum-col-lg-4 doc-cell">Item 1</div><div class="lyceum-col-12 lyceum-col-sm-6 lyceum-col-lg-4 doc-cell">Item 2</div><div class="lyceum-col-12 lyceum-col-sm-6 lyceum-col-lg-4 doc-cell">Item 3</div><div class="lyceum-col-12 lyceum-col-sm-6 lyceum-col-lg-4 doc-cell">Item 4</div><div class="lyceum-col-12 lyceum-col-sm-6 lyceum-col-lg-4 doc-cell">Item 5</div><div class="lyceum-col-12 lyceum-col-sm-6 lyceum-col-lg-4 doc-cell">Item 6</div></div>
+</div></div>
+<div class="doc-example"><div class="doc-example__title">Content + sidebar</div>
+<div class="doc-example__preview is-block">
+<div class="lyceum-row" style="inline-size:100%"><div class="lyceum-col-12 lyceum-col-lg-8 doc-cell">Main (8)</div><div class="lyceum-col-12 lyceum-col-lg-4 doc-cell">Aside (4)</div></div>
+</div></div>
+<div class="doc-example"><div class="doc-example__title">Every width, 12 columns</div>
+<div class="doc-example__preview is-block">
+<div class="lyceum-row" style="inline-size:100%"><div class="lyceum-col-1 doc-cell">1</div><div class="lyceum-col-2 doc-cell">2</div><div class="lyceum-col-3 doc-cell">3</div><div class="lyceum-col-4 doc-cell">4</div><div class="lyceum-col-2 doc-cell">2</div></div><div class="lyceum-row" style="inline-size:100%;margin-block-start:8px"><div class="lyceum-col-6 doc-cell">6</div><div class="lyceum-col-6 doc-cell">6</div></div><div class="lyceum-row" style="inline-size:100%;margin-block-start:8px"><div class="lyceum-col-4 doc-cell">4</div><div class="lyceum-col-8 doc-cell">8</div></div>
+</div></div>
+<h2>Equal columns without counting: <code>row-cols</code></h2>
+<div class="doc-example"><div class="doc-example__title"><code>.lyceum-row-cols-1 .lyceum-row-cols-sm-2 .lyceum-row-cols-lg-4</code></div>
+<div class="doc-example__preview is-block">
+<div class="lyceum-row lyceum-row-cols-1 lyceum-row-cols-sm-2 lyceum-row-cols-lg-4" style="inline-size:100%"><div class="doc-cell">Card 1</div><div class="doc-cell">Card 2</div><div class="doc-cell">Card 3</div><div class="doc-cell">Card 4</div><div class="doc-cell">Card 5</div><div class="doc-cell">Card 6</div><div class="doc-cell">Card 7</div><div class="doc-cell">Card 8</div></div>
+</div></div>
+<h2>Offsets</h2>
+<div class="doc-example"><div class="doc-example__title"><code>.lyceum-offset-md-3</code> pushes a column right (from md up)</div>
+<div class="doc-example__preview is-block">
+<div class="lyceum-row" style="inline-size:100%"><div class="lyceum-col-12 lyceum-col-md-6 lyceum-offset-md-3 doc-cell">col-md-6 offset-md-3</div></div><div class="lyceum-row" style="inline-size:100%;margin-block-start:8px"><div class="lyceum-col-md-4 doc-cell">col-md-4</div><div class="lyceum-col-md-4 lyceum-offset-md-4 doc-cell">col-md-4 offset-md-4</div></div>
+</div></div>
+<h2>Gutters</h2>
+<p>The gutter is the grid <code>gap</code>. Change it with a gap utility (responsive too) or <code>--lyceum-row-gap</code>.</p>
+<div class="doc-example"><div class="doc-example__title"><code>.lyceum-gap-sm</code> · <code>.lyceum-gap-2xl</code></div>
+<div class="doc-example__preview is-block">
+<div class="lyceum-row lyceum-gap-sm" style="inline-size:100%"><div class="lyceum-col-6 doc-cell">gap-sm</div><div class="lyceum-col-6 doc-cell">gap-sm</div></div><div class="lyceum-row lyceum-gap-2xl lyceum-gap-y-sm" style="inline-size:100%;margin-block-start:8px"><div class="lyceum-col-6 doc-cell">gap-2xl</div><div class="lyceum-col-6 doc-cell">gap-2xl</div></div>
+</div></div>
+<h2>Nesting</h2>
+<div class="doc-example"><div class="doc-example__title">A column can contain another row</div>
+<div class="doc-example__preview is-block">
+<div class="lyceum-row" style="inline-size:100%"><div class="lyceum-col-12 lyceum-col-md-8 doc-cell"><div style="margin-block-end:8px">col-md-8</div><div class="lyceum-row"><div class="lyceum-col-6 doc-cell">6</div><div class="lyceum-col-6 doc-cell">6</div></div></div><div class="lyceum-col-12 lyceum-col-md-4 doc-cell">col-md-4</div></div>
+</div></div>
+<h2>Auto-fill card grid (no breakpoints)</h2>
+<p>When you only need “as many cards as fit”, <code>.lyceum-grid</code> is simpler: columns of at least <code>--lyceum-grid-min</code> (default 240px).</p>
+<div class="doc-example"><div class="doc-example__title"><code>.lyceum-grid</code> with <code>--lyceum-grid-min: 160px</code></div>
+<div class="doc-example__preview is-block">
+<div class="lyceum-grid" style="inline-size:100%;--lyceum-grid-min:160px"><div class="doc-cell">Card 1</div><div class="doc-cell">Card 2</div><div class="doc-cell">Card 3</div><div class="doc-cell">Card 4</div><div class="doc-cell">Card 5</div><div class="doc-cell">Card 6</div><div class="doc-cell">Card 7</div></div>
+</div></div>
+<h2>Grid, flex or stack?</h2>
+<div class="doc-scroll"><table class="doc-table"><thead><tr><th scope="col">Need</th><th scope="col">Use</th></tr></thead><tbody><tr><td>Page sections that change column count by screen size</td><td><code>.lyceum-row</code> + <code>.lyceum-col-*</code></td></tr><tr><td>A responsive gallery of cards of similar size</td><td><code>.lyceum-grid</code> or <code>.lyceum-row-cols-*</code></td></tr><tr><td>Toolbars, button rows, one-dimensional alignment</td><td>Flex utilities, <code>.lyceum-cluster</code></td></tr><tr><td>Vertical rhythm between blocks</td><td><code>.lyceum-stack</code></td></tr></tbody></table></div>
+<h2>Accessibility</h2>
+<ul><li>Source order is reading and tab order. Do not use columns or <code>order</code> to put things visually before what comes first in the HTML.</li><li>Layout must work at 320px and at 200% zoom: every row above falls back to a single column.</li><li>Use landmarks (<code>&lt;main&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;aside&gt;</code>) as the columns’ elements where it fits instead of generic <code>&lt;div&gt;</code>s.</li></ul>
+</main>
+</body>
+</html>

@@ -50,6 +50,7 @@
   }
   .lyceum-select:has(:disabled)::after { opacity: 0.5; }
   .lyceum-select--auto { inline-size: auto; display: inline-block; }
+  @media (pointer: coarse) { .lyceum-input { font-size: var(--text-input-size); line-height: var(--text-input-line); } }
 
   /* Input with a leading icon (e.g. search). */
   .lyceum-input-wrap { position: relative; display: block; }

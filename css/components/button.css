@@ -3,7 +3,7 @@
 @layer components {
   .lyceum-btn {
     --btn-bg: var(--color-brand-solid); --btn-fg: var(--color-fg-on-solid); --btn-border: var(--color-brand-solid);
-    --btn-bg-hover: var(--color-brand-solid-strong); --btn-bg-active: var(--color-brand-fg-strong);
+    --btn-bg-hover: var(--color-brand-solid-strong); --btn-bg-active: var(--color-brand-solid-pressed);
     --btn-h: var(--size-control-md); --btn-px: var(--spacing-lg);
     display: inline-flex; align-items: center; justify-content: center; gap: var(--spacing-sm);
     block-size: var(--btn-h); min-inline-size: var(--btn-h); padding-inline: var(--btn-px);
@@ -30,7 +30,7 @@
   }
   .lyceum-btn--danger {
     --btn-bg: var(--color-negative-solid); --btn-border: var(--color-negative-solid);
-    --btn-bg-hover: var(--color-negative-solid-strong); --btn-bg-active: var(--color-negative-text);
+    --btn-bg-hover: var(--color-negative-solid-strong); --btn-bg-active: var(--color-negative-solid-pressed);
   }
   .lyceum-btn--sm { --btn-h: var(--size-control-sm); --btn-px: var(--spacing-md); gap: var(--spacing-xs);
     font-size: var(--text-button-sm-size); line-height: var(--text-button-sm-line); font-weight: var(--font-weight-semibold); }

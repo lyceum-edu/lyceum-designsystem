@@ -5,7 +5,8 @@
   var VERSION = "0.1.0";
   var NAV = [
     ["Start", [["index", "Overview"], ["getting-started", "Getting started"]]],
-    ["Foundations", [["colors", "Colours"], ["typography", "Typography"], ["spacing", "Spacing, radius, shadow"], ["icons", "Icons"], ["accessibility", "Accessibility"]]],
+    ["Foundations", [["colors", "Colours"], ["themes", "Themes"], ["typography", "Type scale"], ["spacing", "Spacing, radius, shadow"], ["icons", "Icons"], ["accessibility", "Accessibility"]]],
+    ["Layout", [["breakpoints", "Breakpoints"], ["grid", "Grid and containers"], ["utilities", "Flex and spacing utilities"]]],
     ["Actions", [["button", "Button"], ["button-group", "Button group"], ["menu", "Menu & dropdown"], ["confirm-slider", "Confirmation slider"]]],
     ["Forms", [["form-field", "Form field"], ["input", "Input"], ["select", "Select"], ["textarea", "Text area"], ["checkbox", "Checkbox"], ["radio", "Radio"], ["editor", "Toolbar & rich text"]]],
     ["Feedback", [["alert", "Alert"], ["toast", "Toast"], ["badge", "Badge"], ["spinner", "Spinner"], ["progress", "Progress"], ["tooltip", "Tooltip"], ["modal", "Modal"]]],
@@ -24,10 +25,12 @@
     plum: { "brand-solid": "#7a3fa0", "brand-solid-strong": "#6a3390", "brand-action": "#7a3fa0", "brand-fg": "#6a3390", "brand-fg-strong": "#53277a",
       "brand-text": "#3d1a55", "brand-text-strong": "#2a1040", "brand-subtle": "#f9f3fc", "brand-subtle-strong": "#e4cdf2", "brand-border": "#c79be3", "focus-ring": "#7a3fa0", "focus-halo": "#c79be3", "brand-on-inverse": "#d0a6ea" }
   };
+  var DATA_THEMES = ["dark", "oled", "sunset"];   // real themes: css/themes.css, selected with [data-theme]
   function applyTheme(name) {
     var root = document.documentElement;
     Object.keys(THEMES.forest).forEach(function (k) { root.style.removeProperty("--color-" + k); });
-    var t = THEMES[name] || {};
+    if (DATA_THEMES.indexOf(name) >= 0) root.setAttribute("data-theme", name); else root.removeAttribute("data-theme");
+    var t = THEMES[name] || {};   // brand-only presets: demonstrate overriding a few tokens
     Object.keys(t).forEach(function (k) { root.style.setProperty("--color-" + k, t[k]); });
     try { localStorage.setItem("lyceum-docs-theme", name); } catch (e) {}
   }
@@ -49,7 +52,7 @@
       '<header class="doc-header">' +
         '<button type="button" class="lyceum-btn lyceum-btn--tertiary lyceum-btn--icon doc-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="doc-nav">' + icon("menu") + "</button>" +
         '<a class="doc-header__brand" href="index.html"><span class="doc-header__logo">' + icon("graduation-cap") + '</span><span>Lyceum <span class="doc-header__ver">design system v' + VERSION + "</span></span></a>" +
-        '<label class="doc-theme"><span>Theme</span><span class="lyceum-select lyceum-select--auto"><select class="lyceum-input lyceum-input--sm" id="doc-theme"><option value="default">Lyceum blue</option><option value="forest">Forest</option><option value="plum">Plum</option></select></span></label>' +
+        '<label class="doc-theme"><span>Theme</span><span class="lyceum-select lyceum-select--auto"><select class="lyceum-input lyceum-input--sm" id="doc-theme"><option value="default">Lyceum Light</option><option value="dark">Lyceum Dark</option><option value="oled">OLED</option><option value="sunset">Sunset</option><option value="forest">Forest (brand override)</option><option value="plum">Plum (brand override)</option></select></span></label>' +
       "</header>" +
       '<div class="doc-shell"><nav class="doc-nav" id="doc-nav" aria-label="Showcase">' + navHtml + "</nav></div>";
     var shell = wrap.querySelector(".doc-shell");
@@ -115,13 +118,14 @@
 
   /* ── Live token pages ───────────────────────────────────── */
   var GROUPS = {
-    "Surface": ["surface-default", "surface-canvas", "surface-subtle", "surface-muted", "surface-strong", "surface-stronger", "surface-inverse"],
+    "Surface": ["surface-default", "surface-canvas", "surface-subtle", "surface-muted", "surface-strong", "surface-stronger", "surface-inverse", "scrim", "code-surface"],
     "Border": ["border-subtle", "border-default", "border-strong", "border-control", "border-control-hover"],
-    "Foreground": ["fg-primary", "fg-secondary", "fg-muted", "fg-subtle", "fg-placeholder", "fg-on-solid", "fg-inverse", "fg-inverse-muted", "gray-700"],
-    "Brand": ["brand-solid", "brand-solid-strong", "brand-fg", "brand-fg-strong", "brand-text", "brand-text-strong", "brand-subtle", "brand-subtle-strong", "brand-border", "brand-on-inverse"],
-    "Success": ["success-solid", "success-fg", "success-text", "success-text-strong", "success-subtle", "success-subtle-strong", "success-border", "success-on-inverse"],
-    "Warning": ["warning-solid", "warning-fg", "warning-text", "warning-text-strong", "warning-subtle", "warning-subtle-strong", "warning-border", "warning-border-strong", "warning-on-inverse"],
-    "Negative": ["negative-solid", "negative-solid-strong", "negative-fg", "negative-text", "negative-text-strong", "negative-subtle", "negative-subtle-strong", "negative-border", "negative-on-inverse"],
+    "Foreground": ["fg-primary", "fg-secondary", "fg-muted", "fg-subtle", "fg-placeholder", "fg-on-solid", "fg-inverse", "fg-inverse-muted", "gray-700", "code-fg"],
+    "Brand": ["brand-solid", "brand-solid-strong", "brand-solid-pressed", "brand-fg", "brand-fg-strong", "brand-text", "brand-text-strong", "brand-subtle", "brand-subtle-strong", "brand-border", "brand-on-inverse"],
+    "Success": ["success-solid", "success-solid-strong", "success-fg", "success-text", "success-text-strong", "success-subtle", "success-subtle-strong", "success-border", "success-on-inverse"],
+    "Warning": ["warning-solid", "warning-solid-strong", "warning-fg", "warning-text", "warning-text-strong", "warning-subtle", "warning-subtle-strong", "warning-border", "warning-border-strong", "warning-on-inverse"],
+    "Negative": ["negative-solid", "negative-solid-strong", "negative-solid-pressed", "negative-fg", "negative-text", "negative-text-strong", "negative-subtle", "negative-subtle-strong", "negative-border", "negative-on-inverse"],
+    "Neutral": ["neutral-solid"],
     "Focus": ["focus-ring", "focus-halo"]
   };
   function val(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
@@ -157,8 +161,11 @@
     ["brand-fg", "brand-subtle", 4.5, "Secondary button hover"], ["brand-fg", "brand-subtle-strong", 4.5, "Secondary button pressed"],
     ["brand-text-strong", "brand-subtle-strong", 4.5, "Brand badge"], ["success-text-strong", "success-subtle-strong", 4.5, "Success badge"],
     ["warning-text-strong", "warning-subtle-strong", 4.5, "Warning badge"], ["negative-text-strong", "negative-subtle-strong", 4.5, "Negative badge"],
-    ["fg-on-solid", "success-fg", 4.5, "Solid success badge"], ["fg-on-solid", "warning-fg", 4.5, "Solid warning badge"], ["fg-on-solid", "negative-fg", 4.5, "Solid negative badge"],
-    ["fg-on-solid", "fg-muted", 4.5, "Solid neutral badge"],
+    ["fg-on-solid", "success-solid-strong", 4.5, "Solid success badge"], ["fg-on-solid", "warning-solid-strong", 4.5, "Solid warning badge"], ["fg-on-solid", "negative-solid-strong", 4.5, "Solid negative badge"],
+    ["fg-on-solid", "neutral-solid", 4.5, "Solid neutral badge"], ["fg-on-solid", "brand-solid-strong", 4.5, "Solid brand badge"],
+    ["fg-on-solid", "brand-solid-pressed", 4.5, "Primary button pressed"], ["fg-on-solid", "negative-solid-pressed", 4.5, "Danger button pressed"],
+    ["fg-muted", "surface-default", 4.5, "Muted text on card"], ["fg-secondary", "surface-muted", 4.5, "Text on muted surface"], ["brand-fg", "surface-canvas", 4.5, "Links on page"],
+    ["code-fg", "code-surface", 4.5, "Code block"], ["fg-primary", "surface-canvas", 4.5, "Page text"],
     ["brand-text", "brand-subtle", 4.5, "Alert info text"], ["success-text", "success-subtle", 4.5, "Alert success text"],
     ["warning-text", "warning-subtle", 4.5, "Alert warning text"], ["negative-text", "negative-subtle", 4.5, "Alert negative text"],
     ["negative-fg", "surface-default", 4.5, "Error message text"],
