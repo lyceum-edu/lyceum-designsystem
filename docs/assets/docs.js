@@ -274,8 +274,12 @@
   }
 
   function init() {
-    buildShell(); addCode(); swatches(); contrast(); icons(); demos();
-    var h1 = document.querySelector("#main h1"); if (h1) document.title = h1.textContent + " · Lyceum design system";
+    try {
+      buildShell(); addCode(); swatches(); contrast(); icons(); demos();
+      var h1 = document.querySelector("#main h1"); if (h1) document.title = h1.textContent + " · Lyceum design system";
+    } finally {
+      document.documentElement.classList.remove("doc-booting");   // set by the inline script in each page's <head>
+    }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
