@@ -17,7 +17,8 @@
   .lyceum-select--toolbar { inline-size: auto; display: inline-block; }
   .lyceum-select--toolbar::after { inset-inline-end: var(--spacing-xs); }
   .lyceum-toolbar__select:hover { background-color: var(--color-surface-muted); }
-  @media (pointer: coarse) { .lyceum-toolbar__btn, .lyceum-toolbar__select { min-block-size: var(--size-touch-target); min-inline-size: var(--size-touch-target); } }
+  @media (pointer: coarse) { .lyceum-toolbar__btn, .lyceum-toolbar__select { min-block-size: var(--size-touch-target); min-inline-size: var(--size-touch-target); }
+    .lyceum-toolbar__select, .lyceum-editor__content { font-size: 1rem; line-height: 1.5rem; } }
 
   .lyceum-editor { max-inline-size: var(--size-editor-default); overflow: hidden; background: var(--color-surface-default);
     border: var(--size-border-default) solid var(--color-border-control); border-radius: var(--radius-sm); }

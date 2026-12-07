@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flex and spacing utilities · Lyceum design system</title>
+<link rel="stylesheet" href="../css/lyceum.css">
+<link rel="stylesheet" href="assets/docs.css">
+
+<script src="assets/sprite.js" defer></script>
+<script src="../js/lyceum.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body data-page="utilities">
+<main id="main">
+<h1>Flex and spacing utilities</h1>
+<p class="doc-lead">Small, token-based helpers for display, flexbox, gap, spacing, text alignment and type. Responsive variants use the <a href="breakpoints.html">breakpoint infixes</a>: <code>.lyceum-flex-md-row</code>.</p>
+<h2>Display</h2>
+<div class="doc-scroll"><table class="doc-table"><thead><tr><th scope="col">Class</th><th scope="col">CSS</th><th scope="col">Responsive</th></tr></thead><tbody><tr><td><code>.lyceum-d-{none, block, inline, inline-block, flex, inline-flex, grid}</code></td><td><code>display</code></td><td><code>.lyceum-d-md-none</code></td></tr></tbody></table></div>
+<h2>Flexbox</h2>
+<div class="doc-example"><div class="doc-example__title">Direction: <code>.lyceum-d-flex .lyceum-flex-column</code> on phones, row from md</div>
+<div class="doc-example__preview is-block">
+<div class="lyceum-d-flex lyceum-flex-column lyceum-flex-md-row lyceum-gap-sm" style="inline-size:100%"><div class="doc-cell ">1</div><div class="doc-cell ">2</div><div class="doc-cell ">3</div></div>
+</div></div>
+<div class="doc-example"><div class="doc-example__title">Justify content (main axis)</div>
+<div class="doc-example__preview is-block">
+<div class="lyceum-d-flex lyceum-justify-start lyceum-gap-sm doc-flexrow"><div class="doc-cell">start</div><div class="doc-cell">2</div></div>
+<div class="lyceum-d-flex lyceum-justify-center lyceum-gap-sm doc-flexrow"><div class="doc-cell">center</div><div class="doc-cell">2</div></div>
+<div class="lyceum-d-flex lyceum-justify-end lyceum-gap-sm doc-flexrow"><div class="doc-cell">end</div><div class="doc-cell">2</div></div>
+<div class="lyceum-d-flex lyceum-justify-between doc-flexrow"><div class="doc-cell">between</div><div class="doc-cell">2</div><div class="doc-cell">3</div></div>
+<div class="lyceum-d-flex lyceum-justify-around doc-flexrow"><div class="doc-cell">around</div><div class="doc-cell">2</div><div class="doc-cell">3</div></div>
+<div class="lyceum-d-flex lyceum-justify-evenly doc-flexrow"><div class="doc-cell">evenly</div><div class="doc-cell">2</div><div class="doc-cell">3</div></div>
+</div></div>
+<div class="doc-example"><div class="doc-example__title">Align items (cross axis) in a 90px tall flex row</div>
+<div class="doc-example__preview is-block">
+<div class="lyceum-d-flex lyceum-items-start lyceum-gap-sm doc-flexrow doc-tall"><div class="doc-cell">start</div><div class="doc-cell">2</div></div>
+<div class="lyceum-d-flex lyceum-items-center lyceum-gap-sm doc-flexrow doc-tall"><div class="doc-cell">center</div><div class="doc-cell">2</div></div>
+<div class="lyceum-d-flex lyceum-items-end lyceum-gap-sm doc-flexrow doc-tall"><div class="doc-cell">end</div><div class="doc-cell">2</div></div>
+<div class="lyceum-d-flex lyceum-items-stretch lyceum-gap-sm doc-flexrow doc-tall"><div class="doc-cell">stretch</div><div class="doc-cell">2</div></div>
+</div></div>
+<div class="doc-example"><div class="doc-example__title">Grow, fill, wrap and self-alignment</div>
+<div class="doc-example__preview is-block">
+<div class="lyceum-d-flex lyceum-gap-sm doc-flexrow"><div class="doc-cell">fixed</div><div class="doc-cell lyceum-flex-grow">.lyceum-flex-grow</div><div class="doc-cell">fixed</div></div>
+<div class="lyceum-d-flex lyceum-flex-wrap lyceum-gap-sm doc-flexrow"><div class="doc-cell" style="inline-size:200px">wraps…</div><div class="doc-cell" style="inline-size:200px">…onto a new line</div><div class="doc-cell" style="inline-size:200px">when .lyceum-flex-wrap</div><div class="doc-cell" style="inline-size:200px">is set</div></div>
+<div class="lyceum-d-flex lyceum-gap-sm doc-flexrow doc-tall"><div class="doc-cell lyceum-self-start">self-start</div><div class="doc-cell lyceum-self-center">self-center</div><div class="doc-cell lyceum-self-end">self-end</div></div>
+</div></div>
+<div class="doc-scroll"><table class="doc-table"><thead><tr><th scope="col">Group</th><th scope="col">Classes</th></tr></thead><tbody><tr><td>Direction</td><td><code>.lyceum-flex-{row, column, row-reverse, column-reverse}</code></td></tr><tr><td>Wrap</td><td><code>.lyceum-flex-wrap</code>, <code>.lyceum-flex-nowrap</code></td></tr><tr><td>Main axis</td><td><code>.lyceum-justify-{start, center, end, between, around, evenly}</code></td></tr><tr><td>Cross axis</td><td><code>.lyceum-items-{start, center, end, stretch, baseline}</code>, <code>.lyceum-self-{start, center, end, stretch, auto}</code></td></tr><tr><td>Sizing</td><td><code>.lyceum-flex-grow</code>, <code>.lyceum-flex-fill</code>, <code>.lyceum-flex-shrink-0</code></td></tr></tbody></table></div>
+<p>Every flex class has responsive variants (<code>.lyceum-justify-lg-between</code>). Do not reorder content visually with <code>row-reverse</code> / <code>column-reverse</code> for anything keyboard users interact with: tab order follows the HTML.</p>
+<h2>Gap</h2>
+<div class="doc-example"><div class="doc-example__title"><code>.lyceum-gap-{{size}}</code>, with <code>-x-</code> and <code>-y-</code> for one axis</div>
+<div class="doc-example__preview is-block">
+<div class="lyceum-d-flex lyceum-gap-2xs doc-flexrow"><div class="doc-cell ">2xs</div><div class="doc-cell ">2xs</div><div class="doc-cell ">2xs</div></div>
+<div class="lyceum-d-flex lyceum-gap-md doc-flexrow"><div class="doc-cell ">md</div><div class="doc-cell ">md</div><div class="doc-cell ">md</div></div>
+<div class="lyceum-d-flex lyceum-gap-2xl doc-flexrow"><div class="doc-cell ">2xl</div><div class="doc-cell ">2xl</div><div class="doc-cell ">2xl</div></div>
+</div></div>
+<p>Sizes are the spacing tokens: <code>none, 3xs, 2xs, xs, sm, md, lg, xl, 2xl, 3xl, 4xl</code> (0, 2, 4, 6, 8, 12, 16, 20, 24, 32, 40px). Gap also works on <code>.lyceum-row</code> and <code>.lyceum-grid</code>.</p>
+<h2>Margin and padding</h2>
+<div class="doc-example"><div class="doc-example__title"><code>.lyceum-p-lg</code> · <code>.lyceum-px-xl</code> · <code>.lyceum-mb-md</code> · <code>.lyceum-mx-auto</code></div>
+<div class="doc-example__preview ">
+<div class="doc-cell lyceum-p-lg" style="text-align:start">p-lg: padding on all sides</div>
+<div class="doc-cell lyceum-px-2xl lyceum-py-2xs" style="text-align:start">px-2xl py-2xs</div>
+<div style="inline-size:100%;background:var(--color-surface-canvas)"><div class="doc-cell lyceum-mx-auto" style="inline-size:160px">mx-auto (centred)</div></div>
+</div></div>
+<div class="doc-scroll"><table class="doc-table"><thead><tr><th scope="col">Part</th><th scope="col">Values</th></tr></thead><tbody><tr><td>Property</td><td><code>m</code> margin, <code>p</code> padding</td></tr><tr><td>Side</td><td><em>(none)</em> all, <code>t</code> top, <code>b</code> bottom, <code>s</code> inline start, <code>e</code> inline end, <code>x</code> horizontal, <code>y</code> vertical</td></tr><tr><td>Size</td><td><code>none 3xs 2xs xs sm md lg xl 2xl 3xl 4xl</code>, and <code>auto</code> for margins</td></tr><tr><td>Example</td><td><code>.lyceum-mt-lg</code> = <code>margin-block-start: var(--spacing-lg)</code></td></tr></tbody></table></div>
+<p>Spacing utilities are not responsive (use your own CSS with a breakpoint if you need that). They use logical properties, so they flip in right-to-left languages.</p>
+<h2>Text alignment, sizing, truncation</h2>
+<div class="doc-example"><div class="doc-example__title">Alignment, width, truncate</div>
+<div class="doc-example__preview ">
+<p class="lyceum-text-center lyceum-text-md-end lyceum-w-100" style="margin:0">centred, right-aligned from md (.lyceum-text-center .lyceum-text-md-end)</p>
+<p class="lyceum-truncate" style="inline-size:220px;margin:0">.lyceum-truncate cuts long text with an ellipsis instead of wrapping</p>
+</div></div>
+<h2>Layout primitives</h2>
+<div class="doc-example"><div class="doc-example__title"><code>.lyceum-stack</code> (vertical rhythm) and <code>.lyceum-cluster</code> (wrapping row)</div>
+<div class="doc-example__preview is-block">
+<div class="lyceum-stack lyceum-gap-sm" style="inline-size:100%">
+  <div class="doc-cell">stack item</div><div class="doc-cell">stack item</div>
+  <div class="lyceum-cluster"><button class="lyceum-btn lyceum-btn--secondary lyceum-btn--sm" type="button">Cancel</button><button class="lyceum-btn lyceum-btn--sm" type="button">Save</button><span class="lyceum-text-muted lyceum-text-small">Wraps on narrow screens</span></div>
+</div>
+</div></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breakpoints · Lyceum design system</title>
+<link rel="stylesheet" href="../css/lyceum.css">
+<link rel="stylesheet" href="assets/docs.css">
+
+<script src="assets/sprite.js" defer></script>
+<script src="../js/lyceum.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body data-page="breakpoints">
+<main id="main">
+<h1>Breakpoints</h1>
+<p class="doc-lead">Bootstrap’s five breakpoints, mobile first: styles apply from the breakpoint <em>up</em> (<code>min-width</code>). Below <code>sm</code> is the default (extra small).</p>
+<p class="doc-bp" role="status">Current width: <strong id="bp-width"></strong> · breakpoint: <strong id="bp-name"></strong></p>
+<div class="doc-scroll"><table class="doc-table"><thead><tr><th scope="col">Name</th><th scope="col">Class infix</th><th scope="col">Min width</th><th scope="col">Container max</th><th scope="col">Typical device</th></tr></thead><tbody><tr><td>Extra small</td><td><em>none</em></td><td>0</td><td>100%</td><td>Phones, portrait</td></tr><tr><td>Small</td><td><code>sm</code></td><td>576px</td><td>540px</td><td>Phones, landscape</td></tr><tr><td>Medium</td><td><code>md</code></td><td>768px</td><td>720px</td><td>Tablets</td></tr><tr><td>Large</td><td><code>lg</code></td><td>992px</td><td>960px</td><td>Small laptops</td></tr><tr><td>Extra large</td><td><code>xl</code></td><td>1200px</td><td>1140px</td><td>Desktops</td></tr><tr><td>Extra extra large</td><td><code>xxl</code></td><td>1400px</td><td>1320px</td><td>Large desktops</td></tr></tbody></table></div>
+<p>The values exist as tokens (<code>--breakpoint-sm</code> … <code>--breakpoint-xxl</code>, <code>--container-*</code>) for documentation and JavaScript.</p>
+<div class="lyceum-alert lyceum-alert--fluid doc-note" role="note"><svg class="lyceum-icon lyceum-alert__icon" aria-hidden="true"><use href="#icon-info"/></svg><div><div class="lyceum-alert__title">Custom properties do not work inside <code>@media</code></div><div class="lyceum-alert__body">CSS cannot read <code>var(--breakpoint-md)</code> in a media query, so write the pixel value. Use exactly these numbers so Core, modules and utilities switch together.</div></div><span></span></div>
+<h2>In your CSS</h2>
+<pre><code>/* mobile first: base styles for all sizes, then add at larger widths */
+.my-panel { padding: var(--spacing-md); }
+
+@media (min-width: 768px) {   /* md */
+  .my-panel { padding: var(--spacing-2xl); }
+}
+@media (min-width: 992px) {   /* lg */
+  .my-panel { display: grid; grid-template-columns: 1fr 1fr; }
+}</code></pre>
+<h2>Prefer container queries for components</h2>
+<p>A viewport breakpoint says nothing about the space a component actually gets (a module in a narrow slot, a split view). Components and modules should use <code>@container</code>; use <code>@media</code> for page layout. The responsive table and the document-viewer example do this.</p>
+<pre><code>.my-module { container-type: inline-size; }
+@container (max-width: 36rem) {      /* 36rem = 576px at the default text size */
+  .my-module__sidebar { display: none; }
+}</code></pre>
+<h2>Responsive classes</h2>
+<p>Utilities, grid columns, containers and flex helpers all have the same infixes: <code>.lyceum-d-md-none</code>, <code>.lyceum-flex-lg-row</code>, <code>.lyceum-col-sm-6</code>, <code>.lyceum-text-md-center</code>, <code>.lyceum-row-cols-xl-4</code>. See <a href="grid.html">Grid</a> and <a href="utilities.html">Utilities</a>.</p>
+<div class="doc-example"><div class="doc-example__title">Show / hide by breakpoint (resize the window)</div>
+<div class="doc-example__preview ">
+<span class="lyceum-badge lyceum-badge--brand lyceum-d-sm-none">xs only (&lt; 576)</span>
+<span class="lyceum-badge lyceum-badge--brand lyceum-d-none lyceum-d-sm-inline-flex lyceum-d-md-none">sm (576–767)</span>
+<span class="lyceum-badge lyceum-badge--brand lyceum-d-none lyceum-d-md-inline-flex lyceum-d-lg-none">md (768–991)</span>
+<span class="lyceum-badge lyceum-badge--brand lyceum-d-none lyceum-d-lg-inline-flex lyceum-d-xl-none">lg (992–1199)</span>
+<span class="lyceum-badge lyceum-badge--brand lyceum-d-none lyceum-d-xl-inline-flex lyceum-d-xxl-none">xl (1200–1399)</span>
+<span class="lyceum-badge lyceum-badge--brand lyceum-d-none lyceum-d-xxl-inline-flex">xxl (≥ 1400)</span>
+</div></div>
+<p>Do not hide essential content on small screens, only rearrange or shorten it. Hidden elements (<code>display: none</code>) are also hidden from screen readers.</p>
+<script>
+function bp(){var w=innerWidth,n=w>=1400?'xxl':w>=1200?'xl':w>=992?'lg':w>=768?'md':w>=576?'sm':'xs';
+document.getElementById('bp-width').textContent=w+'px';document.getElementById('bp-name').textContent=n}
+addEventListener('resize',bp);addEventListener('DOMContentLoaded',bp);bp();
+</script>
+</main>
+</body>
+</html>

@@ -3,30 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Typography · Lyceum design system</title>
+<title>Type scale · Lyceum design system</title>
 <link rel="stylesheet" href="../css/lyceum.css">
 <link rel="stylesheet" href="assets/docs.css">
+
 <script src="assets/sprite.js" defer></script>
 <script src="../js/lyceum.js" defer></script>
 <script src="assets/docs.js" defer></script>
 </head>
 <body data-page="typography">
 <main id="main">
-<h1>Typography</h1>
-<p class="doc-lead">Noto Sans, self-hosted, <code>font-display: swap</code>. Latin and Latin Extended subsets cover Czech (Č Ř Ž Ů Ě Š Ň Ť Ď).</p>
-<div class="doc-example" data-nocode><div class="doc-example__title">Type scale</div><div class="doc-example__preview is-block">
-<div class="doc-type-sample"><div><code>h1 / Heading H4</code><br><small>28 / 36 · 600</small></div><div style="font-size:var(--text-h4-size);line-height:var(--text-h4-line);font-weight:600">Příliš žluťoučký kůň úpěl ďábelské ódy</div></div>
-<div class="doc-type-sample"><div><code>h4 / Heading H6</code><br><small>20 / 28 · 600</small></div><div style="font-size:var(--text-h6-size);line-height:var(--text-h6-line);font-weight:600">Timetable for 7.B, week 12</div></div>
-<div class="doc-type-sample"><div><code>Body</code><br><small>14 / 24 · 400</small></div><div>Students can see their timetable, grades and messages from teachers in one place.</div></div>
-<div class="doc-type-sample"><div><code>Body small</code><br><small>12 / 20 · 400</small></div><div style="font-size:var(--text-small-size);line-height:var(--text-small-line)">Last updated yesterday at 18:42</div></div>
-<div class="doc-type-sample"><div><code>Input label</code><br><small>14 / 20 · 500</small></div><div style="font-size:var(--text-label-size);line-height:var(--text-label-line);font-weight:500">Date of birth</div></div>
-<div class="doc-type-sample"><div><code>Input text</code><br><small>13 / 24 · 400</small></div><div style="font-size:var(--text-input-size);line-height:var(--text-input-line)">Typed value (see note below)</div></div>
-<div class="doc-type-sample"><div><code>Button</code><br><small>14 / 24 · 500</small></div><div style="font-size:var(--text-button-size);line-height:var(--text-button-line);font-weight:500">Save changes</div></div>
-<div class="doc-type-sample"><div><code>Button small</code><br><small>12 / 20 · 600</small></div><div style="font-size:var(--text-button-sm-size);line-height:var(--text-button-sm-line);font-weight:600">View details</div></div>
-<div class="doc-type-sample"><div><code>Caption</code><br><small>12 / 16 · 0.5 tracking</small></div><div style="font-size:var(--text-caption-size);line-height:var(--text-caption-line);letter-spacing:var(--text-caption-tracking)">27 words</div></div>
-<div class="doc-type-sample"><div><code>Fineprint</code><br><small>11 / 16 · 1 tracking</small></div><div style="font-size:var(--text-fineprint-size);line-height:var(--text-fineprint-line);letter-spacing:var(--text-fineprint-tracking)">SECTION LABEL</div></div>
+<h1>Type scale</h1>
+<p class="doc-lead">Noto Sans, self-hosted, <code>font-display: swap</code>. Latin and Latin Extended subsets cover Czech (Č Ř Ž Ů Ě Š Ň Ť Ď). Headings are fluid, body text is fixed.</p>
+<h2>Headings</h2>
+<p>Use the element for the document outline (<code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code>) and a class when the look must differ from the level (<code>&lt;h2 class="lyceum-h4"&gt;</code>). The sizes below are computed live from the tokens, so resize the window.</p>
+<div class="doc-example" data-nocode><div class="doc-example__title">Heading scale (live)</div><div class="doc-example__preview is-block"><div class="doc-type-sample"><div><code>h1 · .lyceum-h1</code><br><small class="doc-px" data-token="--text-h1-size"></small></div><div class="lyceum-h1" style="margin:0">Heading level one</div></div><div class="doc-type-sample"><div><code>h2 · .lyceum-h2</code><br><small class="doc-px" data-token="--text-h2-size"></small></div><div class="lyceum-h2" style="margin:0">Heading level two</div></div><div class="doc-type-sample"><div><code>h3 · .lyceum-h3</code><br><small class="doc-px" data-token="--text-h3-size"></small></div><div class="lyceum-h3" style="margin:0">Heading level three</div></div><div class="doc-type-sample"><div><code>h4 · .lyceum-h4</code><br><small class="doc-px" data-token="--text-h4-size"></small></div><div class="lyceum-h4" style="margin:0">Heading level four</div></div><div class="doc-type-sample"><div><code>h5 · .lyceum-h5</code><br><small class="doc-px" data-token="--text-h5-size"></small></div><div class="lyceum-h5" style="margin:0">Heading level five</div></div><div class="doc-type-sample"><div><code>h6 · .lyceum-h6</code><br><small class="doc-px" data-token="--text-h6-size"></small></div><div class="lyceum-h6" style="margin:0">Heading level six</div></div></div></div>
+<div class="doc-scroll"><table class="doc-table"><thead><tr><th scope="col">Token</th><th scope="col">Desktop (max)</th><th scope="col">Phone (min)</th><th scope="col">Source</th></tr></thead><tbody><tr><td><code>--text-h1-size</code> / line</td><td>40 / 48</td><td>28 / 33.6</td><td>Derived</td></tr><tr><td><code>--text-h2-size</code> / line</td><td>36 / 44</td><td>26 / 31.8</td><td>Derived</td></tr><tr><td><code>--text-h3-size</code> / line</td><td>32 / 40</td><td>24 / 30</td><td>Derived</td></tr><tr><td><code>--text-h4-size</code> / line</td><td>28 / 36</td><td>22 / 28.3</td><td><strong>Figma</strong> (H4 28/36)</td></tr><tr><td><code>--text-h5-size</code> / line</td><td>24 / 32</td><td>20 / 26.7</td><td>Derived</td></tr><tr><td><code>--text-h6-size</code> / line</td><td>20 / 28</td><td>20 / 28</td><td><strong>Figma</strong> (H6 20/28)</td></tr></tbody></table></div>
+<p>Figma defines only H4 and H6. H1–H3 and H5 continue the 4px step so the whole scale is consistent; <strong>please confirm or replace them in Figma.</strong> Sizes use <code>clamp()</code> with <code>rem</code>: they reach the Figma value on desktop, shrink on phones, and still respect the browser’s text-size setting and 200% zoom (WCAG 1.4.4). The line height is a ratio of the size, so it also equals Figma’s at the maximum.</p>
+<h2>Text styles</h2>
+<div class="doc-example" data-nocode><div class="doc-example__title">Body and UI text</div><div class="doc-example__preview is-block">
+<div class="doc-type-sample"><div><code>.lyceum-text-lead</code><br><small>16 / 26 · 400</small></div><div class="lyceum-text-lead">Introductory paragraph under a page title (derived).</div></div>
+<div class="doc-type-sample"><div><code>Body</code> <code>.lyceum-text-body</code><br><small>14 / 24 · 400</small></div><div>Students can see their timetable, grades and messages from teachers in one place.</div></div>
+<div class="doc-type-sample"><div><code>Body small</code> <code>.lyceum-text-small</code><br><small>12 / 20 · 400</small></div><div class="lyceum-text-small">Last updated yesterday at 18:42</div></div>
+<div class="doc-type-sample"><div><code>Input label</code> <code>.lyceum-label</code><br><small>14 / 20 · 500</small></div><div class="lyceum-label">Date of birth</div></div>
+<div class="doc-type-sample"><div><code>Input text</code><br><small>13 / 24 · 400 (16 / 24 on touch)</small></div><div style="font-size:var(--text-input-size);line-height:var(--text-input-line)">Typed value</div></div>
+<div class="doc-type-sample"><div><code>Button</code><br><small>14 / 24 · 500</small></div><div class="lyceum-fw-medium">Save changes</div></div>
+<div class="doc-type-sample"><div><code>Button small</code><br><small>12 / 20 · 600</small></div><div class="lyceum-fw-semibold lyceum-text-small">View details</div></div>
+<div class="doc-type-sample"><div><code>Caption</code> <code>.lyceum-text-caption</code><br><small>12 / 16 · 0.5 tracking</small></div><div class="lyceum-text-caption">27 words</div></div>
+<div class="doc-type-sample"><div><code>Fineprint</code> <code>.lyceum-text-fineprint</code><br><small>11 / 16 · 1 tracking</small></div><div class="lyceum-text-fineprint">Section label</div></div>
 </div></div>
-<div class="lyceum-alert lyceum-alert--warning lyceum-alert--fluid doc-note" role="note"><svg class="lyceum-icon lyceum-alert__icon" aria-hidden="true"><use href="#icon-triangle-alert"/></svg><div><div class="lyceum-alert__title">Input text is 13px in Figma</div><div class="lyceum-alert__body">Everything else on the form is 14px, and iOS Safari zooms the page when a focused input is below 16px. The CSS follows Figma on desktop; on touch devices (<code>pointer: coarse</code>) it should go to 16px. Pending design decision, see <code>FIGMA-NOTES.md</code>.</div></div><span></span></div>
+<h2>Input text on touch devices</h2>
+<p>Input text is 13px in Figma. iOS Safari zooms the page when a text field under 16px gets focus, so on touch devices (<code>pointer: coarse</code>) the token <code>--text-input-size</code> becomes <strong>16px</strong>. This applies to inputs, selects, text areas, the editor and the toolbar select. Mouse and trackpad users keep Figma’s 13px.</p>
+<p>Weights: <code>.lyceum-fw-regular</code> 400, <code>.lyceum-fw-medium</code> 500, <code>.lyceum-fw-semibold</code> 600. Colour: <code>.lyceum-text-muted</code>.</p>
 <h2>Font loading</h2>
 <pre><code>@font-face {
   font-family: "Noto Sans"; font-weight: 400; font-display: swap;
@@ -34,6 +42,10 @@
   unicode-range: U+0000-00FF, ...;
 }</code></pre>
 <p>Weights shipped: 400, 500, 600, 700. Each weight is split into <em>latin</em> and <em>latin-ext</em> files, so a page with English text only downloads the small latin file.</p>
+<script>
+function px(){document.querySelectorAll('.doc-px').forEach(function(e){var t=e.parentNode.nextElementSibling;var cs=getComputedStyle(t);e.textContent=parseFloat(cs.fontSize).toFixed(1)+' / '+parseFloat(cs.lineHeight).toFixed(1)+' px · 600'})}
+addEventListener('resize',px);addEventListener('load',px);setTimeout(px,300);
+</script>
 </main>
 </body>
 </html>

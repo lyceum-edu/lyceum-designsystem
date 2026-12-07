@@ -6,7 +6,7 @@
   .lyceum-table-bar__search { inline-size: min(100%, 257px); }
 
   /* Scroll container: keeps the page free of horizontal scroll at 320px. */
-  .lyceum-table-wrap { position: relative; overflow-x: auto; background: var(--color-surface-default);
+  .lyceum-table-wrap { container-type: inline-size; position: relative; overflow-x: auto; background: var(--color-surface-default);
     border: var(--size-border-default) solid var(--color-border-default); border-radius: var(--radius-sm); }
   .lyceum-table-wrap:focus-visible { outline-offset: 2px; }
   .lyceum-table { inline-size: 100%; min-inline-size: 36rem; max-inline-size: none; font-size: var(--text-body-size); line-height: var(--text-body-line); }
@@ -42,4 +42,47 @@
 
   .lyceum-table-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-md); margin-block-start: var(--spacing-md);
     font-size: var(--text-small-size); line-height: var(--text-small-line); color: var(--color-fg-muted); }
+
+  /* ── Responsive ────────────────────────────────────────────
+     1) Scroll (default): the wrapper scrolls sideways, the page never does.
+     2) Stack: add .lyceum-table--stack (below 36rem ≈ 576px of *available width*) or
+        .lyceum-table--stack-md (below 48rem ≈ 768px). Each row becomes a card; every <td> needs
+        data-label="Column name". Uses container queries, so it also works in narrow slots.
+        Add role="table|rowgroup|row|columnheader|cell" to the elements: some browsers drop table
+        semantics once display is changed.
+     3) Hide secondary columns below a viewport breakpoint: .lyceum-table__hide-below-sm|md|lg on <th> and <td>. */
+
+  @container (max-width: 35.99rem) {
+    .lyceum-table--stack { min-inline-size: 0; }
+    .lyceum-table--stack thead { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+    .lyceum-table--stack, .lyceum-table--stack tbody, .lyceum-table--stack tr, .lyceum-table--stack td { display: block; }
+    .lyceum-table--stack tr { padding: var(--spacing-xs) var(--spacing-md); }
+    .lyceum-table--stack tbody tr + tr { border-block-start: var(--size-border-default) solid var(--color-border-default); }
+    .lyceum-table--stack tbody tr + tr > * { border-block-start: 0; }
+    .lyceum-table--stack td { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md);
+      padding: var(--spacing-xs) 0; text-align: end; }
+    .lyceum-table--stack td::before { content: attr(data-label); flex: none; text-align: start; font-weight: var(--font-weight-medium); color: var(--color-fg-muted); }
+    .lyceum-table--stack td:not([data-label])::before { content: none; }
+    .lyceum-table--stack .lyceum-table__select { inline-size: auto; justify-content: flex-start; }
+    .lyceum-table .lyceum-table__num { text-align: end; }
+  }
+
+  @container (max-width: 47.99rem) {
+    .lyceum-table--stack-md { min-inline-size: 0; }
+    .lyceum-table--stack-md thead { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+    .lyceum-table--stack-md, .lyceum-table--stack-md tbody, .lyceum-table--stack-md tr, .lyceum-table--stack-md td { display: block; }
+    .lyceum-table--stack-md tr { padding: var(--spacing-xs) var(--spacing-md); }
+    .lyceum-table--stack-md tbody tr + tr { border-block-start: var(--size-border-default) solid var(--color-border-default); }
+    .lyceum-table--stack-md tbody tr + tr > * { border-block-start: 0; }
+    .lyceum-table--stack-md td { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md);
+      padding: var(--spacing-xs) 0; text-align: end; }
+    .lyceum-table--stack-md td::before { content: attr(data-label); flex: none; text-align: start; font-weight: var(--font-weight-medium); color: var(--color-fg-muted); }
+    .lyceum-table--stack-md td:not([data-label])::before { content: none; }
+    .lyceum-table--stack-md .lyceum-table__select { inline-size: auto; justify-content: flex-start; }
+    .lyceum-table .lyceum-table__num { text-align: end; }
+  }
+
+  @media (max-width: 575.98px) { .lyceum-table__hide-below-sm { display: none; } }
+  @media (max-width: 767.98px) { .lyceum-table__hide-below-md { display: none; } }
+  @media (max-width: 991.98px) { .lyceum-table__hide-below-lg { display: none; } }
 }

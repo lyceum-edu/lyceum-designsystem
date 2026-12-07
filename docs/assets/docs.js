@@ -5,7 +5,8 @@
   var VERSION = "0.1.0";
   var NAV = [
     ["Start", [["index", "Overview"], ["getting-started", "Getting started"]]],
-    ["Foundations", [["colors", "Colours"], ["typography", "Typography"], ["spacing", "Spacing, radius, shadow"], ["icons", "Icons"], ["accessibility", "Accessibility"]]],
+    ["Foundations", [["colors", "Colours"], ["typography", "Type scale"], ["spacing", "Spacing, radius, shadow"], ["icons", "Icons"], ["accessibility", "Accessibility"]]],
+    ["Layout", [["breakpoints", "Breakpoints"], ["grid", "Grid and containers"], ["utilities", "Flex and spacing utilities"]]],
     ["Actions", [["button", "Button"], ["button-group", "Button group"], ["menu", "Menu & dropdown"], ["confirm-slider", "Confirmation slider"]]],
     ["Forms", [["form-field", "Form field"], ["input", "Input"], ["select", "Select"], ["textarea", "Text area"], ["checkbox", "Checkbox"], ["radio", "Radio"], ["editor", "Toolbar & rich text"]]],
     ["Feedback", [["alert", "Alert"], ["toast", "Toast"], ["badge", "Badge"], ["spinner", "Spinner"], ["progress", "Progress"], ["tooltip", "Tooltip"], ["modal", "Modal"]]],
