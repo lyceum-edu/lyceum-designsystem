@@ -2,13 +2,13 @@
 
 Plain-CSS design system for **Lyceum**, a free, open-source (GPL v3) school information system.
 Built from the Figma library [“Design system”](https://www.figma.com/design/DejLRoDKQgosqVEUtVBvDg/Design-system).
-Server-rendered HTML + HTMX friendly. **No build step, no framework, no CDN.**
+Server-rendered HTML + HTMX friendly. **No build step, no framework, no CDN required** (one is optional, see below).
 
 ```
 css/        lyceum.css (entry), fonts.css, tokens.css, reset.css, base.css, components.css,
             components/*.css, layout.css (containers, 12-col grid), utilities.css (flex, spacing, type)
 fonts/      Noto Sans woff2, Latin + Latin Extended (SIL OFL)
-icons/      Lucide SVGs actually used + sprite.svg (ISC)
+icons/      Lucide SVGs actually used + sprite.svg, sprite.js (inline injector) (ISC)
 js/         lyceum.js, optional behaviours (modal, tabs, toast, confirmation slider)
 docs/       the showcase: static HTML + JS, one sub-page per element (open docs/index.html)
 modules/    starter stylesheet for module authors
@@ -27,6 +27,44 @@ Copy `css/`, `fonts/`, `icons/`, `js/` into Django’s `static/lyceum/` (keep `c
 ```
 
 Pin a tagged release (`vMAJOR.MINOR.PATCH`) and copy its files. Nothing needs compiling.
+
+## Use it from a CDN (optional)
+
+The repository is public, so [jsDelivr](https://www.jsdelivr.com/) serves every tagged release with no setup.
+Good for prototypes, static pages and module authors. Production Lyceum installs should keep self-hosting (see *Privacy*).
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lyceum-edu/lyceum-designsystem@v0.2.0/css/lyceum.css">
+<script src="https://cdn.jsdelivr.net/gh/lyceum-edu/lyceum-designsystem@v0.2.0/icons/sprite.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/lyceum-edu/lyceum-designsystem@v0.2.0/js/lyceum.js" defer></script>
+```
+
+- **Pin an exact tag** (`@v0.2.0`). Tags never change, so they cache forever. Avoid `@main` and version ranges
+  such as `@0`: jsDelivr and browsers cache those for hours to days, so updates arrive late and unevenly.
+- **Icons:** browsers block `<use href>` pointing at an SVG on another origin, so `sprite.svg` cannot be referenced
+  from the CDN. `icons/sprite.js` inserts the sprite into the page; then use `<use href="#icon-calendar"/>`.
+  `Lyceum.toast()` needs the inline sprite in any case.
+- Fonts load through relative `url()`s in `fonts.css`; jsDelivr sends CORS headers, so they work cross-origin.
+- `lyceum.css` loads its parts with `@import`, about 20 small requests. Fine over HTTP/2, slower than one file.
+
+In Django, keep the base URL in one setting so a project can switch between CDN and `static`:
+
+```python
+# settings.py
+LYCEUM_DS_URL = "https://cdn.jsdelivr.net/gh/lyceum-edu/lyceum-designsystem@v0.2.0"
+# context processor: return {"LYCEUM_DS_URL": settings.LYCEUM_DS_URL}
+```
+
+```django
+<link rel="stylesheet" href="{{ LYCEUM_DS_URL }}/css/lyceum.css">
+<script src="{{ LYCEUM_DS_URL }}/icons/sprite.js"></script>
+<script src="{{ LYCEUM_DS_URL }}/js/lyceum.js" defer></script>
+```
+
+**Privacy:** a CDN receives every visitor's IP address. For schools in the EU, self-host (the default above)
+unless the school has assessed this under GDPR.
+
+**Releasing:** tag the release commit and push the tag (`git tag v0.2.0 && git push origin v0.2.0`). It is on the CDN at once.
 
 ## Showcase
 
