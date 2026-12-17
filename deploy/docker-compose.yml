@@ -8,6 +8,11 @@
 # The container joins Nginx Proxy Manager's Docker network, so no host port is opened.
 # Set NPM_NETWORK (Portainer "Environment variables") to the name of that network
 # if it is ever renamed (default: proxy_network).
+#
+# Auto-deploy on push: Edit Git settings → turn on "Create a Webhook", copy the URL,
+# and add it in GitHub → repo Settings → Webhooks (content type application/json,
+# "Just the push event"). pull_policy: build makes every redeploy rebuild the image;
+# without it Compose reuses the existing lyceum-cdn:latest and serves stale files.
 
 services:
   lyceum-cdn:
@@ -15,6 +20,7 @@ services:
       context: ..
       dockerfile: deploy/Dockerfile
     image: lyceum-cdn:latest
+    pull_policy: build
     container_name: lyceum-cdn
     restart: unless-stopped
     networks:
